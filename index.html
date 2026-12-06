@@ -2848,7 +2848,7 @@ function selfTest() {
   async function carregarReceitas() {
     const client = await obterCliente();
     const { data, error } = await client
-      .from("recipes")
+      .from("pizza_recipes")
       .select("id, name, notes, inputs, created_at")
       .order("created_at", { ascending: false });
     if (error) throw error;
@@ -2955,7 +2955,7 @@ function selfTest() {
       btn.disabled = true;
       try {
         const client = await obterCliente();
-        const { error } = await client.from("recipes").insert({
+        const { error } = await client.from("pizza_recipes").insert({
           name: nome,
           notes: notas || null,
           inputs: lerInputsAtuais(),
@@ -2990,7 +2990,7 @@ function selfTest() {
       if (!window.confirm("Excluir a massa “" + receita.name + "”?")) return;
       try {
         const client = await obterCliente();
-        const { error } = await client.from("recipes").delete().eq("id", receita.id);
+        const { error } = await client.from("pizza_recipes").delete().eq("id", receita.id);
         if (error) throw error;
         msgPessoal("salvar-msg", "Massa excluída.");
         await carregarReceitas();
