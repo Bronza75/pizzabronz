@@ -19,3 +19,29 @@ A tabela é `public.pizza_recipes` (não misturar com o restante do projeto). Ca
 O arquivo `supabase-config.js` já aponta para o projeto Bronzatto, com a URL e a chave pública (publishable). Não coloque a chave **service_role** nem a **secret** no repositório nem no arquivo de configuração.
 
 As configurações de Auth deste projeto são compartilhadas com o site Bronzatto. Não desligue o cadastro público da organização só por causa do Pizzabronz. A página do Pizzabronz não oferece criar conta. O dono cria o próprio usuário no painel: [Authentication > Users](https://supabase.com/dashboard/project/xyswgrknuoligxyjeydd/auth/users).
+
+## Como publicar
+
+O único caminho para publicar em produção é o script `scripts/publicar.sh`. No Windows, o Codex e os demais assistentes rodam `python scripts/publicar.py`. Não publique pela CLI da Vercel nem pelo painel, pulando este script.
+
+Antes de publicar, o script faz duas checagens:
+
+1. Consulta o último deploy de produção na Vercel. Se ele tiver menos de 2 horas e vier de um commit ou de uma origem diferente do HEAD local, recusa.
+2. Com o PC acessível, lê as últimas linhas do Registro dos assistentes e a trava `IN_PROGRESS` no topo de `C:\Users\Alexandre\Cowork-Ativo\pizza\TASKS.md`. Recusa se, nas últimas 2 horas, outro agente escreveu sobre o Pizzabronz no Registro ou deixou uma trava.
+
+A recusa diz quem publicou ou travou, quando, e o que fazer: juntar o trabalho ou perguntar ao Bronza. A opção `--forcar` só pode ser usada com o ok escrito do Bronza, em `--ok-bronza`.
+
+Se o PC estiver desligado, o script avisa e só segue com `--sem-pc`. No computador do Grok Bot, que não lê o PC direto, gere a checagem no PC e passe o arquivo:
+
+```bash
+python scripts/publicar.py --gerar-checagem checagem-pc.json
+python scripts/publicar.py --checagem checagem-pc.json
+```
+
+Para só conferir, sem publicar:
+
+```bash
+python scripts/publicar.py --so-checar
+```
+
+Cada deploy feito pelo script grava o commit e o nome do agente no meta da Vercel, para a próxima checagem conseguir comparar com o HEAD.

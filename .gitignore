@@ -1,3 +1,9 @@
 .DS_Store
 .vercel
 *.b64
+
+# Checagem temporária do PC, gerada pelo script de publicação
+scripts/.checagem-pc.json
+.checagem-pc.json
+__pycache__/
+*.pyc
