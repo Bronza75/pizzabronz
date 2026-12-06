@@ -1,0 +1,3016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzabronz</title>
+<meta name="description" content="Pizzabronz, calculadora de fermento para pizza. Receita por leva, cronograma de trás para a frente, temperatura da água e modo inverso.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<style>
+:root {
+  --bg: #f4efe6;
+  --bg-subtle: #ebe3d5;
+  --card: #fffdf9;
+  --inset: #f7f2e8;
+  --ink: #1f1a17;
+  --ink-soft: #4a4039;
+  --muted: #76685e;
+  --line: #e4dbd0;
+  --line-strong: #cfc2b2;
+
+  --accent: #b84324;
+  --accent-hover: #9a3418;
+  --accent-soft: #fbf0ec;
+  --accent-line: #e6b8a9;
+
+  --cold: #2e5a78;
+  --cold-soft: #edf4f8;
+  --cold-line: #b9d1e0;
+
+  --amber: #c97a1b;
+  --amber-soft: #fef6e8;
+
+  --ok: #2d6a4f;
+  --ok-soft: #edf6f0;
+  --ok-line: #b7dcc4;
+
+  --warn: #9a3412;
+  --warn-soft: #fef3e6;
+  --warn-line: #ebb37c;
+
+  --err: #b91c1c;
+  --err-soft: #fef2f2;
+  --err-line: #f1b5b5;
+
+  --serif: Georgia, "Cambria", "Times New Roman", serif;
+  --sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: "Cascadia Code", "Consolas", ui-monospace, Menlo, monospace;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(31, 26, 23, 0.04), 0 8px 24px rgba(31, 26, 23, 0.045);
+  --shadow-sm: 0 1px 2px rgba(31, 26, 23, 0.06);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 15px/1.5 var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  background-image: radial-gradient(circle at 12% 0%, rgba(184, 67, 36, 0.045) 0%, transparent 45%),
+                    radial-gradient(circle at 88% 8%, rgba(46, 90, 120, 0.04) 0%, transparent 40%);
+  min-height: 100vh;
+}
+
+/* Top accent hairline */
+body::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--amber) 55%, var(--cold) 100%);
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.brand-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 2.7vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0 0 0.3rem;
+  color: var(--ink);
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 58ch;
+}
+
+/* Segmented control (Mode & Tamanho) */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.segmented label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented label:has(input:checked) {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.segmented label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.segmented.compact label {
+  padding: 0.28rem 0.72rem;
+  font-size: 0.8rem;
+}
+
+/* Preset strip */
+.preset-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  align-items: stretch;
+}
+
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.18rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.preset-btn:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.preset-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.preset-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.preset-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.preset-btn[aria-pressed="true"] .preset-dot {
+  background: var(--accent);
+}
+
+.preset-meta {
+  font-size: 0.77rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-soft);
+  font: 600 0.82rem/1 var(--sans);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-ghost:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: var(--inset);
+}
+
+.btn-prim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: 600 0.83rem/1 var(--sans);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.btn-prim:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-prim:active { transform: translateY(1px); }
+
+.btn-prim.copied {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+/* Main Workbench Layout */
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.col-inputs {
+  position: sticky;
+  top: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.col-outputs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 0.85rem;
+  margin-bottom: 0.95rem;
+}
+
+.card-title-group {
+  min-width: 0;
+}
+
+.card h2 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.card-sub {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.card.cold-accent {
+  border-color: var(--cold-line);
+  background: linear-gradient(180deg, #fafdff 0%, var(--card) 48%);
+}
+
+/* Input Groups & Fields */
+.group-label {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 0.55rem;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1rem 0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.72rem 0.8rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.72rem 0.8rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.72rem 0.8rem;
+}
+
+.span-2 { grid-column: span 2; }
+
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.25;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrap input,
+label.field select {
+  width: 100%;
+  height: 40px;
+  font: 500 0.94rem/1.2 var(--sans);
+  font-variant-numeric: tabular-nums;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.input-wrap.has-unit input {
+  padding-right: 2.85rem;
+}
+
+.input-wrap.has-unit-wide input {
+  padding-right: 3.4rem;
+}
+
+.input-wrap .unit {
+  position: absolute;
+  right: 0.65rem;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--muted);
+  pointer-events: none;
+  user-select: none;
+}
+
+.input-wrap input:focus,
+label.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(184, 67, 36, 0.14);
+}
+
+.field.invalid .input-wrap input {
+  border-color: var(--err);
+  background: var(--err-soft);
+}
+
+.field.invalid .input-wrap input:focus {
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+}
+
+.hint {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.3;
+  min-height: 1.05em;
+}
+
+.hint.erro {
+  color: var(--err);
+  font-weight: 600;
+}
+
+/* Advanced Drawer */
+.adv-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.62rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--inset);
+  color: var(--ink);
+  font: 600 0.84rem/1.2 var(--sans);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  text-align: left;
+}
+
+.adv-toggle:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-subtle);
+}
+
+.adv-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.adv-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.adv-toggle[aria-expanded="true"] .adv-chevron {
+  transform: rotate(180deg);
+}
+
+.active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+}
+
+.chip.cold {
+  background: var(--cold-soft);
+  color: var(--cold);
+  border-color: var(--cold-line);
+}
+
+.adv-body {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--line-strong);
+}
+
+/* Custom Toggle Switch */
+.switch-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  margin-top: 0.65rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.switch-row:hover {
+  border-color: var(--line-strong);
+}
+
+.switch-row:has(input:checked) {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.switch-row.cold-switch:has(input:checked) {
+  border-color: var(--cold-line);
+  background: var(--cold-soft);
+}
+
+.switch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.switch-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.switch-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.switch-control {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.switch-control input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switch-track {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background 0.18s ease;
+  position: relative;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  transition: transform 0.18s ease;
+}
+
+.switch-control input:checked + .switch-track {
+  background: var(--accent);
+}
+
+.cold-switch .switch-control input:checked + .switch-track {
+  background: var(--cold);
+}
+
+.switch-control input:checked + .switch-track::after {
+  transform: translateX(16px);
+}
+
+.switch-control input:focus-visible + .switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Baker's % KPI strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.kpi {
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.58rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.kpi.highlight {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.kpi-val {
+  font-size: 1.08rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.kpi.highlight .kpi-val {
+  color: var(--accent);
+}
+
+.kpi-lbl {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.kpi-sub {
+  font-size: 0.71rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.08rem;
+}
+
+/* Inverso Hero Metrics */
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.hero-metric {
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+}
+
+.hero-metric.primary {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.hero-metric .v {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.hero-metric.primary .v { color: var(--accent); }
+
+.hero-metric .l {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-top: 0.25rem;
+}
+
+.hero-metric .d {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.12rem;
+}
+
+/* Tables */
+.scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line-strong);
+  text-align: left;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 0.62rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+th.num, td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Recipe table visual accents */
+.recipe-table tbody tr.row-yeast {
+  background: var(--accent-soft);
+}
+
+.recipe-table tbody tr.row-yeast td {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.recipe-table tbody tr.row-sub td:first-child {
+  padding-left: 1.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.recipe-table tbody tr.row-sub td {
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-top: 0.42rem;
+  padding-bottom: 0.42rem;
+}
+
+.recipe-table th.col-leva,
+.recipe-table td.col-leva {
+  background: rgba(184, 67, 36, 0.055);
+  font-weight: 700;
+}
+
+.recipe-table tr.row-yeast td.col-leva {
+  background: rgba(184, 67, 36, 0.11);
+}
+
+.ing-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.ing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-flour { background: #c89b54; }
+.dot-water { background: #3b7a9e; }
+.dot-salt  { background: #8c8279; }
+.dot-oil   { background: #6b8034; }
+.dot-yeast { background: var(--accent); }
+
+/* Spec grid (key-value pills below tables) */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.45rem 0.9rem;
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  padding: 0.25rem 0;
+}
+
+.spec-item dt {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.spec-item dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Callouts */
+.callout {
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.95rem;
+  margin-top: 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  border: 1px solid transparent;
+  border-left-width: 4px;
+}
+
+.callout strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.88rem;
+}
+
+.callout.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: var(--warn-line);
+  border-left-color: var(--amber);
+}
+
+.callout.info {
+  background: var(--cold-soft);
+  color: var(--cold);
+  border-color: var(--cold-line);
+  border-left-color: var(--cold);
+}
+
+.callout.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: var(--ok-line);
+  border-left-color: var(--ok);
+}
+
+/* Timeline (Cronograma) */
+.phase-bar-wrap {
+  margin: 0.9rem 0 1rem;
+}
+
+.phase-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  gap: 2px;
+}
+
+.phase-seg {
+  height: 100%;
+  min-width: 4px;
+  transition: width 0.25s ease;
+}
+
+.phase-seg.pre { background: var(--amber); }
+.phase-seg.cold { background: var(--cold); }
+.phase-seg.post { background: var(--accent); }
+
+.phase-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.phase-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.phase-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.timeline-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 1rem 0 0.55rem;
+}
+
+.timeline-heading:first-child { margin-top: 0.25rem; }
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 0.9rem 1.75rem;
+}
+
+.timeline li:last-child { padding-bottom: 0; }
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--line);
+}
+
+.timeline li:last-child::before { display: none; }
+
+.timeline li::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--amber);
+}
+
+.timeline li.step-cold::after { border-color: var(--cold); }
+.timeline li.step-div::after { border-color: var(--accent); }
+.timeline li.step-pizza::after {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+}
+
+.tl-action {
+  font-weight: 700;
+  font-size: 0.91rem;
+  color: var(--ink);
+}
+
+.tl-time {
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.12rem 0.52rem;
+  border-radius: 999px;
+}
+
+.timeline li.step-cold .tl-time {
+  color: var(--cold);
+  background: var(--cold-soft);
+}
+
+.tl-note {
+  display: block;
+  font-size: 0.81rem;
+  color: var(--muted);
+  margin-top: 0.16rem;
+}
+
+/* Water Temperature (DDT) */
+.ddt-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.9rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background: var(--cold-soft);
+  border: 1px solid var(--cold-line);
+}
+
+.ddt-result.state-warn {
+  background: var(--warn-soft);
+  border-color: var(--warn-line);
+}
+
+.ddt-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.ddt-temp {
+  font-family: var(--serif);
+  font-size: 2.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--cold);
+}
+
+.ddt-result.state-warn .ddt-temp { color: var(--warn); }
+
+.ddt-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ddt-calc {
+  font-family: var(--mono);
+  font-size: 0.79rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.32rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+/* Lower Full-Width Reference Area */
+.lower-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+/* Resumo para copiar */
+.resumo-box {
+  width: 100%;
+  min-height: 7.5rem;
+  font: 13.5px/1.55 var(--mono);
+  color: var(--ink);
+  background: var(--inset);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+
+.resumo-box:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Sensitivity Matrix Highlights */
+.matrix-table th.col-cur {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.matrix-table td.col-cur,
+.matrix-table tr.row-cur td {
+  background: rgba(184, 67, 36, 0.045);
+}
+
+.matrix-table tr.row-cur td:first-child {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.matrix-table tr.row-cur td.col-cur {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+/* Collapsible Formula & Technical Notes */
+details.formula-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+details.formula-card summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+details.formula-card summary::-webkit-details-marker { display: none; }
+
+details.formula-card summary:hover {
+  background: var(--inset);
+}
+
+.formula-summary-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.formula-summary-sub {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+
+details.formula-card[open] summary .adv-chevron {
+  transform: rotate(180deg);
+}
+
+.formula-body {
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.eq {
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  margin: 0.55rem 0 0.8rem;
+  color: var(--ink);
+}
+
+ul.notas {
+  margin: 0.7rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+ul.notas li { margin: 0.3rem 0; }
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover { color: var(--accent-hover); }
+
+/* Footer */
+.page-footer {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.selftest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+}
+
+.selftest-badge.erro {
+  background: var(--err-soft);
+  color: var(--err);
+  border-color: var(--err-line);
+}
+
+.delta-pos { color: var(--warn); font-weight: 600; }
+.delta-neg { color: var(--cold); font-weight: 600; }
+
+[hidden] { display: none !important; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+  .col-inputs {
+    position: static;
+  }
+  .preset-bar {
+    grid-template-columns: 1fr;
+  }
+  .hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .page { padding: 1.1rem 0.85rem 2.5rem; }
+  .card { padding: 1rem 1rem 1.1rem; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .span-2 { grid-column: auto; }
+  .top-actions { width: 100%; }
+  .top-actions .btn-ghost { width: 100%; }
+  .segmented { width: 100%; }
+  .preset-bar { grid-template-columns: 1fr; }
+  .segmented label { flex: 1; text-align: center; padding: 0.45rem 0.5rem; }
+  .ddt-temp { font-size: 1.75rem; }
+}
+
+/* Área pessoal */
+.pessoal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(31, 26, 23, 0.46);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.pessoal-panel {
+  width: min(520px, 100%);
+  max-height: min(92vh, 760px);
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1.15rem 1.35rem;
+}
+
+.pessoal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.pessoal-head h2 {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.pessoal-estado {
+  display: inline-flex;
+  margin: 0 0 0.65rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid var(--warn-line);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pessoal-user {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.pessoal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.pessoal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pessoal-msg {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.pessoal-msg.erro { color: var(--err); }
+
+.receita-lista {
+  list-style: none;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.receita-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem 0.75rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--inset);
+}
+
+.receita-nome {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.receita-meta {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+
+.receita-notas {
+  margin: 0.28rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.receita-botoes {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--err-line);
+  background: var(--err-soft);
+  color: var(--err);
+  font: 600 0.82rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.btn-danger:hover { background: #fde8e8; }
+
+textarea.field-input,
+.pessoal-form input {
+  width: 100%;
+  font: 500 0.94rem/1.4 var(--sans);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+}
+
+textarea.field-input {
+  min-height: 4.2rem;
+  resize: vertical;
+}
+
+.pessoal-form input:focus,
+textarea.field-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(184, 67, 36, 0.14);
+}
+
+@media (min-width: 700px) {
+  .pessoal-overlay {
+    align-items: center;
+    padding: 1.25rem;
+  }
+  .pessoal-panel {
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+}
+
+/* Print (folha de bancada) */
+@media print {
+  body { background: #fff; }
+  body::before, .preset-bar, .col-inputs, .segmented, .btn-prim, .btn-ghost, .btn-danger, details.formula-card, #sec-resumo, #btn-pessoal, #painel-pessoal { display: none !important; }
+  .workbench { display: block; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-bottom: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div>
+      <div class="brand-eyebrow">Pizzabronz · fórmula própria de fermentação</div>
+      <h1>Pizzabronz</h1>
+      <p class="lead">Receita por leva, cronograma de trás para a frente, temperatura da água e modo inverso pelo fermento já usado.</p>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn-ghost" id="btn-pessoal">Minhas massas</button>
+      <div class="segmented" role="radiogroup" aria-label="Modo da calculadora">
+        <label><input type="radio" name="modo" value="direto" checked> Calcular receita</label>
+        <label><input type="radio" name="modo" value="inverso"> Quanto tempo falta</label>
+      </div>
+    </div>
+  </header>
+
+  <nav class="preset-bar" aria-label="Receitas prontas" id="preset-bar">
+    <!-- Preenchido via JS -->
+  </nav>
+
+  <div class="workbench">
+    <!-- COLUNA ESQUERDA: CONTROLES -->
+    <aside class="col-inputs">
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title-group">
+            <h2>Massa e parâmetros</h2>
+          </div>
+          <div class="segmented compact" role="radiogroup" aria-label="Informar a massa por">
+            <label><input type="radio" name="tamanho" value="panetti" checked> Panetti</label>
+            <label><input type="radio" name="tamanho" value="farinha"> Farinha</label>
+          </div>
+        </div>
+
+        <p class="group-label">Tamanho e levas</p>
+        <div class="grid-2">
+          <label class="field" id="campo-n">
+            <span class="field-label">Número de panetti</span>
+            <span class="input-wrap has-unit"><input id="n" data-key="n" inputmode="numeric"><span class="unit">un.</span></span>
+            <span class="hint" id="hint-n"></span>
+          </label>
+          <label class="field" id="campo-peso">
+            <span class="field-label">Peso por panetto</span>
+            <span class="input-wrap has-unit"><input id="peso" data-key="peso" inputmode="decimal"><span class="unit">g</span></span>
+            <span class="hint" id="hint-peso"></span>
+          </label>
+          <label class="field span-2" id="campo-farinhaTotal" hidden>
+            <span class="field-label">Farinha total</span>
+            <span class="input-wrap has-unit"><input id="farinhaTotal" data-key="farinhaTotal" inputmode="decimal"><span class="unit">g</span></span>
+            <span class="hint" id="hint-farinhaTotal"></span>
+          </label>
+          <label class="field span-2" id="campo-farinhaInv" hidden>
+            <span class="field-label">Farinha total na massa</span>
+            <span class="input-wrap has-unit"><input id="farinhaInv" data-key="farinhaInv" inputmode="decimal"><span class="unit">g</span></span>
+            <span class="hint" id="hint-farinhaInv"></span>
+          </label>
+          <label class="field" id="campo-fermentoInv" hidden>
+            <span class="field-label">Fermento já usado</span>
+            <span class="input-wrap has-unit"><input id="fermentoInv" data-key="fermentoInv" inputmode="decimal"><span class="unit">g</span></span>
+            <span class="hint" id="hint-fermentoInv"></span>
+          </label>
+          <label class="field" id="campo-decorridas" hidden>
+            <span class="field-label">Horas já decorridas</span>
+            <span class="input-wrap has-unit"><input id="decorridas" data-key="decorridas" inputmode="decimal"><span class="unit">h</span></span>
+            <span class="hint" id="hint-decorridas"></span>
+          </label>
+          <label class="field span-2">
+            <span class="field-label">Número de levas</span>
+            <span class="input-wrap has-unit-wide"><input id="levas" data-key="levas" inputmode="numeric"><span class="unit">levas</span></span>
+            <span class="hint" id="hint-levas"></span>
+          </label>
+        </div>
+
+        <hr class="divider">
+
+        <p class="group-label">Fórmula e fermentação</p>
+        <div class="grid-2">
+          <label class="field">
+            <span class="field-label">Hidratação</span>
+            <span class="input-wrap has-unit"><input id="idro" data-key="idro" inputmode="decimal"><span class="unit">%</span></span>
+            <span class="hint" id="hint-idro"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Sal (por litro de água)</span>
+            <span class="input-wrap has-unit-wide"><input id="sal" data-key="sal" inputmode="decimal"><span class="unit">g/L</span></span>
+            <span class="hint" id="hint-sal"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Temperatura ambiente</span>
+            <span class="input-wrap has-unit"><input id="temp" data-key="temp" inputmode="decimal"><span class="unit">°C</span></span>
+            <span class="hint" id="hint-temp"></span>
+          </label>
+          <label class="field">
+            <span class="field-label" id="rotulo-total">Horas totais</span>
+            <span class="input-wrap has-unit"><input id="total" data-key="total" inputmode="decimal"><span class="unit">h</span></span>
+            <span class="hint" id="hint-total"></span>
+            <span id="hint-total-dica" hidden></span>
+          </label>
+          <label class="field span-2">
+            <span class="field-label">Horas na geladeira</span>
+            <span class="input-wrap has-unit"><input id="frigo" data-key="frigo" inputmode="decimal"><span class="unit">h</span></span>
+            <span class="hint" id="hint-frigo"></span>
+          </label>
+        </div>
+
+        <hr class="divider">
+
+        <button type="button" class="adv-toggle" id="btn-avancado" aria-expanded="false" aria-controls="bloco-avancado">
+          <span class="adv-toggle-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            <span>Opções avançadas</span>
+          </span>
+          <svg class="adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <div id="ativos" class="active-chips" hidden></div>
+
+        <div id="bloco-avancado" class="adv-body" hidden>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">Azeite ou gordura</span>
+              <span class="input-wrap has-unit-wide"><input id="gord" data-key="gord" inputmode="decimal"><span class="unit">g/L</span></span>
+              <span class="hint" id="hint-gord"></span>
+            </label>
+            <label class="field">
+              <span class="field-label">Farinha integral</span>
+              <span class="input-wrap has-unit"><input id="integral" data-key="integral" inputmode="decimal"><span class="unit">%</span></span>
+              <span class="hint" id="hint-integral"></span>
+            </label>
+            <label class="field span-2">
+              <span class="field-label">Tipo de fermento</span>
+              <select id="tipo">
+                <option value="fresco">Fermento biológico fresco</option>
+                <option value="seco">Fermento seco ativo (40% do fresco)</option>
+                <option value="instantaneo">Fermento seco instantâneo (1/3 do fresco)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="switch-row">
+            <span class="switch-text">
+              <span class="switch-title">Pizza em assadeira (teglia)</span>
+              <span class="switch-desc">Em assadeira, a temperatura efetiva cai 25%.</span>
+            </span>
+            <span class="switch-control">
+              <input type="checkbox" id="assadeira">
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <label class="switch-row cold-switch">
+            <span class="switch-text">
+              <span class="switch-title">Temperatura real da geladeira</span>
+              <span class="switch-desc">Modelo Q10 nosso no lugar da regra fixa de 10%.</span>
+            </span>
+            <span class="switch-control">
+              <input type="checkbox" id="gelReal">
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <div id="bloco-tgel" style="margin-top: 0.7rem;" hidden>
+            <label class="field">
+              <span class="field-label">Temperatura da geladeira</span>
+              <span class="input-wrap has-unit"><input id="tGel" data-key="tGel" inputmode="decimal"><span class="unit">°C</span></span>
+              <span class="hint" id="hint-tGel"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- COLUNA DIREITA: BANCADA DE RESULTADOS -->
+    <main class="col-outputs">
+      <!-- RECEITA DIRETA -->
+      <section class="card" id="sec-direto">
+        <div class="card-head">
+          <div class="card-title-group">
+            <h2>Receita calculada</h2>
+            <span class="card-sub">Porcentagens do padeiro sobre a farinha e pesos prontos para a balança.</span>
+          </div>
+          <button type="button" class="btn-prim" id="btn-copiar-topo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar resumo</span>
+          </button>
+        </div>
+        <div class="kpi-strip" id="painel-direto" hidden></div>
+        <div id="out-direto"></div>
+      </section>
+
+      <!-- MODO INVERSO -->
+      <section class="card" id="sec-inverso" hidden>
+        <div class="card-head">
+          <div class="card-title-group">
+            <h2>Quanto tempo falta (inverso)</h2>
+            <span class="card-sub">Tempo de fermentação calculado a partir do fermento já usado na massa.</span>
+          </div>
+          <button type="button" class="btn-prim" id="btn-copiar-inv">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar resumo</span>
+          </button>
+        </div>
+        <div class="kpi-strip" id="painel-inverso" hidden></div>
+        <div id="out-inverso"></div>
+      </section>
+
+      <!-- FÓRMULA VS CRONOGRAMA REAL (INVERSO) -->
+      <section class="card" id="sec-real" hidden>
+        <div class="card-head">
+          <div class="card-title-group">
+            <h2>Fórmula contra cronograma real</h2>
+            <span class="card-sub">Compara as horas efetivas da fórmula com o total planejado no relógio.</span>
+          </div>
+        </div>
+        <div id="out-real"></div>
+      </section>
+
+      <!-- GELADEIRA REAL (QUANDO ATIVA) -->
+      <section class="card cold-accent" id="sec-gel" hidden>
+        <div class="card-head">
+          <div class="card-title-group">
+            <h2>Geladeira real no lugar dos 10%</h2>
+            <span class="card-sub">Modelo nosso (Q10). A regra padrão conta cada hora de geladeira como 10% de uma hora em ambiente.</span>
+          </div>
+        </div>
+        <div id="gel-corpo"></div>
+        <ul class="notas">
+          <li>O fator é a razão entre a velocidade do fermento na geladeira e na sala, com Q10 de 4,5 abaixo de 15 °C, 4,2 de 15 a 27 °C e 2,5 de 27 a 32 °C — curva do <a href="https://doughminator.com/en/guide/how-doughminator-calculates/" target="_blank" rel="noopener">Doughminator</a>, calibrada na tabela de TXCraig1 e conferida com a tabela AVPN 2022.</li>
+          <li>O <a href="https://pizzalovers.se/en/calculator/" target="_blank" rel="noopener">PizzaLovers</a> converte cada fase em horas equivalentes a 25 °C e valida o modelo contra os dados Craig e AVPN com margem de 40%.</li>
+          <li>Só a equivalência da geladeira muda. O resto da fórmula é o mesmo. Com a opção desligada, tudo volta aos 10%.</li>
+        </ul>
+      </section>
+
+      <!-- CRONOGRAMA DE TRÁS PARA A FRENTE -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title-group">
+            <h2>Cronograma de trás para a frente</h2>
+            <span class="card-sub">Parte da hora da primeira pizza e volta até a mistura, usando o total e a geladeira da fórmula.</span>
+          </div>
+        </div>
+        <div class="grid-3">
+          <label class="field">
+            <span class="field-label">Data da 1ª pizza</span>
+            <span class="input-wrap"><input id="dataPizza" data-key="data" placeholder="dd/mm/aaaa"></span>
+            <span class="hint" id="hint-data"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Hora da 1ª pizza</span>
+            <span class="input-wrap"><input id="horaPizza" data-key="hora" placeholder="13:00"></span>
+            <span class="hint" id="hint-hora"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Ambiente após geladeira</span>
+            <span class="input-wrap has-unit"><input id="depois" data-key="depois" inputmode="decimal"><span class="unit">h</span></span>
+            <span class="hint" id="hint-depois"></span>
+          </label>
+        </div>
+        <div id="out-cron"></div>
+        <ul class="notas">
+          <li>Total = ambiente antes + geladeira + ambiente depois. As horas efetivas contam a geladeira a 10%, ou pelo fator real quando ligado no Avançado.</li>
+          <li>Com várias levas, os horários valem para a primeira. Datas e horas são só de calendário, sem fuso e sem horário de verão.</li>
+        </ul>
+      </section>
+
+      <!-- TEMPERATURA DA ÁGUA (DDT) -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title-group">
+            <h2>Temperatura da água (DDT)</h2>
+            <span class="card-sub">Regra da temperatura desejada da massa ao fim da mistura.</span>
+          </div>
+        </div>
+        <div class="grid-3">
+          <label class="field">
+            <span class="field-label">Massa final desejada</span>
+            <span class="input-wrap has-unit"><input id="ddt" data-key="ddt" inputmode="decimal"><span class="unit">°C</span></span>
+            <span class="hint" id="hint-ddt"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Temperatura da farinha</span>
+            <span class="input-wrap has-unit"><input id="tFarinha" data-key="tFarinha" inputmode="decimal"><span class="unit">°C</span></span>
+            <span class="hint" id="hint-tFarinha"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Como mistura</span>
+            <select id="tipo-mistura">
+              <option value="batedeira">Batedeira (atrito 12 °C)</option>
+              <option value="mao">À mão (atrito 2 °C)</option>
+              <option value="outro">Outro valor de atrito</option>
+            </select>
+            <span class="hint">ajuste medindo sua massa</span>
+          </label>
+        </div>
+        <div id="campo-atrito" style="margin-top: 0.65rem; max-width: 220px;" hidden>
+          <label class="field">
+            <span class="field-label">Atrito da mistura</span>
+            <span class="input-wrap has-unit"><input id="atrito" data-key="atrito" inputmode="decimal"><span class="unit">°C</span></span>
+            <span class="hint" id="hint-atrito"></span>
+          </label>
+        </div>
+        <div id="out-agua"></div>
+        <ul class="notas">
+          <li>Conta: <code>água = 3 × DDT − sala − farinha − atrito</code>. Atrito de 12 °C (batedeira) e 2 °C (à mão) são referências que variam com o equipamento.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- ÁREA INFERIOR DE REFERÊNCIA -->
+  <div class="lower-stack">
+    <!-- TABELA DE SENSIBILIDADE -->
+    <section class="card" id="sec-tabela" hidden>
+      <div class="card-head">
+        <div class="card-title-group">
+          <h2>Fermento por tempo e temperatura</h2>
+          <span class="card-sub" id="cap-tabela"></span>
+        </div>
+      </div>
+      <div id="out-tabela"></div>
+    </section>
+
+    <!-- RESUMO PARA COPIAR -->
+    <section class="card" id="sec-resumo" hidden>
+      <div class="card-head">
+        <div class="card-title-group">
+          <h2>Resumo para copiar</h2>
+          <span class="card-sub">Pronto para colar no WhatsApp, Keep ou caderno da pizzada.</span>
+        </div>
+        <button type="button" class="btn-prim" id="btn-copiar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar resumo</span>
+        </button>
+      </div>
+      <textarea id="resumo" class="resumo-box" readonly></textarea>
+    </section>
+
+    <!-- A FÓRMULA E REFERÊNCIAS (EXPANSÍVEL) -->
+    <details class="formula-card">
+      <summary>
+        <div>
+          <span class="formula-summary-title">A fórmula de fermentação, limites e referências</span>
+          <span class="formula-summary-sub">Equações da fórmula própria, limites e fontes do modelo de geladeira.</span>
+        </div>
+        <svg class="adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="formula-body">
+        <p style="margin-top: 0.9rem;">Hora efetiva da fórmula própria, com a geladeira contando 10%:</p>
+        <p class="eq">c = T − 0,9 · F</p>
+        <p>Fração de fermento fresco sobre a farinha, com <em>i</em> a hidratação em %, <em>s</em> o sal e <em>g</em> a gordura em g por litro de água, <em>TA</em> a temperatura em °C:</p>
+        <p class="eq">h = 2250 · (1 + s/200) · (1 + g/300) / ((4,2·i − 80 − 0,0305·i²) · TA<sup>2,5</sup> · c<sup>1,2</sup>)</p>
+        <p>Fermento fresco em gramas é a farinha vezes <em>h</em>. O modo inverso resolve a mesma equação para <em>c</em>. Com a geladeira real ligada no Avançado, o 0,9 da primeira linha vira 1 menos o fator da geladeira, e nada mais muda.</p>
+        <ul class="notas">
+          <li><strong>Panetti e peso:</strong> a massa total (número vezes peso) vira farinha, nos dois modos: <code>Farinha = 100000 · massa ÷ (i·(s+g) + 1000·(i+100))</code>.</li>
+          <li><strong>Modo inverso:</strong> a farinha pode vir dos panetti e do peso, pela mesma conta, ou ser informada. O tempo sai do fermento já usado sobre essa farinha.</li>
+          <li><strong>Fermento seco ativo e instantâneo:</strong> convenção deste app. Seco ativo = 40% e instantâneo = 1/3 do fresco.</li>
+        </ul>
+
+        <div class="callout warn">
+          <strong>Limite da fórmula</strong>
+          Por padrão, a fórmula não considera a temperatura real da geladeira — ela desconta 90% das horas de geladeira. O modelo de geladeira real do Avançado corrige isso em parte, mas é nosso e continua ignorando o quanto a massa ainda está morna ao entrar.
+        </div>
+
+        <p style="font-size: 0.8rem; color: var(--muted); margin: 0.85rem 0 0;">
+          Fontes do modelo de geladeira e da temperatura da água:
+          <a href="https://www.pizzablab.com/calculators/fdt-calculator/" target="_blank" rel="noopener">PizzaBlab DDT</a> ·
+          <a href="https://doughminator.com/en/guide/how-doughminator-calculates/" target="_blank" rel="noopener">Doughminator Q10</a> ·
+          <a href="https://pizzalovers.se/en/calculator/" target="_blank" rel="noopener">PizzaLovers</a>.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <footer class="page-footer">
+    <span>Pizzabronz · a calculadora funciona sem conta</span>
+    <span id="selftest" class="selftest-badge"></span>
+  </footer>
+
+</div>
+
+<div id="painel-pessoal" class="pessoal-overlay" hidden>
+  <div class="pessoal-panel" role="dialog" aria-modal="true" aria-labelledby="pessoal-titulo">
+    <div class="pessoal-head">
+      <div>
+        <h2 id="pessoal-titulo">Minhas massas</h2>
+        <span class="card-sub">Só a sua conta. A calculadora pública não precisa de login.</span>
+      </div>
+      <button type="button" class="btn-ghost" id="btn-pessoal-fechar">Fechar</button>
+    </div>
+
+    <div id="pessoal-off">
+      <p class="pessoal-estado">não configurado</p>
+      <p id="pessoal-off-texto">Falta a URL e a chave anon em <code>supabase-config.js</code>. Enquanto isso, a calculadora pública continua normal.</p>
+    </div>
+
+    <div id="pessoal-login" hidden>
+      <form id="form-login" class="pessoal-form">
+        <label class="field">
+          <span class="field-label">E-mail</span>
+          <input id="login-email" type="email" autocomplete="username" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Senha</span>
+          <input id="login-senha" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="hint">O cadastro não é feito por aqui.</p>
+        <div class="pessoal-actions">
+          <button type="submit" class="btn-prim" id="btn-entrar">Entrar</button>
+        </div>
+        <p id="login-msg" class="pessoal-msg erro" hidden></p>
+      </form>
+    </div>
+
+    <div id="pessoal-app" hidden>
+      <div class="pessoal-user">
+        <span id="pessoal-email"></span>
+        <button type="button" class="btn-ghost" id="btn-sair">Sair</button>
+      </div>
+      <form id="form-salvar" class="pessoal-form">
+        <label class="field">
+          <span class="field-label">Nome da massa</span>
+          <input id="receita-nome" maxlength="80" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Notas</span>
+          <textarea id="receita-notas" class="field-input" maxlength="2000"></textarea>
+        </label>
+        <div class="pessoal-actions">
+          <button type="submit" class="btn-prim" id="btn-salvar">Salvar massa atual</button>
+        </div>
+        <p id="salvar-msg" class="pessoal-msg" hidden></p>
+      </form>
+      <ul id="lista-receitas" class="receita-lista"></ul>
+    </div>
+  </div>
+</div>
+
+<script src="supabase-config.js"></script>
+<script>
+/* Motor da fórmula própria de fermentação, com Q10 e DDT. Os números não mudam. */
+const YEAST_FACTOR = { fresco: 1, seco: 0.4, instantaneo: 1 / 3 };
+const YEAST_LABEL = {
+  fresco: "Fermento biológico fresco",
+  seco: "Fermento seco ativo",
+  instantaneo: "Fermento seco instantâneo",
+};
+
+function idroTerm(idro) { return 4.2 * idro - 80 - 0.0305 * idro * idro; }
+function tempEff(temp, assadeira) { return temp * (1 - 0.25 * (assadeira ? 1 : 0)); }
+function fracaoFermento(idro, sal, gord, temp, c) {
+  return (2250 * (1 + sal / 200) * (1 + gord / 300)) / (idroTerm(idro) * Math.pow(temp, 2.5) * Math.pow(c, 1.2));
+}
+function horasDeFermento(fracao, idro, sal, gord, temp) {
+  const num = 2250 * (1 + sal / 200) * (1 + gord / 300);
+  return Math.pow(num / (idroTerm(idro) * Math.pow(temp, 2.5) * fracao), 1 / 1.2);
+}
+function farinhaDeMassa(massa, idro, sal, gord) {
+  const C = idro * (sal + gord) + 1000 * (idro + 100);
+  return (1e5 * massa) / C;
+}
+function ingredientes(farinha, idro, sal, gord) {
+  const agua = (farinha * idro) / 100;
+  return { farinha, agua, sal: (sal * agua) / 1000, gordura: (gord * agua) / 1000 };
+}
+function logTaxa(t) {
+  const q1 = Math.log(4.5), q2 = Math.log(4.2), q3 = Math.log(2.5);
+  if (t <= 15) return ((t - 15) / 10) * q1;
+  if (t <= 27) return ((t - 15) / 10) * q2;
+  if (t <= 32) return (12 / 10) * q2 + ((t - 27) / 10) * q3;
+  return (12 / 10) * q2 + (5 / 10) * q3;
+}
+function fatorGeladeira(tGel, sala) { return Math.exp(logTaxa(tGel) - logTaxa(sala)); }
+function pesoGel(f) { return f === null ? 0.1 : f; }
+function horasEfetivas(total, geladeira, f) {
+  if (f === null) return total - (9 * geladeira) / 10;
+  return total - (1 - f) * geladeira;
+}
+function ambienteDeC(c, geladeira, f) { return c - pesoGel(f) * geladeira; }
+function relogioDeC(c, geladeira, f) {
+  if (f === null) return c + 0.9 * geladeira;
+  return c + (1 - f) * geladeira;
+}
+function geladeiraEquivalente(f, sala) {
+  let lo = 0, hi = sala;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (fatorGeladeira(mid, sala) > f) hi = mid; else lo = mid;
+  }
+  return (lo + hi) / 2;
+}
+function tempEquilibrio(modeloReal, tGel, fracao, idro, sal, gord, assadeira, tempAtual, cFormulaAtual, cReal, totalReal, geladeira) {
+  if (!modeloReal) return tempAtual * Math.pow(cFormulaAtual / cReal, 1.2 / 2.5);
+  const g = (ta) => horasDeFermento(fracao, idro, sal, gord, tempEff(ta, assadeira)) - (totalReal - geladeira + fatorGeladeira(tGel, ta) * geladeira);
+  let lo = 15, hi = 35;
+  const glo = g(lo), ghi = g(hi);
+  if (glo * ghi > 0) return null;
+  for (let i = 0; i < 80; i++) {
+    const mid = (lo + hi) / 2;
+    if (g(mid) * glo > 0) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+function parseData(s) {
+  const t = String(s).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!t) return null;
+  const d = Number(t[1]), m = Number(t[2]), y = Number(t[3]);
+  const chk = new Date(Date.UTC(y, m - 1, d));
+  if (chk.getUTCFullYear() !== y || chk.getUTCMonth() !== m - 1 || chk.getUTCDate() !== d) return null;
+  return { y, m, d };
+}
+function parseHora(s) {
+  const t = String(s).trim().toLowerCase().match(/^(\d{1,2})(?:[:h](\d{2})?)?$/);
+  if (!t) return null;
+  const hh = Number(t[1]), mm = t[2] ? Number(t[2]) : 0;
+  if (hh > 23 || mm > 59) return null;
+  return { hh, mm };
+}
+function planejar(totalH, geladeiraH, depoisH, pizzaMs, f) {
+  const efetivas = horasEfetivas(totalH, geladeiraH, f);
+  const base = { ok: false, erro: "", rpre: 0, total: totalH, efetivas, mix: 0, entra: 0, sai: 0, pizza: pizzaMs };
+  let rpre = totalH - geladeiraH - depoisH;
+  if (rpre < -0.05) { base.erro = "falta"; base.rpre = rpre; return base; }
+  if (rpre < 0) rpre = 0;
+  const min = (h) => Math.round(h * 60) * 60000;
+  const sai = pizzaMs - min(depoisH);
+  const entra = sai - min(geladeiraH);
+  const mix = entra - min(rpre);
+  return { ok: true, erro: "", rpre, total: totalH, efetivas, mix, entra, sai, pizza: pizzaMs };
+}
+function aguaIdeal(ddt, sala, farinha, atrito) { return ddt * 3 - sala - farinha - atrito; }
+function parseNum(s) {
+  const t = String(s).trim().replace(",", ".");
+  if (t === "") return NaN;
+  return Number(t);
+}
+function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
+function fmtN(x) { return (Math.round(x * 10) / 10).toString().replace(".", ","); }
+function fmtH(h) {
+  const total = Math.round(h * 60);
+  const hh = Math.floor(total / 60), mm = total % 60;
+  return fmt(h, 2) + " h (" + hh + " h " + mm + " min)";
+}
+function fmtClock(h) {
+  const total = Math.round(h * 60);
+  const hh = Math.floor(total / 60) % 24, mm = total % 60;
+  return hh + "h" + (mm === 0 ? "" : (mm < 10 ? "0" : "") + mm);
+}
+function fmtMoment(ms) {
+  const dias = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const dt = new Date(ms);
+  const dd = dt.getUTCDate(), mo = dt.getUTCMonth() + 1;
+  return dias[dt.getUTCDay()] + ", " + (dd < 10 ? "0" : "") + dd + "/" + (mo < 10 ? "0" : "") + mo + " · " + fmtClock(dt.getUTCHours() + dt.getUTCMinutes() / 60);
+}
+function fmtMomentPlain(ms) {
+  const dias = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const dt = new Date(ms);
+  const dd = dt.getUTCDate(), mo = dt.getUTCMonth() + 1;
+  return dias[dt.getUTCDay()] + ", " + (dd < 10 ? "0" : "") + dd + "/" + (mo < 10 ? "0" : "") + mo + ", " + fmtClock(dt.getUTCHours() + dt.getUTCMinutes() / 60);
+}
+function fmtSinal(x, d) { return (x >= 0 ? "+" : "−") + fmt(Math.abs(x), d); }
+function inRange(x, lo, hi) { return !isNaN(x) && x >= lo && x <= hi; }
+
+const PRESETS = {
+  bronza: {
+    titulo: "Bronza padrão",
+    meta: "22 × 220 g · 63% · 2 levas · 8 h",
+    modo: "direto", tamanho: "panetti",
+    n: "22", peso: "220", idro: "63", sal: "42.6", gord: "15.8", temp: "22",
+    total: "8", frigo: "0", integral: "5", farinhaInv: "2905", fermentoInv: "4.9",
+    levas: "2", depois: "3", farinhaTotal: "2905",
+  },
+  padrao: {
+    titulo: "Clássica",
+    meta: "1 × 200 g · 65% · 50 g/L · 24 h",
+    modo: "direto", tamanho: "panetti",
+    n: "1", peso: "200", idro: "65", sal: "50", gord: "0", temp: "20",
+    total: "24", frigo: "0", integral: "0", farinhaInv: "120", fermentoInv: "0.3",
+    levas: "1", depois: "2", farinhaTotal: "120",
+  },
+};
+
+function selfTest() {
+  const errs = [];
+  const cRef = horasDeFermento(3.8 / 1500, 63, 42.6, 15.8, 22);
+  if (Math.abs(cRef - 5.5751) > 0.01) errs.push("referência: " + cRef);
+  const farinha = farinhaDeMassa(22 * 220, 63, 42.6, 15.8);
+  const yeast = farinha * fracaoFermento(63, 42.6, 15.8, 22, 8);
+  const cInv = horasDeFermento(yeast / farinha, 63, 42.6, 15.8, 22);
+  if (Math.abs(cInv - 8) > 1e-9) errs.push("ida e volta: " + cInv);
+  if (Math.abs(horasEfetivas(23, 18.5, null) - 6.35) > 1e-9) errs.push("10%");
+  const f = fatorGeladeira(4, 22);
+  if (Math.abs(f - 0.07) > 0.001) errs.push("fator 4/22: " + f);
+  if (Math.abs(aguaIdeal(23, 22, 22, 12) - 13) > 1e-9) errs.push("agua");
+  return { ok: errs.length === 0, errs, cRef, farinha, yeast };
+}
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const touched = new Set();
+
+  function dataHojeLocal() {
+    const dt = new Date();
+    const dd = dt.getDate(), mo = dt.getMonth() + 1, y = dt.getFullYear();
+    return (dd < 10 ? "0" : "") + dd + "/" + (mo < 10 ? "0" : "") + mo + "/" + y;
+  }
+
+  const state = {
+    preset: "bronza",
+    modo: "direto",
+    tamanho: "panetti",
+    n: "22", peso: "220", farinhaTotal: "2905",
+    idro: "63", sal: "42.6", gord: "15.8", temp: "22",
+    total: "8", frigo: "0", integral: "5",
+    tipo: "fresco", assadeira: false,
+    farinhaInv: "2905", fermentoInv: "4.9", decorridas: "0",
+    levas: "2", dataPizza: dataHojeLocal(), horaPizza: "13:00", depois: "3",
+    ddt: "23", tFarinha: "22", mistura: "batedeira", atrito: "12",
+    avancado: false, gelReal: false, tGel: "4",
+  };
+
+  function aplicar(chave) {
+    const p = PRESETS[chave];
+    if (!p) return;
+    state.preset = chave;
+    state.modo = p.modo;
+    state.tamanho = p.tamanho;
+    state.n = p.n; state.peso = p.peso; state.idro = p.idro; state.sal = p.sal; state.gord = p.gord;
+    state.temp = p.temp; state.total = p.total; state.frigo = p.frigo; state.integral = p.integral;
+    state.farinhaInv = p.farinhaInv; state.fermentoInv = p.fermentoInv;
+    state.farinhaTotal = p.farinhaTotal || p.farinhaInv;
+    state.decorridas = "0";
+    state.tipo = "fresco";
+    state.assadeira = false;
+    state.levas = p.levas;
+    state.depois = p.depois;
+    state.ddt = "23";
+    state.tFarinha = p.temp;
+    state.mistura = "batedeira";
+    state.atrito = "12";
+    state.gelReal = false;
+    state.tGel = "4";
+    touched.clear();
+    syncForm();
+    render();
+  }
+
+  function val(id) { return $(id).value; }
+
+  function readForm() {
+    state.modo = document.querySelector("input[name=modo]:checked").value;
+    state.tamanho = document.querySelector("input[name=tamanho]:checked").value;
+    state.n = val("n"); state.peso = val("peso"); state.farinhaTotal = val("farinhaTotal");
+    state.idro = val("idro"); state.sal = val("sal"); state.gord = val("gord"); state.temp = val("temp");
+    state.total = val("total"); state.frigo = val("frigo"); state.integral = val("integral");
+    state.tipo = $("tipo").value; state.assadeira = $("assadeira").checked;
+    state.farinhaInv = val("farinhaInv"); state.fermentoInv = val("fermentoInv"); state.decorridas = val("decorridas");
+    state.levas = val("levas"); state.dataPizza = val("dataPizza"); state.horaPizza = val("horaPizza"); state.depois = val("depois");
+    state.ddt = val("ddt"); state.tFarinha = val("tFarinha"); state.mistura = $("tipo-mistura").value; state.atrito = val("atrito");
+    state.gelReal = $("gelReal").checked; state.tGel = val("tGel");
+  }
+
+  function syncForm() {
+    document.querySelector("input[name=modo][value=" + state.modo + "]").checked = true;
+    document.querySelector("input[name=tamanho][value=" + state.tamanho + "]").checked = true;
+    document.querySelectorAll(".preset-btn").forEach((b) => {
+      b.setAttribute("aria-pressed", b.dataset.preset === state.preset ? "true" : "false");
+    });
+    $("n").value = state.n; $("peso").value = state.peso; $("farinhaTotal").value = state.farinhaTotal;
+    $("idro").value = state.idro; $("sal").value = state.sal; $("gord").value = state.gord; $("temp").value = state.temp;
+    $("total").value = state.total; $("frigo").value = state.frigo; $("integral").value = state.integral;
+    $("tipo").value = state.tipo; $("assadeira").checked = state.assadeira;
+    $("farinhaInv").value = state.farinhaInv; $("fermentoInv").value = state.fermentoInv; $("decorridas").value = state.decorridas;
+    $("levas").value = state.levas; $("dataPizza").value = state.dataPizza; $("horaPizza").value = state.horaPizza; $("depois").value = state.depois;
+    $("ddt").value = state.ddt; $("tFarinha").value = state.tFarinha; $("tipo-mistura").value = state.mistura; $("atrito").value = state.atrito;
+    $("gelReal").checked = state.gelReal; $("tGel").value = state.tGel;
+    $("btn-avancado").setAttribute("aria-expanded", state.avancado ? "true" : "false");
+  }
+
+  function hint(id, dica, erro) {
+    const el = $("hint-" + id);
+    if (!el) return;
+    const show = Boolean(erro && touched.has(id));
+    el.textContent = show ? erro : dica;
+    el.className = "hint" + (show ? " erro" : "");
+    const field = el.closest("label.field");
+    if (field) field.classList.toggle("invalid", show);
+  }
+
+  function calcular() {
+    const nI = parseNum(state.idro), nS = parseNum(state.sal), nG = parseNum(state.gord), nT = parseNum(state.temp);
+    const nL = parseNum(state.levas), nN = parseNum(state.n), nP = parseNum(state.peso);
+    const nFT = parseNum(state.farinhaTotal), nTot = parseNum(state.total), nF = parseNum(state.frigo);
+    const nInt = parseNum(state.integral), nFarInv = parseNum(state.farinhaInv), nFerInv = parseNum(state.fermentoInv);
+    const nDec = parseNum(state.decorridas), nTg = parseNum(state.tGel);
+    const levasOk = !isNaN(nL) && nL >= 1 && nL <= 20 && nL % 1 === 0;
+    const lev = levasOk ? nL : 1;
+    const fator = YEAST_FACTOR[state.tipo];
+    const nomeTipo = YEAST_LABEL[state.tipo];
+    const fe = {};
+
+    if (!inRange(nI, 50, 100)) fe.idro = "Informe um valor de 50 a 100.";
+    if (!inRange(nS, 0, 70)) fe.sal = "Informe um valor de 0 a 70.";
+    if (!inRange(nG, 0, 150)) fe.gord = "Informe um valor de 0 a 150.";
+    if (!inRange(nT, 15, 35)) fe.temp = "Informe um valor de 15 a 35.";
+    if (!levasOk) fe.levas = "Informe um inteiro de 1 a 20.";
+
+    if (state.modo === "direto") {
+      if (state.tamanho === "panetti") {
+        if (isNaN(nN) || nN < 1 || nN % 1 !== 0) fe.n = "Inteiro de 1 ou mais.";
+        if (isNaN(nP) || nP <= 0) fe.peso = "Maior que 0.";
+      } else if (isNaN(nFT) || nFT <= 0) fe.farinhaTotal = "Maior que 0.";
+      if (!inRange(nTot, 3, 96)) fe.total = "Informe de 3 a 96 h.";
+      if (isNaN(nF) || nF < 0) fe.frigo = "Informe 0 ou mais.";
+      else if (nF !== 0 && nF > nTot - 1) fe.frigo = "No máximo o total menos 1 h.";
+      if (!inRange(nInt, 0, 100)) fe.integral = "Informe de 0 a 100.";
+    } else {
+      if (state.tamanho === "panetti") {
+        if (isNaN(nN) || nN < 1 || nN % 1 !== 0) fe.n = "Inteiro de 1 ou mais.";
+        if (isNaN(nP) || nP <= 0) fe.peso = "Maior que 0.";
+      } else if (isNaN(nFarInv) || nFarInv <= 0) fe.farinhaInv = "Maior que 0.";
+      if (isNaN(nFerInv) || nFerInv <= 0) fe.fermentoInv = "Maior que 0.";
+      if (isNaN(nF) || nF < 0) fe.frigo = "Informe 0 ou mais.";
+      if (isNaN(nDec) || nDec < 0) fe.decorridas = "Informe 0 ou mais.";
+      if (state.total.trim() !== "" && (isNaN(nTot) || nTot <= nF)) fe.total = "Maior que a geladeira ou deixe vazio.";
+    }
+
+    const dataP = parseData(state.dataPizza);
+    const horaP = parseHora(state.horaPizza);
+    const nDepois = parseNum(state.depois);
+    if (!dataP) fe.data = "Use dd/mm/aaaa, ex. 15/08/2027.";
+    if (!horaP) fe.hora = "Use hh:mm, ex. 13:00.";
+    if (isNaN(nDepois) || nDepois < 0) fe.depois = "Informe 0 ou mais.";
+
+    const nDdt = parseNum(state.ddt), nTF = parseNum(state.tFarinha), nAt = parseNum(state.atrito);
+    if (isNaN(nDdt)) fe.ddt = "Informe um número.";
+    if (isNaN(nTF)) fe.tFarinha = "Informe um número.";
+    if (isNaN(nAt)) fe.atrito = "Informe um número.";
+
+    if (state.gelReal) {
+      if (!inRange(nTg, 0, 12)) fe.tGel = "Informe de 0 a 12 °C.";
+      else if (!isNaN(nT) && nTg >= nT) fe.tGel = "Mais fria que a sala.";
+    }
+
+    const ok = (chaves) => chaves.every((k) => fe[k] === undefined);
+    const fGel = state.gelReal && !fe.tGel && !fe.temp ? fatorGeladeira(nTg, nT) : null;
+    const textoGel = fGel !== null ? "geladeira real a " + fmt(nTg, 1) + " °C (fator " + fmt(fGel, 3) + ")" : "geladeira contada a 10%";
+
+    let direto = null;
+    const chavesDireto = ["idro", "sal", "gord", "temp", "levas", state.tamanho === "panetti" ? "n" : "farinhaTotal", "total", "frigo", "integral", "tGel"].concat(state.tamanho === "panetti" ? ["peso"] : []);
+    if (state.modo === "direto" && ok(chavesDireto)) {
+      const massa = state.tamanho === "panetti" ? nN * nP : 0;
+      const farinha = state.tamanho === "panetti" ? farinhaDeMassa(massa, nI, nS, nG) : nFT;
+      const ing = ingredientes(farinha, nI, nS, nG);
+      const c = horasEfetivas(nTot, nF, fGel);
+      const h = fracaoFermento(nI, nS, nG, tempEff(nT, state.assadeira), c);
+      const fresco = farinha * h;
+      direto = { massa, ing, c, h, fresco, fermento: fresco * fator, ambiente: nTot - nF };
+    }
+
+    const massaInv = state.tamanho === "panetti" && !isNaN(nN) && !isNaN(nP) ? nN * nP : 0;
+    const farinhaInvCalc = state.tamanho === "panetti"
+      ? (!fe.n && !fe.peso && !fe.idro && !fe.sal && !fe.gord ? farinhaDeMassa(massaInv, nI, nS, nG) : NaN)
+      : nFarInv;
+    let inverso = null;
+    const chavesInverso = ["idro", "sal", "gord", "temp", "levas", state.tamanho === "panetti" ? "n" : "farinhaInv", "fermentoInv", "frigo", "decorridas", "tGel"].concat(state.tamanho === "panetti" ? ["peso"] : []);
+    if (state.modo === "inverso" && ok(chavesInverso) && !isNaN(farinhaInvCalc) && farinhaInvCalc > 0) {
+      const fracao = (nFerInv / fator) / farinhaInvCalc;
+      const c = horasDeFermento(fracao, nI, nS, nG, tempEff(nT, state.assadeira));
+      inverso = { fracao, fresco: nFerInv / fator, c, ambienteNec: ambienteDeC(c, nF, fGel), relogio: relogioDeC(c, nF, fGel), faltam: Math.max(0, ambienteDeC(c, nF, fGel) - nDec) };
+    }
+
+    let real = null;
+    if (inverso && !fe.total && !isNaN(nTot) && !isNaN(nF) && nF >= 0 && nTot > nF) {
+      const cReal = horasEfetivas(nTot, nF, fGel);
+      const fracaoReal = fracaoFermento(nI, nS, nG, tempEff(nT, state.assadeira), cReal);
+      real = {
+        cReal, ambiente: nTot - nF, dif: cReal - inverso.c,
+        pedido: farinhaInvCalc * fracaoReal * fator,
+        equilibrio: tempEquilibrio(fGel !== null, nTg, inverso.fracao, nI, nS, nG, state.assadeira, nT, inverso.c, cReal, nTot, nF),
+      };
+    }
+
+    const cronOk = !fe.data && !fe.hora && !fe.depois;
+    const pizzaMs = dataP && horaP ? Date.UTC(dataP.y, dataP.m - 1, dataP.d, horaP.hh, horaP.mm) : NaN;
+    const totalFormula = state.modo === "direto" ? (direto ? nTot : null) : (inverso ? inverso.relogio : null);
+    const geladeiraOk = !isNaN(nF) && nF >= 0;
+    const plano = cronOk && totalFormula !== null && geladeiraOk ? planejar(totalFormula, nF, nDepois, pizzaMs, fGel) : null;
+    const planoReal = state.modo === "inverso" && real && cronOk && geladeiraOk ? planejar(nTot, nF, nDepois, pizzaMs, fGel) : null;
+    const agua = (!fe.ddt && !fe.tFarinha && !fe.atrito && !fe.temp) ? aguaIdeal(nDdt, nT, nTF, nAt) : null;
+
+    return { fe, nI, nS, nG, nT, nL, nN, nP, nFT, nTot, nF, nInt, nFarInv, nFerInv, nDec, nTg, nDepois, nDdt, nTF, nAt, lev, fator, nomeTipo, fGel, textoGel, direto, inverso, farinhaInvCalc, massaInv, real, plano, planoReal, agua, cronOk, totalFormula };
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+
+  function tabela(cols, rows, alignEndFrom, extraClass) {
+    let h = "<div class='scroll'><table" + (extraClass ? " class='" + extraClass + "'" : "") + "><thead><tr>";
+    cols.forEach((c, i) => { h += "<th" + (i >= alignEndFrom ? " class='num'" : "") + ">" + esc(c) + "</th>"; });
+    h += "</tr></thead><tbody>";
+    rows.forEach((r) => {
+      h += "<tr>";
+      r.forEach((c, i) => {
+        if (typeof c === "object" && c !== null) {
+          h += "<td class='" + (i >= alignEndFrom ? "num " : "") + (c.cls || "") + "'>" + esc(c.text) + "</td>";
+        } else {
+          h += "<td" + (i >= alignEndFrom ? " class='num'" : "") + ">" + esc(c) + "</td>";
+        }
+      });
+      h += "</tr>";
+    });
+    return h + "</tbody></table></div>";
+  }
+
+  function specGrid(items) {
+    return "<dl class='spec-grid'>" + items.map((it) => "<div class='spec-item'><dt>" + esc(it[0]) + "</dt><dd>" + esc(it[1]) + "</dd></div>").join("") + "</dl>";
+  }
+
+  function renderPhaseBar(p, nF, nDepois) {
+    const tot = Math.max(p.total, 0.01);
+    const pPre = (p.rpre / tot) * 100;
+    const pCold = (nF / tot) * 100;
+    const pPost = (nDepois / tot) * 100;
+    let bar = "<div class='phase-bar-wrap'><div class='phase-bar' aria-hidden='true'>";
+    if (p.rpre > 0.02) bar += "<div class='phase-seg pre' style='width:" + pPre.toFixed(2) + "%'></div>";
+    if (nF > 0) bar += "<div class='phase-seg cold' style='width:" + pCold.toFixed(2) + "%'></div>";
+    if (nDepois > 0) bar += "<div class='phase-seg post' style='width:" + pPost.toFixed(2) + "%'></div>";
+    bar += "</div><div class='phase-legend'>";
+    if (p.rpre > 0.02) bar += "<span><i style='background:var(--amber)'></i>Ambiente antes: " + fmt(p.rpre, 1) + " h</span>";
+    if (nF > 0) bar += "<span><i style='background:var(--cold)'></i>Geladeira: " + fmt(nF, 1) + " h</span>";
+    if (nDepois > 0) bar += "<span><i style='background:var(--accent)'></i>Ambiente após: " + fmt(nDepois, 1) + " h</span>";
+    bar += "<span>Total: " + fmt(p.total, 1) + " h (" + fmt(p.efetivas, 2) + " h efetivas)</span>";
+    bar += "</div></div>";
+    return bar;
+  }
+
+  function linhasPlano(p, nF, nDepois) {
+    const itens = [];
+    itens.push({
+      cls: "step-mix",
+      time: fmtMoment(p.mix),
+      action: "Misturar a massa",
+      note: nF > 0
+        ? (p.rpre < 0.02 ? "Vai para a geladeira logo depois de misturar" : "Ambiente por " + fmt(p.rpre, 2) + " h antes da geladeira")
+        : "Ambiente por " + fmt(p.rpre, 2) + " h até a divisão",
+    });
+    if (nF > 0) {
+      itens.push({ cls: "step-cold", time: fmtMoment(p.entra), action: "Entrar na geladeira", note: "Maturação a frio por " + fmt(nF, 2) + " h" });
+      itens.push({ cls: "step-div", time: fmtMoment(p.sai), action: "Sair da geladeira e dividir a frio", note: "Ambiente por " + fmt(nDepois, 2) + " h até o forno" });
+    } else {
+      itens.push({ cls: "step-div", time: fmtMoment(p.sai), action: "Dividir e bolear", note: "Ambiente por " + fmt(nDepois, 2) + " h até o forno" });
+    }
+    itens.push({ cls: "step-pizza", time: fmtMoment(p.pizza), action: "Primeira pizza", note: "Total de " + fmt(p.total, 2) + " h · " + fmt(p.efetivas, 2) + " h efetivas" });
+
+    return renderPhaseBar(p, nF, nDepois) +
+      "<ol class='timeline'>" +
+      itens.map((it) => "<li class='" + it.cls + "'><div class='tl-row'><span class='tl-action'>" + esc(it.action) + "</span><span class='tl-time'>" + esc(it.time) + "</span></div><span class='tl-note'>" + esc(it.note) + "</span></li>").join("") +
+      "</ol>";
+  }
+
+  function renderKpis(containerId, base, r, mult) {
+    const el = $(containerId);
+    if (!base) { el.hidden = true; return; }
+    const massa = base.ing.farinha + base.ing.agua + base.ing.sal + base.ing.gordura;
+    const cards = [
+      { v: fmt(base.ing.farinha, 0) + " g", l: "Farinha", d: mult ? fmt(base.ing.farinha / r.lev, 0) + " g / leva" : "", hi: false },
+      { v: fmt(massa, 0) + " g", l: "Massa total", d: mult ? fmt(massa / r.lev, 0) + " g / leva" : "sem fermento", hi: false },
+      { v: fmt(r.nI, 1) + "%", l: "Hidratação", d: "", hi: false },
+      { v: fmt((base.ing.sal / base.ing.farinha) * 100, 2) + "%", l: "Sal", d: fmt(r.nS, 1) + " g/L água", hi: false },
+    ];
+    if (base.ing.gordura > 0) {
+      cards.push({ v: fmt((base.ing.gordura / base.ing.farinha) * 100, 2) + "%", l: "Azeite / gord.", d: fmt(r.nG, 1) + " g/L água", hi: false });
+    }
+    cards.push({ v: fmt((base.ferm / base.ing.farinha) * 100, 3) + "%", l: "Fermento", d: r.nomeTipo.replace("Fermento ", ""), hi: true });
+    el.innerHTML = cards.map((c) =>
+      "<div class='kpi" + (c.hi ? " highlight" : "") + "'><div class='kpi-val'>" + esc(c.v) + "</div><div class='kpi-lbl'>" + esc(c.l) + "</div>" + (c.d ? "<div class='kpi-sub'>" + esc(c.d) + "</div>" : "") + "</div>"
+    ).join("");
+    el.hidden = false;
+  }
+
+  function render() {
+    readForm();
+    const r = calcular();
+    const st = state;
+    const mult = r.lev > 1;
+
+    // Visibilidade
+    $("bloco-avancado").hidden = !st.avancado;
+    $("btn-avancado").setAttribute("aria-expanded", st.avancado ? "true" : "false");
+    $("bloco-tgel").hidden = !st.avancado || !st.gelReal;
+    $("sec-gel").hidden = !(st.gelReal && r.fGel !== null);
+    $("sec-direto").hidden = st.modo !== "direto";
+    $("sec-inverso").hidden = st.modo !== "inverso";
+    $("campo-n").hidden = st.tamanho !== "panetti";
+    $("campo-peso").hidden = st.tamanho !== "panetti";
+    $("campo-farinhaTotal").hidden = !(st.modo === "direto" && st.tamanho === "farinha");
+    $("campo-farinhaInv").hidden = !(st.modo === "inverso" && st.tamanho === "farinha");
+    $("campo-fermentoInv").hidden = st.modo !== "inverso";
+    $("campo-decorridas").hidden = st.modo !== "inverso";
+    $("rotulo-total").textContent = st.modo === "direto" ? "Horas totais" : "Total real (opcional)";
+    $("hint-total-dica").dataset.dica = st.modo === "direto" ? "de 3 a 96 h" : "da mistura até a pizza";
+    $("campo-atrito").hidden = !(st.avancado || st.mistura === "outro" || (parseNum(st.atrito) !== 12 && parseNum(st.atrito) !== 2));
+
+    const hints = {
+      idro: ["50 a 100% da farinha", r.fe.idro],
+      sal: ["0 a 70 g/L de água", r.fe.sal],
+      temp: ["15 a 35 °C", r.fe.temp],
+      frigo: [st.modo === "direto" ? "0 até total menos 1 h" : "0 ou mais", r.fe.frigo],
+      levas: ["misturas separadas, 1 a 20", r.fe.levas],
+      gord: ["0 a 150 g/L de água", r.fe.gord],
+      integral: ["0 a 100% da farinha", r.fe.integral],
+      tGel: ["0 a 12 °C, padrão 4", r.fe.tGel],
+      n: ["total de todas as levas", r.fe.n],
+      peso: ["por panetto, maior que 0", r.fe.peso],
+      farinhaTotal: ["soma de todas as levas", r.fe.farinhaTotal],
+      farinhaInv: ["soma de todas as levas", r.fe.farinhaInv],
+      fermentoInv: [r.nomeTipo.toLowerCase() + ", total", r.fe.fermentoInv],
+      decorridas: ["em ambiente, 0 ou mais", r.fe.decorridas],
+      total: [$("hint-total-dica").dataset.dica, r.fe.total],
+      data: ["dd/mm/aaaa", r.fe.data],
+      hora: ["hh:mm (24h)", r.fe.hora],
+      depois: ["da divisão até a pizza", r.fe.depois],
+      ddt: ["faixa comum: 22 a 25 °C", r.fe.ddt],
+      tFarinha: ["temperatura atual", r.fe.tFarinha],
+      atrito: ["12 °C batedeira · 2 °C à mão", r.fe.atrito],
+    };
+    Object.keys(hints).forEach((k) => hint(k, hints[k][0], hints[k][1]));
+
+    // Chips de avançado quando recolhido
+    const chips = [];
+    if (r.nG > 0) chips.push({ text: "Azeite " + fmt(r.nG, 1) + " g/L", cold: false });
+    if (st.tipo !== "fresco") chips.push({ text: r.nomeTipo.replace("Fermento ", ""), cold: false });
+    if (st.assadeira) chips.push({ text: "Assadeira (−25% TA)", cold: false });
+    if (st.modo === "direto" && r.nInt > 0) chips.push({ text: "Integral " + fmt(r.nInt, 1) + "%", cold: false });
+    if (st.gelReal) chips.push({ text: "Geladeira real " + fmt(r.nTg, 1) + " °C", cold: true });
+    const ativosEl = $("ativos");
+    ativosEl.hidden = st.avancado || chips.length === 0;
+    ativosEl.innerHTML = chips.map((c) => "<span class='chip" + (c.cold ? " cold" : "") + "'>" + esc(c.text) + "</span>").join("");
+
+    // Painel KPIs (porcentagens do padeiro)
+    const baseDir = st.modo === "direto" && r.direto ? { ing: r.direto.ing, ferm: r.direto.fermento } : null;
+    const baseInv = st.modo === "inverso" && r.inverso ? { ing: ingredientes(r.farinhaInvCalc, r.nI, r.nS, r.nG), ferm: r.nFerInv } : null;
+    renderKpis("painel-direto", baseDir, r, mult);
+    renderKpis("painel-inverso", baseInv, r, mult);
+
+    // Geladeira real
+    if (st.gelReal && r.fGel !== null) {
+      $("gel-corpo").innerHTML =
+        specGrid([
+          ["Fator desta geladeira", "1 h a " + fmt(r.nTg, 1) + " °C = " + fmt(r.fGel, 3) + " h a " + fmt(r.nT, 1) + " °C"],
+          ["Fator padrão da fórmula", "0,100 (10%)"],
+          ["Geladeira que daria 10% nesta sala", fmt(geladeiraEquivalente(0.1, r.nT), 1) + " °C"],
+        ]) +
+        "<div style='margin-top:0.85rem'>" +
+        tabela(["Geladeira", "Fator de 1 h", "24 h na geladeira valem"], [2, 4, 6, 8, 10].map((g) => {
+          const f = fatorGeladeira(g, r.nT);
+          return [g + " °C", fmt(f, 3), fmt(f * 24, 1) + " h a " + fmt(r.nT, 0) + " °C"];
+        }), 1) +
+        "</div>";
+    }
+
+    // Direto
+    const outD = $("out-direto");
+    if (st.modo === "direto") {
+      if (!r.direto) {
+        outD.innerHTML = "<div class='callout info'><strong>Complete os campos.</strong> Os resultados aparecem assim que todos os campos estiverem válidos. O aviso de erro surge abaixo do campo ao sair dele.</div>";
+      } else {
+        const d = r.direto;
+        const cel = (v, dec, ml) => fmt(v, dec) + " g" + (ml ? " (" + fmt(v, dec) + " ml)" : "");
+        const rows = [];
+        rows.push({ name: "Farinha total", dot: "dot-flour", val: d.ing.farinha, dec: 0, ml: false, pct: "100%", cls: "" });
+        if (r.nInt > 0) {
+          rows.push({ name: "↳ Branca (tipo 00 ou forte)", dot: "", val: d.ing.farinha * (1 - r.nInt / 100), dec: 0, ml: false, pct: fmt(100 - r.nInt, 1) + "%", cls: "row-sub" });
+          rows.push({ name: "↳ Integral", dot: "", val: d.ing.farinha * (r.nInt / 100), dec: 0, ml: false, pct: fmt(r.nInt, 1) + "%", cls: "row-sub" });
+        }
+        rows.push({ name: "Água", dot: "dot-water", val: d.ing.agua, dec: 0, ml: true, pct: fmt(r.nI, 1) + "%", cls: "" });
+        rows.push({ name: "Sal", dot: "dot-salt", val: d.ing.sal, dec: 1, ml: false, pct: fmt((d.ing.sal / d.ing.farinha) * 100, 2) + "%", cls: "" });
+        if (d.ing.gordura > 0) {
+          rows.push({ name: "Azeite ou gordura", dot: "dot-oil", val: d.ing.gordura, dec: 1, ml: false, pct: fmt((d.ing.gordura / d.ing.farinha) * 100, 2) + "%", cls: "" });
+        }
+        rows.push({ name: r.nomeTipo, dot: "dot-yeast", val: d.fermento, dec: 2, ml: false, pct: fmt((d.fermento / d.ing.farinha) * 100, 3) + "%", cls: "row-yeast" });
+
+        let tbl = "<div class='scroll'><table class='recipe-table'><thead><tr><th>Ingrediente</th><th class='num'>" + (mult ? "Total" : "Quantidade") + "</th>";
+        if (mult) tbl += "<th class='num col-leva'>Por leva (" + r.lev + "×)</th>";
+        tbl += "<th class='num'>% farinha</th></tr></thead><tbody>";
+        rows.forEach((row) => {
+          tbl += "<tr" + (row.cls ? " class='" + row.cls + "'" : "") + "><td>";
+          if (row.dot) tbl += "<span class='ing-name'><span class='ing-dot " + row.dot + "'></span>" + esc(row.name) + "</span>";
+          else tbl += esc(row.name);
+          tbl += "</td><td class='num'>" + esc(cel(row.val, row.dec, row.ml)) + "</td>";
+          if (mult) tbl += "<td class='num col-leva'>" + esc(cel(row.val / r.lev, row.dec, row.ml)) + "</td>";
+          tbl += "<td class='num'>" + esc(row.pct) + "</td></tr>";
+        });
+        tbl += "</tbody></table></div>";
+
+        const itens = [
+          ["Horas efetivas (c)", fmtH(d.c)],
+          ["Regime da geladeira", r.textoGel],
+          ["Tempo em ambiente / geladeira", fmt(d.ambiente, 1) + " h TA · " + fmt(r.nF, 1) + " h geladeira"],
+          ["Massa total (sem fermento)", fmt(d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura, 0) + " g"],
+        ];
+        if (mult) {
+          itens.push(["Massa por leva", fmt((d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura) / r.lev, 0) + " g"]);
+          if (st.tamanho === "panetti") itens.push(["Panetti por leva", fmtN(r.nN / r.lev)]);
+        }
+        if (st.tipo !== "fresco") itens.push(["Fermento fresco equivalente", fmt(d.fresco, 2) + " g"]);
+        outD.innerHTML = tbl + specGrid(itens);
+      }
+    }
+
+    // Inverso
+    const outI = $("out-inverso");
+    if (st.modo === "inverso") {
+      if (!r.inverso) {
+        outI.innerHTML = "<div class='callout info'><strong>Complete os campos.</strong> Os resultados aparecem assim que todos os campos estiverem válidos. O aviso de erro surge abaixo do campo ao sair dele.</div>";
+      } else {
+        const inv = r.inverso;
+        let html = "<div class='hero-metrics'>" + [
+          { v: fmt(inv.c, 2) + " h", l: "Horas efetivas (c)", d: "A " + fmt(r.nT, 0) + " °C · " + r.textoGel, prim: false },
+          { v: fmt(inv.ambienteNec, 2) + " h", l: "Em ambiente (TA)", d: "Com " + fmt(r.nF, 1) + " h de geladeira", prim: false },
+          { v: fmt(inv.relogio, 2) + " h", l: "Total no relógio", d: fmtH(inv.relogio), prim: false },
+          { v: fmt(inv.faltam, 2) + " h", l: "Ainda faltam em TA", d: fmtH(inv.faltam), prim: true },
+        ].map((c) => "<div class='hero-metric" + (c.prim ? " primary" : "") + "'><div class='v'>" + esc(c.v) + "</div><div class='l'>" + esc(c.l) + "</div>" + (c.d ? "<div class='d'>" + esc(c.d) + "</div>" : "") + "</div>").join("") + "</div>";
+
+        const itens = [];
+        if (st.tamanho === "panetti") {
+          const ing = ingredientes(r.farinhaInvCalc, r.nI, r.nS, r.nG);
+          itens.push(["Massa informada", fmt(r.massaInv, 0) + " g (" + st.n + " × " + st.peso + " g)"]);
+          itens.push(["Farinha calculada", fmt(r.farinhaInvCalc, 0) + " g"]);
+          itens.push(["Água", fmt(ing.agua, 0) + " g (" + fmt(ing.agua, 0) + " ml)"]);
+          itens.push(["Sal", fmt(ing.sal, 1) + " g"]);
+          if (r.nG > 0) itens.push(["Azeite ou gordura", fmt(ing.gordura, 1) + " g"]);
+        }
+        itens.push(["Fermento fresco equivalente", fmt(inv.fresco, 2) + " g" + (mult ? " total · " + fmt(inv.fresco / r.lev, 2) + " g / leva" : "")]);
+        if (mult) itens.push(["Farinha por leva", fmt(r.farinhaInvCalc / r.lev, 0) + " g (" + r.lev + " levas)"]);
+        if (st.tamanho === "panetti" && mult) itens.push(["Panetti por leva", fmtN(r.nN / r.lev)]);
+        itens.push(["Fermento sobre a farinha", fmt(inv.fracao * 100 * r.fator, 3) + "%"]);
+        itens.push(["Horas efetivas detalhadas", fmtH(inv.c)]);
+        html += specGrid(itens);
+
+        if (inv.relogio < 3 || inv.relogio > 96) {
+          html += "<div class='callout warn'><strong>Fora da faixa usual.</strong> A fórmula vale para tempos totais entre 3 e 96 horas. Use o resultado com cautela.</div>";
+        }
+        outI.innerHTML = html;
+      }
+    }
+
+    // Fórmula vs Real
+    const secReal = $("sec-real");
+    if (st.modo === "inverso" && r.real && r.inverso) {
+      secReal.hidden = false;
+      const real = r.real, inv = r.inverso;
+      let html = tabela(["Parâmetro", "Pela fórmula", "Cronograma real"], [
+        ["Horas efetivas", fmt(inv.c, 2) + " h", fmt(real.cReal, 2) + " h"],
+        ["Horas em ambiente (TA)", fmt(inv.ambienteNec, 2) + " h", fmt(real.ambiente, 2) + " h"],
+        ["Horas na geladeira", fmt(r.nF, 1) + " h", fmt(r.nF, 1) + " h"],
+        [r.nomeTipo + (mult ? " (por leva)" : ""), fmt(r.nFerInv / r.lev, 2) + " g usados", fmt(real.pedido / r.lev, 2) + " g pedidos"],
+      ], 1);
+      const lead = real.dif >= 0 ? "O cronograma real passa do ponto da fórmula" : "O cronograma real fica antes do ponto da fórmula";
+      const extra = real.equilibrio !== null
+        ? "A " + fmt(real.equilibrio, 1) + " °C de ambiente, o mesmo fermento fecha exatamente o cronograma real."
+        : "Entre 15 e 35 °C de ambiente nenhuma temperatura fecha o cronograma real com esse fermento.";
+      html += "<div class='callout " + (real.dif > 0.25 ? "warn" : "info") + "'><strong>" + esc(lead) + "</strong>O cronograma real tem " + esc(fmtH(Math.abs(real.dif))) + (real.dif >= 0 ? " a mais" : " a menos") + " de fermentação efetiva que o ponto calculado pela fórmula para o fermento usado, com " + esc(r.textoGel) + ". " + esc(extra) + "</div>";
+      $("out-real").innerHTML = html;
+    } else secReal.hidden = true;
+
+    // Cronograma
+    let cron = "";
+    if (r.cronOk && r.totalFormula === null) {
+      cron += "<div class='callout info'><strong>Falta o resultado da massa.</strong> O cronograma usa o total de horas da receita calculada. Complete os campos da massa para ver os horários.</div>";
+    }
+    if (r.plano && !r.plano.ok) {
+      cron += "<div class='callout warn'><strong>Os horários não fecham.</strong> O tempo total de " + fmt(r.plano.total, 2) + " h não comporta " + fmt(r.nF, 2) + " h de geladeira mais " + fmt(r.nDepois, 2) + " h em ambiente depois dela. Faltam " + Math.round(-r.plano.rpre * 60) + " min. Reduza a geladeira ou o tempo em ambiente depois.</div>";
+    }
+    if (r.plano && r.plano.ok) {
+      cron += "<p class='timeline-heading'>" + (st.modo === "inverso" ? "Pela fórmula, com o fermento informado" : "Pela receita calculada") + "</p>" + linhasPlano(r.plano, r.nF, r.nDepois);
+    }
+    if (r.planoReal && !r.planoReal.ok) {
+      cron += "<div class='callout warn'><strong>O cronograma real não fecha com essas horas.</strong> Com " + fmt(r.nTot, 2) + " h totais, " + fmt(r.nF, 2) + " h de geladeira e " + fmt(r.nDepois, 2) + " h em ambiente depois, faltam " + Math.round(-r.planoReal.rpre * 60) + " min antes da geladeira.</div>";
+    }
+    if (r.planoReal && r.planoReal.ok) {
+      cron += "<p class='timeline-heading'>Cronograma real, com as horas totais informadas</p>" + linhasPlano(r.planoReal, r.nF, r.nDepois);
+    }
+    $("out-cron").innerHTML = cron;
+
+    // Temperatura da água (DDT)
+    let ag = "";
+    if (r.agua !== null) {
+      const warnWater = r.agua < 4 || r.agua > 38;
+      ag += "<div class='ddt-result" + (warnWater ? " state-warn" : "") + "'>" +
+        "<div class='ddt-main'><span class='ddt-temp'>" + esc(fmt(r.agua, 1)) + " °C</span><span class='ddt-label'>Temperatura ideal da água</span></div>" +
+        "<span class='ddt-calc'>3 × " + esc(fmt(r.nDdt, 1)) + " − " + esc(fmt(r.nT, 1)) + " − " + esc(fmt(r.nTF, 1)) + " − " + esc(fmt(r.nAt, 1)) + "</span>" +
+        "</div>";
+      if (!inRange(r.nDdt, 22, 25)) ag += "<div class='callout info'><strong>Fora da faixa comum.</strong> A faixa citada para massa napoletana é de 22 a 25 °C no fim da mistura.</div>";
+      if (r.agua < 4) ag += "<div class='callout warn'><strong>Água muito fria.</strong> Água abaixo de 4 °C pede gelo triturado em parte da água. Confirme a temperatura com termômetro antes de misturar.</div>";
+      if (r.agua > 38) ag += "<div class='callout warn'><strong>Água quente demais.</strong> Água acima de 38 °C prejudica o fermento. Reduza a temperatura final desejada ou use farinha mais fria.</div>";
+    } else {
+      ag = "<div class='callout info'><strong>Falta um dado.</strong> Preencha a temperatura final da massa, a da farinha, o atrito e a temperatura ambiente para calcular a água.</div>";
+    }
+    $("out-agua").innerHTML = ag;
+
+    // Resumo para copiar
+    let resumo = "";
+    if (st.modo === "direto" && r.direto) {
+      const d = r.direto;
+      const linhas = [];
+      linhas.push(st.tamanho === "panetti" ? "Massa: " + st.n + " panetti de " + st.peso + " g" : "Massa: farinha total de " + fmt(d.ing.farinha, 0) + " g");
+      if (mult) linhas.push("Levas: " + r.lev + ", cada uma com " + fmt(d.ing.farinha / r.lev, 0) + " g de farinha" + (st.tamanho === "panetti" ? " e " + fmtN(r.nN / r.lev) + " panetti" : ""));
+      linhas.push("Farinha: " + fmt(d.ing.farinha, 0) + " g" + (r.nInt > 0 ? " (integral " + fmt(d.ing.farinha * (r.nInt / 100), 0) + " g)" : ""));
+      linhas.push("Água: " + fmt(d.ing.agua, 0) + " g (" + fmt(d.ing.agua, 0) + " ml), hidratação de " + fmt(r.nI, 1) + "%");
+      linhas.push("Sal: " + fmt(d.ing.sal, 1) + " g");
+      if (d.ing.gordura > 0) linhas.push("Azeite ou gordura: " + fmt(d.ing.gordura, 1) + " g");
+      linhas.push(r.nomeTipo + ": " + fmt(d.fermento, 2) + " g");
+      if (mult) linhas.push("Por leva: farinha " + fmt(d.ing.farinha / r.lev, 0) + " g, água " + fmt(d.ing.agua / r.lev, 0) + " g, sal " + fmt(d.ing.sal / r.lev, 1) + " g, fermento " + fmt(d.fermento / r.lev, 2) + " g");
+      linhas.push("Tempo: " + fmt(r.nTot, 1) + " h no total, " + fmt(r.nF, 1) + " h de geladeira, a " + fmt(r.nT, 0) + " °C (" + fmt(d.c, 2) + " h efetivas)");
+      resumo = linhas.join("\n");
+    } else if (st.modo === "inverso" && r.inverso) {
+      const linhas = [];
+      if (st.tamanho === "panetti") linhas.push("Massa: " + st.n + " panetti de " + st.peso + " g, farinha calculada de " + fmt(r.farinhaInvCalc, 0) + " g" + (mult ? ", " + r.lev + " levas de " + fmt(r.farinhaInvCalc / r.lev, 0) + " g" : "") + ", hidratação de " + fmt(r.nI, 1) + "%");
+      else linhas.push("Farinha: " + fmt(r.farinhaInvCalc, 0) + " g no total" + (mult ? ", " + r.lev + " levas de " + fmt(r.farinhaInvCalc / r.lev, 0) + " g" : "") + ", hidratação de " + fmt(r.nI, 1) + "%");
+      linhas.push(r.nomeTipo + " usado: " + fmt(r.nFerInv, 2) + " g" + (mult ? " (" + fmt(r.nFerInv / r.lev, 2) + " g por leva)" : ""));
+      linhas.push("Temperatura ambiente: " + fmt(r.nT, 0) + " °C");
+      linhas.push("Pela fórmula: " + fmt(r.inverso.c, 2) + " h efetivas, " + fmt(r.inverso.ambienteNec, 2) + " h em ambiente com " + fmt(r.nF, 1) + " h de geladeira");
+      if (r.real) linhas.push("Cronograma real: " + fmt(r.real.cReal, 2) + " h efetivas (" + fmt(r.real.ambiente, 2) + " h em ambiente, " + fmt(r.nF, 1) + " h de geladeira), " + fmtSinal(r.real.dif, 2) + " h contra a fórmula");
+      resumo = linhas.join("\n");
+    }
+
+    const hasResumo = Boolean(resumo);
+    $("btn-copiar-topo").hidden = !hasResumo;
+    $("btn-copiar-inv").hidden = !hasResumo;
+    if (hasResumo) {
+      const extra = [];
+      if (r.plano && r.plano.ok) {
+        extra.push("Misturar: " + fmtMomentPlain(r.plano.mix));
+        if (r.nF > 0) {
+          extra.push("Entrar na geladeira: " + fmtMomentPlain(r.plano.entra));
+          extra.push("Sair e dividir a frio: " + fmtMomentPlain(r.plano.sai));
+        } else {
+          extra.push("Dividir e bolear: " + fmtMomentPlain(r.plano.sai));
+        }
+        extra.push("Primeira pizza: " + fmtMomentPlain(r.plano.pizza));
+      }
+      if (r.agua !== null) extra.push("Água para a massa: " + fmt(r.agua, 1) + " °C (massa final de " + fmt(r.nDdt, 0) + " °C, sala " + fmt(r.nT, 0) + " °C, farinha " + fmt(r.nTF, 0) + " °C, atrito " + fmt(r.nAt, 0) + " °C)");
+      if (r.fGel !== null) extra.push("Geladeira: modelo com temperatura real de " + fmt(r.nTg, 1) + " °C, fator " + fmt(r.fGel, 3));
+      $("resumo").value = resumo + (extra.length ? "\n" + extra.join("\n") : "");
+      $("sec-resumo").hidden = false;
+    } else {
+      $("sec-resumo").hidden = true;
+    }
+
+    // Tabela de sensibilidade (com destaque na temperatura e tempo mais próximos)
+    const secTab = $("sec-tabela");
+    if (st.modo === "direto" && r.direto) {
+      secTab.hidden = false;
+      const temps = [18, 20, 22, 24, 26, 28];
+      const horas = [3, 4, 6, 8, 12, 18, 24, 36, 48];
+      const nearestIdx = (arr, target) => arr.reduce((best, val, idx) => Math.abs(val - target) < Math.abs(arr[best] - target) ? idx : best, 0);
+      const curTIdx = nearestIdx(temps, r.nT);
+      const curHIdx = nearestIdx(horas, r.direto.c);
+
+      $("cap-tabela").textContent = "Gramas de " + r.nomeTipo.toLowerCase() + " para " + fmt(r.direto.ing.farinha, 0) + " g de farinha no total, sem geladeira. Destaque no ponto mais próximo da sua receita (" + fmt(r.direto.c, 1) + " h efetivas · " + fmt(r.nT, 0) + " °C).";
+
+      let mt = "<div class='scroll'><table class='matrix-table'><thead><tr><th>Horas</th>";
+      temps.forEach((t, ti) => {
+        mt += "<th class='num" + (ti === curTIdx ? " col-cur" : "") + "'>" + t + " °C</th>";
+      });
+      mt += "</tr></thead><tbody>";
+      horas.forEach((h, hi) => {
+        mt += "<tr" + (hi === curHIdx ? " class='row-cur'" : "") + "><td>" + h + " h</td>";
+        temps.forEach((t, ti) => {
+          const v = r.direto.ing.farinha * fracaoFermento(r.nI, r.nS, r.nG, tempEff(t, st.assadeira), h) * r.fator;
+          mt += "<td class='num" + (ti === curTIdx ? " col-cur" : "") + "'>" + esc(fmt(v, 2)) + "</td>";
+        });
+        mt += "</tr>";
+      });
+      mt += "</tbody></table></div>";
+      $("out-tabela").innerHTML = mt;
+    } else secTab.hidden = true;
+  }
+
+  async function copiarResumo(btn) {
+    const t = $("resumo").value;
+    if (!t) return;
+    const span = btn.querySelector("span");
+    const orig = span ? span.textContent : btn.textContent;
+    try {
+      await navigator.clipboard.writeText(t);
+    } catch (e) {
+      $("resumo").select();
+      document.execCommand("copy");
+    }
+    btn.classList.add("copied");
+    if (span) span.textContent = "Copiado";
+    setTimeout(() => {
+      btn.classList.remove("copied");
+      if (span) span.textContent = orig;
+    }, 1500);
+  }
+
+  function buildPresets() {
+    const bar = $("preset-bar");
+    let html = "";
+    Object.keys(PRESETS).forEach((k) => {
+      const p = PRESETS[k];
+      html += "<button type='button' class='preset-btn' data-preset='" + k + "' aria-pressed='false'>" +
+        "<span class='preset-title'><span class='preset-dot'></span>" + esc(p.titulo) + "</span>" +
+        "<span class='preset-meta'>" + esc(p.meta) + "</span>" +
+        "</button>";
+    });
+    html += "<button type='button' class='btn-ghost' id='btn-reset' title='Voltar aos valores originais da receita selecionada'>" +
+      "<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='1 4 1 10 7 10'/><path d='M3.51 15a9 9 0 1 0 2.13-9.36L1 10'/></svg>" +
+      "<span>Restaurar</span></button>";
+    bar.innerHTML = html;
+
+    bar.querySelectorAll(".preset-btn").forEach((b) => {
+      b.addEventListener("click", () => aplicar(b.dataset.preset));
+    });
+    $("btn-reset").addEventListener("click", () => aplicar(PRESETS[state.preset] ? state.preset : "bronza"));
+  }
+
+  function bind() {
+    document.querySelectorAll("input, select, textarea").forEach((el) => {
+      if (el.closest("#painel-pessoal")) return;
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+      el.addEventListener("blur", () => {
+        if (el.dataset.key) touched.add(el.dataset.key);
+        render();
+      });
+    });
+
+    $("btn-avancado").addEventListener("click", () => {
+      state.avancado = !state.avancado;
+      render();
+    });
+
+    $("tipo-mistura").addEventListener("change", () => {
+      const v = $("tipo-mistura").value;
+      state.mistura = v;
+      if (v === "batedeira") $("atrito").value = "12";
+      else if (v === "mao") $("atrito").value = "2";
+      render();
+      if (v === "outro") $("atrito").focus();
+    });
+
+    ["btn-copiar", "btn-copiar-topo", "btn-copiar-inv"].forEach((id) => {
+      $(id).addEventListener("click", () => copiarResumo($(id)));
+    });
+  }
+
+  const CAMPOS_TEXTO = [
+    "n", "peso", "farinhaTotal", "idro", "sal", "gord", "temp", "total", "frigo", "integral",
+    "farinhaInv", "fermentoInv", "decorridas", "levas", "dataPizza", "horaPizza", "depois",
+    "ddt", "tFarinha", "atrito", "tGel",
+  ];
+  const SUPABASE_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+  let clientePessoal = null;
+  let receitasSalvas = [];
+  let contaCarregada = "";
+
+  function configPessoal() {
+    const cfg = window.PIZZABRONZ_SUPABASE;
+    if (!cfg || typeof cfg.url !== "string" || typeof cfg.anonKey !== "string") return null;
+    const url = cfg.url.trim().replace(/\/+$/, "");
+    const anonKey = cfg.anonKey.trim();
+    if (!/^https:\/\/\S+$/i.test(url) || anonKey.length < 20) return null;
+    if (/YOUR_|PLACEHOLDER|COLOQUE_AQUI/i.test(url) || /YOUR_|PLACEHOLDER|COLOQUE_AQUI/i.test(anonKey)) return null;
+    return { url, anonKey };
+  }
+
+  function mostrarPessoal(qual) {
+    $("pessoal-off").hidden = qual !== "off";
+    $("pessoal-login").hidden = qual !== "login";
+    $("pessoal-app").hidden = qual !== "app";
+  }
+
+  function abrirPainel() {
+    $("painel-pessoal").hidden = false;
+    document.body.style.overflow = "hidden";
+    const foco = !$("pessoal-login").hidden ? $("login-email") : $("btn-pessoal-fechar");
+    foco.focus();
+  }
+
+  function fecharPainel() {
+    $("painel-pessoal").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function msgPessoal(id, texto, erro) {
+    const el = $(id);
+    el.hidden = !texto;
+    el.textContent = texto || "";
+    el.className = "pessoal-msg" + (erro ? " erro" : "");
+  }
+
+  function lerInputsAtuais() {
+    readForm();
+    const inputs = {
+      modo: state.modo,
+      tamanho: state.tamanho,
+      tipo: state.tipo,
+      mistura: state.mistura,
+      assadeira: state.assadeira,
+      gelReal: state.gelReal,
+      avancado: state.avancado,
+    };
+    CAMPOS_TEXTO.forEach((k) => { inputs[k] = state[k]; });
+    return inputs;
+  }
+
+  function aplicarReceita(inputs) {
+    if (!inputs || typeof inputs !== "object") return false;
+    if (inputs.modo === "direto" || inputs.modo === "inverso") state.modo = inputs.modo;
+    if (inputs.tamanho === "panetti" || inputs.tamanho === "farinha") state.tamanho = inputs.tamanho;
+    if (inputs.tipo === "fresco" || inputs.tipo === "seco" || inputs.tipo === "instantaneo") state.tipo = inputs.tipo;
+    if (inputs.mistura === "batedeira" || inputs.mistura === "mao" || inputs.mistura === "outro") state.mistura = inputs.mistura;
+    CAMPOS_TEXTO.forEach((k) => {
+      if (inputs[k] !== undefined && inputs[k] !== null) state[k] = String(inputs[k]);
+    });
+    state.assadeira = Boolean(inputs.assadeira);
+    state.gelReal = Boolean(inputs.gelReal);
+    state.avancado = Boolean(inputs.avancado);
+    state.preset = "";
+    touched.clear();
+    syncForm();
+    render();
+    return true;
+  }
+
+  function desenharReceitas() {
+    const ul = $("lista-receitas");
+    if (!receitasSalvas.length) {
+      ul.innerHTML = "<li class='receita-item'><span class='receita-notas'>Nenhuma massa salva ainda.</span></li>";
+      return;
+    }
+    ul.innerHTML = receitasSalvas.map((r) => {
+      const quando = new Date(r.created_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+      const notas = r.notes ? "<p class='receita-notas'>" + esc(r.notes) + "</p>" : "";
+      return "<li class='receita-item'><div><span class='receita-nome'>" + esc(r.name) + "</span>" +
+        "<span class='receita-meta'>" + esc(quando) + "</span>" + notas + "</div>" +
+        "<div class='receita-botoes'>" +
+        "<button type='button' class='btn-prim' data-abrir='" + esc(r.id) + "'>Abrir</button>" +
+        "<button type='button' class='btn-danger' data-excluir='" + esc(r.id) + "'>Excluir</button>" +
+        "</div></li>";
+    }).join("");
+  }
+
+  async function obterCliente() {
+    const cfg = configPessoal();
+    if (!cfg) return null;
+    if (clientePessoal) return clientePessoal;
+    const mod = await import(SUPABASE_JS);
+    clientePessoal = mod.createClient(cfg.url, cfg.anonKey, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+    });
+    return clientePessoal;
+  }
+
+  async function carregarReceitas() {
+    const client = await obterCliente();
+    const { data, error } = await client
+      .from("recipes")
+      .select("id, name, notes, inputs, created_at")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    receitasSalvas = data || [];
+    desenharReceitas();
+  }
+
+  function entrarNaConta(session) {
+    const email = session.user.email || "";
+    mostrarPessoal("app");
+    $("pessoal-email").textContent = email;
+    if (contaCarregada === email) return;
+    contaCarregada = email;
+    carregarReceitas().catch(() => {
+      contaCarregada = "";
+      receitasSalvas = [];
+      desenharReceitas();
+      msgPessoal("salvar-msg", "Não foi possível listar as massas.", true);
+    });
+  }
+
+  function msgLogin(error) {
+    const m = (error && error.message) || "";
+    if (/invalid login credentials/i.test(m)) return "E-mail ou senha incorretos.";
+    if (/email not confirmed/i.test(m)) return "Confirme o e-mail desta conta antes de entrar.";
+    if (/fetch|network/i.test(m)) return "Sem conexão para entrar. A calculadora segue disponível.";
+    return "Não foi possível entrar. Tente de novo.";
+  }
+
+  function iniciarAreaPessoal() {
+    const cfg = configPessoal();
+    if (!cfg) {
+      mostrarPessoal("off");
+    } else {
+      mostrarPessoal("login");
+      obterCliente().then((client) => {
+        client.auth.getSession().then(({ data }) => {
+          if (data.session) entrarNaConta(data.session);
+        });
+        client.auth.onAuthStateChange((_event, session) => {
+          if (session) entrarNaConta(session);
+          else {
+            contaCarregada = "";
+            receitasSalvas = [];
+            mostrarPessoal("login");
+          }
+        });
+      }).catch(() => {
+        mostrarPessoal("off");
+        $("pessoal-estado").textContent = "sem conexão";
+        $("pessoal-off-texto").textContent = "Não foi possível carregar a área pessoal. A calculadora segue disponível.";
+      });
+    }
+
+    $("btn-pessoal").addEventListener("click", abrirPainel);
+    $("btn-pessoal-fechar").addEventListener("click", fecharPainel);
+    $("painel-pessoal").addEventListener("click", (e) => {
+      if (e.target === $("painel-pessoal")) fecharPainel();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !$("painel-pessoal").hidden) fecharPainel();
+    });
+
+    $("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msgPessoal("login-msg", "");
+      const btn = $("btn-entrar");
+      btn.disabled = true;
+      try {
+        const client = await obterCliente();
+        const { error } = await client.auth.signInWithPassword({
+          email: $("login-email").value.trim(),
+          password: $("login-senha").value,
+        });
+        if (error) msgPessoal("login-msg", msgLogin(error), true);
+      } catch (err) {
+        msgPessoal("login-msg", msgLogin(err), true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("btn-sair").addEventListener("click", async () => {
+      const client = await obterCliente();
+      await client.auth.signOut();
+      contaCarregada = "";
+      $("login-senha").value = "";
+      mostrarPessoal("login");
+    });
+
+    $("form-salvar").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nome = $("receita-nome").value.trim();
+      const notas = $("receita-notas").value.trim();
+      if (!nome || nome.length > 80) {
+        msgPessoal("salvar-msg", "Dê um nome de até 80 caracteres.", true);
+        return;
+      }
+      if (notas.length > 2000) {
+        msgPessoal("salvar-msg", "As notas passam de 2000 caracteres.", true);
+        return;
+      }
+      const btn = $("btn-salvar");
+      btn.disabled = true;
+      try {
+        const client = await obterCliente();
+        const { error } = await client.from("recipes").insert({
+          name: nome,
+          notes: notas || null,
+          inputs: lerInputsAtuais(),
+        });
+        if (error) throw error;
+        $("receita-nome").value = "";
+        $("receita-notas").value = "";
+        msgPessoal("salvar-msg", "Massa salva.");
+        await carregarReceitas();
+      } catch (err) {
+        msgPessoal("salvar-msg", "Não foi possível salvar esta massa.", true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("lista-receitas").addEventListener("click", async (e) => {
+      const abrir = e.target.closest("[data-abrir]");
+      const excluir = e.target.closest("[data-excluir]");
+      if (abrir) {
+        const receita = receitasSalvas.find((r) => String(r.id) === abrir.dataset.abrir);
+        if (!receita || !aplicarReceita(receita.inputs)) {
+          msgPessoal("salvar-msg", "Não foi possível abrir esta massa.", true);
+          return;
+        }
+        fecharPainel();
+        return;
+      }
+      if (!excluir) return;
+      const receita = receitasSalvas.find((r) => String(r.id) === excluir.dataset.excluir);
+      if (!receita) return;
+      if (!window.confirm("Excluir a massa “" + receita.name + "”?")) return;
+      try {
+        const client = await obterCliente();
+        const { error } = await client.from("recipes").delete().eq("id", receita.id);
+        if (error) throw error;
+        msgPessoal("salvar-msg", "Massa excluída.");
+        await carregarReceitas();
+      } catch (err) {
+        msgPessoal("salvar-msg", "Não foi possível excluir esta massa.", true);
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    buildPresets();
+    aplicar("bronza");
+    bind();
+    iniciarAreaPessoal();
+    const t = selfTest();
+    const stEl = $("selftest");
+    stEl.textContent = t.ok ? "✓ Conferência interna OK" : "Conferência interna falhou: " + t.errs.join("; ");
+    if (!t.ok) stEl.classList.add("erro");
+  });
+})();
+</script>
+</body>
+</html>
