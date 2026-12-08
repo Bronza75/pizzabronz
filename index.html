@@ -4228,6 +4228,7 @@ textarea.field-input:focus {
         <div class="ajustes-actions">
           <button type="button" class="btn-ghost" id="btn-abrir-bancada">Abrir extras “Na bancada”</button>
           <button type="button" class="btn-ghost" id="btn-ajustes-pessoal">Minhas massas (login)</button>
+          <button type="button" class="btn-ghost" id="btn-reportar-ajustes">Reportar problema</button>
         </div>
       </div>
     </details>
@@ -6348,6 +6349,10 @@ function selfTest() {
       $("btn-reportar-gh").href = urlIssueRelato();
     });
     $("btn-reportar-copiar").addEventListener("click", () => copiarRelato($("btn-reportar-copiar")));
+    // Na aba Ajustes: o mesmo relato do rodapé, aberto como issue nova.
+    $("btn-reportar-ajustes").addEventListener("click", () => {
+      window.open(urlIssueRelato(), "_blank", "noopener");
+    });
 
     $("btn-modo").addEventListener("click", () => {
       const resolved = resolverModo(prefs.mode);
