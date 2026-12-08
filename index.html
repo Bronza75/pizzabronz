@@ -127,7 +127,7 @@
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* seis tamanhos do molde (12, 14, 16, 19, 24, 32) */
+  /* tamanhos do molde (12, 14, 16, 19, 24, 32) e um intermediário de 28 px para o número dos blocos de resultado */
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
@@ -3127,7 +3127,13 @@ h1 { font-weight: 700; }
 .brand-eyebrow, .group-label, .res-kicker { font-weight: 600; letter-spacing: 0.1em; }
 
 /* cartões: chapados */
-.card { border-color: transparent; box-shadow: none; }
+.card, details.formula-card { border-color: transparent; box-shadow: none; }
+/* respiro do Caixa: cartão 14 x 16 px, 14 px entre blocos (só da tela média para cima; o celular mantém as regras dele) */
+@media (min-width: 721px) {
+  .card { padding: 14px 16px 16px; }
+  .workbench, .col-inputs, .col-outputs { gap: 14px; }
+  .preset-bar, .res-grid { gap: 10px; }
+}
 .card.cold-accent { border-color: var(--cold-line); }
 
 /* alternador (Bolas/Farinha, Calcular/Quanto tempo falta): fundo cinza, botão ativo branco com fio */
@@ -3137,12 +3143,11 @@ h1 { font-weight: 700; }
 
 /* botão cheio */
 .btn-prim { font-weight: 700; border-color: transparent; transition: background .5s var(--ez), filter .15s ease, transform .1s ease; }
-.btn-prim:hover { background: var(--accent); border-color: transparent; filter: brightness(.95); }
+.btn-prim:not(.copied):hover { background: var(--accent); border-color: transparent; filter: brightness(.92); }
 
 /* botão cinza */
 .btn-ghost, .theme-cycle-btn { background: var(--tint-2); border-color: transparent; color: var(--ink); border-radius: var(--radius-sm); }
-.btn-ghost:hover, .theme-cycle-btn:hover { background: var(--tint-2); border-color: transparent; filter: brightness(.95); }
-html[data-resolved-mode="dark"] .btn-ghost:hover, html[data-resolved-mode="dark"] .theme-cycle-btn:hover { filter: brightness(1.25); }
+.btn-ghost:hover, .theme-cycle-btn:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); border-color: transparent; color: var(--ink); }
 
 /* botão só texto */
 .btn-link-subtle { color: var(--accent); text-decoration: none; }
@@ -3168,7 +3173,6 @@ html[data-resolved-mode="dark"] .btn-ghost:hover, html[data-resolved-mode="dark"
 .res-hero-card { border-color: transparent; border-radius: var(--radius); }
 .res-card { border-color: transparent; background: var(--inset); border-radius: var(--radius); }
 .res-card.yeast { border-color: transparent; background: var(--accent-soft); }
-.res-hero-card .res-val { font-size: var(--fs-3xl); }
 .hero-metric, .kpi, .yeast-eq-row, .callout, .ddt-result { border-color: transparent; }
 
 /* paletas e linhas de ajuste */
@@ -3183,6 +3187,8 @@ html[data-resolved-mode="dark"] .btn-ghost:hover, html[data-resolved-mode="dark"
 .bento-ferm-v { white-space: nowrap; }
 /* a linha de apoio do topo corta com reticências em vez de alargar a página no celular */
 .topbar > div:first-child { min-width: 0; max-width: 100%; }
+/* tabela larga rola dentro do cartão em vez de esticar o cartão */
+.card { min-width: 0; max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   .btn-prim { transition: none; }
