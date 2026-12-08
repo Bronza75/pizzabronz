@@ -2414,6 +2414,35 @@ a:hover { color: var(--accent-hover); }
   border-color: var(--err-line);
 }
 
+.reportar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.45rem;
+}
+
+.reportar a,
+.reportar .link-btn {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.reportar a:hover,
+.reportar .link-btn:hover { color: var(--accent-hover); }
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media print {
+  .reportar { display: none !important; }
+}
+
 .delta-pos { color: var(--warn); font-weight: 600; }
 .delta-neg { color: var(--cold); font-weight: 600; }
 
@@ -4241,6 +4270,12 @@ textarea.field-input:focus {
 
   <footer class="page-footer">
     <span>Pizzabronz · a calculadora funciona sem conta</span>
+    <span class="reportar">
+      Achou algo errado?
+      <a id="btn-reportar-gh" href="https://github.com/Bronza75/pizzabronz/issues/new" target="_blank" rel="noopener">Reportar no GitHub</a>
+      <span aria-hidden="true">·</span>
+      <button type="button" id="btn-reportar-copiar" class="link-btn">Copiar relato</button>
+    </span>
     <span id="selftest" class="selftest-badge"></span>
   </footer>
 
@@ -6034,6 +6069,150 @@ function selfTest() {
     }, 1500);
   }
 
+  // Reportar problema: monta o relato com entradas, resultado e ambiente.
+  // Não lê nada da área pessoal (e-mail, nome e notas das massas) nem das
+  // ferramentas à parte (equivalência, misturador, glossário, ajustes).
+  const REPORT_ISSUES_URL = "https://github.com/Bronza75/pizzabronz/issues/new";
+  const REPORT_URL_MAX = 7500;
+  const ROTULO_MODO = { direto: "Calcular receita", inverso: "Quanto tempo falta" };
+  const REPORT_FORA = "#painel-pessoal, #sec-equivalencia, #sec-mix, #sec-glossario, #sec-ajustes";
+
+  function rotuloCampo(el) {
+    const box = el.closest(".field, .switch-row");
+    const lab = box && box.querySelector(".field-label, .switch-title");
+    return lab ? lab.textContent.trim() : el.id;
+  }
+
+  // Campo vale para o relato se nada o esconde além do bloco dos ajustes
+  // avançados fechado (o celular guarda os campos numa gaveta, por isso a
+  // regra é o atributo hidden, e não estar visível na tela).
+  function campoAtivo(el) {
+    const h = el.closest("[hidden]");
+    if (!h) return true;
+    if (h.id !== "bloco-avancado") return false;
+    return !h.parentElement.closest("[hidden]");
+  }
+
+  function resultadoMostrado() {
+    if (state.modo === "inverso") {
+      const t = [$("painel-inverso"), $("out-inverso")]
+        .filter((el) => el && !el.hidden)
+        .map((el) => el.innerText.trim())
+        .filter(Boolean)
+        .join("\n");
+      return t || "(a página não mostrou resultado)";
+    }
+    // Com dado faltando, o painel pede para completar e o resumo guardado
+    // ainda é o da conta anterior: o relato leva o que a tela mostra.
+    const painel = $("bento-stage");
+    const aviso = painel && painel.querySelector(".callout");
+    if (aviso && /Complete os dados/.test(aviso.textContent)) {
+      return "Sem receita calculada. A tela mostrou: " + aviso.textContent.trim();
+    }
+    return $("resumo").value || "(a página não mostrou resultado)";
+  }
+
+  function montarRelato(limiteResultado) {
+    const inputs = lerInputsAtuais();
+    const receita = PRESETS[state.preset] ? PRESETS[state.preset].titulo : "personalizada";
+    const modo = ROTULO_MODO[inputs.modo] || inputs.modo;
+    const titulo = "Problema: " + modo + ", receita " + receita;
+
+    const campos = [
+      "- Modo: " + modo,
+      "- Receita de partida: " + receita,
+      "- Tamanho por: " + (inputs.tamanho === "farinha" ? "Farinha" : "Panetti"),
+      "- Ajustes avançados abertos: " + (inputs.avancado ? "sim" : "não"),
+    ];
+    document.querySelectorAll("input, select").forEach((el) => {
+      if (el.type === "radio" || el.closest(REPORT_FORA) || !campoAtivo(el)) return;
+      let v;
+      if (el.type === "checkbox") v = el.checked ? "sim" : "não";
+      else if (el.tagName === "SELECT") v = el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : el.value;
+      else {
+        const unit = el.parentElement.querySelector(".unit");
+        v = el.value ? el.value + (unit ? " " + unit.textContent : "") : "(vazio)";
+      }
+      campos.push("- " + rotuloCampo(el) + ": " + v);
+    });
+
+    const avisos = [];
+    document.querySelectorAll(".hint.erro").forEach((h) => {
+      const t = h.textContent.trim();
+      if (t && !h.closest(REPORT_FORA) && campoAtivo(h)) avisos.push("- " + rotuloCampo(h) + ": " + t);
+    });
+
+    let resultado = resultadoMostrado();
+    if (limiteResultado && resultado.length > limiteResultado) {
+      resultado = resultado.slice(0, limiteResultado) + "\n[… cortado para caber no link; o texto inteiro sai em Copiar relato]";
+    }
+
+    const agora = new Date();
+    const off = -agora.getTimezoneOffset();
+    const fuso = "UTC" + (off >= 0 ? "+" : "-") + String(Math.floor(Math.abs(off) / 60)).padStart(2, "0") + ":" + String(Math.abs(off) % 60).padStart(2, "0");
+    const dpr = window.devicePixelRatio || 1;
+
+    const corpo = [
+      "## O que aconteceu",
+      "Descreva aqui o que você esperava ver e o que apareceu.",
+      "",
+      "## Entradas da calculadora",
+      campos.join("\n"),
+      "",
+      "## Avisos nos campos",
+      avisos.length ? avisos.join("\n") : "Nenhum.",
+      "",
+      "## Resultado mostrado",
+      "```",
+      resultado,
+      "```",
+      "",
+      "## Ambiente",
+      "- Janela: " + window.innerWidth + " × " + window.innerHeight + " px",
+      "- Tela do aparelho: " + screen.width + " × " + screen.height + " px, densidade " + dpr,
+      "- Navegador: " + navigator.userAgent,
+      "- Página: " + location.origin + location.pathname,
+      "- Relato gerado em: " + agora.toLocaleString("pt-BR") + " (" + fuso + ")",
+      "",
+      "## Dados para reproduzir",
+      "```json",
+      JSON.stringify(inputs),
+      "```",
+    ].join("\n");
+
+    return { titulo, corpo };
+  }
+
+  function urlIssueRelato() {
+    let url = "";
+    for (const lim of [0, 1500, 600, 200]) {
+      const r = montarRelato(lim);
+      url = REPORT_ISSUES_URL + "?title=" + encodeURIComponent(r.titulo) + "&body=" + encodeURIComponent(r.corpo);
+      if (url.length <= REPORT_URL_MAX) break;
+    }
+    return url;
+  }
+
+  async function copiarRelato(btn) {
+    const r = montarRelato(0);
+    const t = r.titulo + "\n\n" + r.corpo;
+    try {
+      await navigator.clipboard.writeText(t);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = t;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    btn.textContent = "Relato copiado";
+    setTimeout(() => { btn.textContent = "Copiar relato"; }, 1500);
+  }
+
   function buildPresets() {
     const bar = $("preset-bar");
     let html = "";
@@ -6164,6 +6343,11 @@ function selfTest() {
     ["btn-copiar", "btn-copiar-topo", "btn-copiar-inv"].forEach((id) => {
       $(id).addEventListener("click", () => copiarResumo($(id)));
     });
+
+    $("btn-reportar-gh").addEventListener("click", () => {
+      $("btn-reportar-gh").href = urlIssueRelato();
+    });
+    $("btn-reportar-copiar").addEventListener("click", () => copiarRelato($("btn-reportar-copiar")));
 
     $("btn-modo").addEventListener("click", () => {
       const resolved = resolverModo(prefs.mode);
