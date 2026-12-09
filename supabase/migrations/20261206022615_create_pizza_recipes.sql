@@ -1,4 +1,4 @@
--- Área pessoal do Pizzabronz, no projeto Supabase Bronzatto.
+-- Área pessoal do Pizzabronz, no projeto Bronzatto.
 -- A calculadora pública não usa esta tabela.
 
 create table public.pizza_recipes (
@@ -56,3 +56,4 @@ create policy pizza_recipes_delete_own
   for delete
   to authenticated
   using ((select auth.uid()) = user_id);
+;

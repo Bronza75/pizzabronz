@@ -14,7 +14,7 @@ Abra o arquivo `index.html` no navegador. A calculadora pública não precisa de
 
 A área pessoal guarda as massas de quem entrou: nome, notas e os campos da calculadora. Não há cadastro na página. Só entra quem já tiver usuário no projeto Supabase Bronzatto, o mesmo projeto do site Bronzatto.
 
-A tabela é `public.pizza_recipes` (não misturar com o restante do projeto). Cada usuário autenticado só lê, grava, altera e apaga as próprias linhas. O papel `anon` não recebe acesso à tabela. A migração está em `supabase/migrations/20261206014800_create_pizza_recipes.sql`.
+A tabela é `public.pizza_recipes` (não misturar com o restante do projeto). Cada usuário autenticado só lê, grava, altera e apaga as próprias linhas. O papel `anon` não recebe acesso à tabela. A migração está em `supabase/migrations/20261206022615_create_pizza_recipes.sql`, cópia da fila do banco compartilhado no brztt-site (regra no `AGENTS.md`).
 
 O arquivo `supabase-config.js` já aponta para o projeto Bronzatto, com a URL e a chave pública (publishable). Não coloque a chave **service_role** nem a **secret** no repositório nem no arquivo de configuração.
 
