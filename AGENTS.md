@@ -6,7 +6,7 @@ Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o
 
 ## O que há aqui
 
-O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js` e `vercel.json` (o resto está no `.vercelignore`). Não há checagem automática no GitHub nem suíte de testes: a conferência é a de "Como conferir".
+O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js` e `vercel.json` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
 
 Para achar código, busque pelo nome; os números de linha mudam a cada mudança:
 
@@ -21,9 +21,9 @@ Para achar código, busque pelo nome; os números de linha mudam a cada mudança
 
 ## Como conferir uma mudança
 
-1. Abra `index.html` no navegador (na nuvem, Playwright em `file:///…/index.html`) e confira o texto "✓ Conferência interna OK". Ele vem do `selfTest()`, que roda a cada abertura.
+1. Rode `node scripts/conferir.cjs`: abre `index.html` sem tela e sai com erro se não aparecer "✓ Conferência interna OK" ou se a página der erro de JavaScript. O texto vem do `selfTest()`, que roda a cada abertura.
 2. Confira a tela em 320, 390 e 1440 px de largura.
-3. Se a mudança encostou na fórmula, nos presets ou no cálculo de ingredientes, os casos abaixo têm de continuar dando o mesmo resultado. Foram calculados pelo próprio código (07/12/2026, reconferidos em 10/12/2026), não por fonte externa: servem para pegar mudança sem querer.
+3. O `selfTest()` confere também os casos abaixo, calculados pelo próprio código (07/12/2026, reconferidos em 10/12/2026), não por fonte externa: servem para pegar mudança sem querer na fórmula ou nos ingredientes. Caso que falha é sinal para parar e perguntar ao Bronza, nunca para ajustar o valor esperado.
 
 | Caso | Entrada | Esperado (g) |
 |---|---|---|
@@ -51,7 +51,7 @@ A área pessoal não se testa na nuvem: precisa da biblioteca do Supabase em `cd
 
 - Fórmula, constantes, conversões de fermento (seco ativo = 40% do fresco, instantâneo = 1/3) e limites de entrada (hidratação, sal, gordura, temperatura ambiente, horas totais, geladeira).
 - Texto que orienta o preparo ou a temperatura: alertas de água e de DDT, o aviso "Limite da fórmula", qualquer texto novo do tipo. O app não tem alerta de segurança alimentar; alerta novo desse tipo também é decisão dele.
-- Pôr os casos de conferência dentro do `selfTest()` (é mudança no código).
+- Mudar ou tirar caso de conferência do `selfTest()`.
 - Área pessoal: tabela, políticas de acesso, `supabase-config.js`, cadastro, Auth (que é compartilhado com o site Bronzatto).
 - Merge na `main`, publicação, domínio (`pizzabronz.com`, `pizzabronz.vercel.app`), configuração da Vercel.
 

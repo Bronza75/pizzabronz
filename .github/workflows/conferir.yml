@@ -1,0 +1,26 @@
+name: Conferência
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar o navegador
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Conferência interna da página
+        run: node scripts/conferir.cjs
+      - name: Testes da trava de publicação
+        run: python -X utf8 scripts/publicar.py --testar

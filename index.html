@@ -4248,6 +4248,22 @@ function selfTest() {
   const f = fatorGeladeira(4, 22);
   if (Math.abs(f - 0.07) > 0.001) errs.push("fator 4/22: " + f);
   if (Math.abs(aguaIdeal(23, 22, 22, 12) - 13) > 1e-9) errs.push("agua");
+  /* Casos de regressão (AGENTS.md, "Como conferir"): valores do próprio código em 07/12/2026, arredondados como na tabela. */
+  const perto = (x, alvo, casas) => Math.abs(x - alvo) <= 0.5 * Math.pow(10, -casas) + 1e-9;
+  const caso = (nome, n, peso, idro, sal, gord, temp, horas, esperado) => {
+    const fa = farinhaDeMassa(n * peso, idro, sal, gord);
+    const ing = ingredientes(fa, idro, sal, gord);
+    const fresco = fa * fracaoFermento(idro, sal, gord, temp, horas);
+    const valores = { farinha: fa, agua: ing.agua, sal: ing.sal, gordura: ing.gordura, fresco, seco: fresco * YEAST_FACTOR.seco, instantaneo: fresco * YEAST_FACTOR.instantaneo };
+    Object.keys(esperado).forEach((k) => {
+      const [alvo, casas] = esperado[k];
+      if (!perto(valores[k], alvo, casas)) errs.push(nome + " " + k + ": " + valores[k].toFixed(casas));
+    });
+  };
+  caso("Bronza padrão", 22, 220, 63, 42.6, 15.8, 22, 8, { farinha: [2903.8, 1], agua: [1829.4, 1], sal: [77.93, 2], gordura: [28.9, 1], fresco: [4.77, 2], seco: [1.91, 2], instantaneo: [1.59, 2] });
+  caso("Clássica", 1, 200, 65, 50, 0, 20, 24, { farinha: [118.9, 1], agua: [77.3, 1], sal: [3.86, 2], fresco: [0.06, 2] });
+  caso("Quatro pizzas", 4, 250, 60, 50, 0, 20, 8, { farinha: [613.5, 1], agua: [368.1, 1], sal: [18.4, 1], fresco: [1.28, 2], seco: [0.51, 2], instantaneo: [0.43, 2] });
+  caso("Com geladeira", 4, 250, 60, 50, 0, 18, horasEfetivas(24, 18, null), { fresco: [1.72, 2] });
   return { ok: errs.length === 0, errs, cRef, farinha, yeast };
 }
 
