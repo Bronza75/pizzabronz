@@ -1,8 +1,76 @@
 # AGENTS.md — Pizzabronz
 
-Calculadora de massa de pizza com área pessoal no Supabase Bronzatto (`xyswgrknuoligxyjeydd`), banco compartilhado com outros aplicativos. Visão geral e publicação no `README.md`. O app mexe só em `public.pizza_recipes`.
+Calculadora de massa de pizza com área pessoal no Supabase Bronzatto (`xyswgrknuoligxyjeydd`), banco compartilhado com outros aplicativos. Visão geral e publicação no `README.md`. O app mexe só em `public.pizza_recipes`. Dono e quem decide: o Bronza.
+
+Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o repositório. O que mora no computador do Bronza está listado no fim.
+
+## O que há aqui
+
+O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js` e `vercel.json` (o resto está no `.vercelignore`). Não há checagem automática no GitHub nem suíte de testes: a conferência é a de "Como conferir".
+
+Para achar código, busque pelo nome; os números de linha mudam a cada mudança:
+
+| O quê | Onde procurar em `index.html` |
+|---|---|
+| Fórmula de fermentação | de `const YEAST_FACTOR` até `tempEquilibrio` (`idroTerm`, `fracaoFermento`, `horasDeFermento`, `farinhaDeMassa`, `ingredientes`, `logTaxa`, `fatorGeladeira`, `horasEfetivas`) |
+| Cronograma | `planejar` |
+| Presets | `const PRESETS` |
+| Autoconferência | `function selfTest` e o texto "Conferência interna OK" |
+| Aviso de limite | "Limite da fórmula" |
+| Área pessoal | `SUPABASE_JS`, `configPessoal`, `obterCliente`, `carregarReceitas` |
+
+## Como conferir uma mudança
+
+1. Abra `index.html` no navegador (na nuvem, Playwright em `file:///…/index.html`) e confira o texto "✓ Conferência interna OK". Ele vem do `selfTest()`, que roda a cada abertura.
+2. Confira a tela em 320, 390 e 1440 px de largura.
+3. Se a mudança encostou na fórmula, nos presets ou no cálculo de ingredientes, os casos abaixo têm de continuar dando o mesmo resultado. Foram calculados pelo próprio código (07/12/2026, reconferidos em 10/12/2026), não por fonte externa: servem para pegar mudança sem querer.
+
+| Caso | Entrada | Esperado (g) |
+|---|---|---|
+| Bronza padrão | 22 × 220 g, 63%, sal 42,6 g/L, gordura 15,8 g/L, 22 °C, 8 h | farinha 2903,8; água 1829,4; sal 77,93; gordura 28,9; fresco 4,77; seco ativo 1,91; instantâneo 1,59 |
+| Clássica | 1 × 200 g, 65%, sal 50 g/L, 20 °C, 24 h | farinha 118,9; água 77,3; sal 3,86; fresco 0,06 |
+| Quatro pizzas | 4 × 250 g, 60%, sal 50 g/L, 20 °C, 8 h | farinha 613,5; água 368,1; sal 18,4; fresco 1,28; seco 0,51; instantâneo 0,43 |
+| Com geladeira | igual ao anterior, 18 °C, 24 h totais, 18 h na geladeira (regra de 10%) | fresco 1,72 |
+
+4. Se mexeu em `scripts/publicar.py`: `python3 -X utf8 scripts/publicar.py --testar`. Não publica nada.
+
+A área pessoal não se testa na nuvem: precisa da biblioteca do Supabase em `cdn.jsdelivr.net` (versão fixa 2.120.0), que a rede da nuvem hoje bloqueia, e de um usuário criado à mão no projeto Bronzatto. Mudança nela se diz no PR como não testada.
+
+## Como entregar
+
+- Trabalho em ramo próprio, com PR para a `main`. Juntar na `main` espera o ok do Bronza.
+- Mensagem de commit e texto do PR em português, dizendo o que muda e por quê, no estilo do histórico (`git log`).
+- Publicar se faz só pelo `scripts/publicar.py` (README, "Como publicar"), e fica fora da sessão da nuvem: o script recusa sem acesso ao computador do Bronza, e a nuvem não tem token da Vercel. Quem publica, depois do merge, é o Bronza ou um assistente no computador dele.
+- Nos commits recentes da `main`, o GitHub não registra deploy nem status da Vercel: pelo que se vê daqui, juntar na `main` não publica sozinho. Não está conferido no painel da Vercel.
+
+## O que a sessão faz sozinha
+
+- Layout, cores, espaçamento, ordem de campos, ícones, texto de interface que não seja alerta nem orientação de preparo, `README.md`, este arquivo.
+
+## O que espera o sim do Bronza
+
+- Fórmula, constantes, conversões de fermento (seco ativo = 40% do fresco, instantâneo = 1/3) e limites de entrada (hidratação, sal, gordura, temperatura ambiente, horas totais, geladeira).
+- Texto que orienta o preparo ou a temperatura: alertas de água e de DDT, o aviso "Limite da fórmula", qualquer texto novo do tipo. O app não tem alerta de segurança alimentar; alerta novo desse tipo também é decisão dele.
+- Pôr os casos de conferência dentro do `selfTest()` (é mudança no código).
+- Área pessoal: tabela, políticas de acesso, `supabase-config.js`, cadastro, Auth (que é compartilhado com o site Bronzatto).
+- Merge na `main`, publicação, domínio (`pizzabronz.com`, `pizzabronz.vercel.app`), configuração da Vercel.
+
+## Texto e dados
+
+- Português do Brasil, em todo texto do app, do código comentado, dos commits e dos PRs.
+- Números como o app mostra: vírgula decimal, gramas, ml e °C.
+- O repositório é público: nada de chave `service_role` ou `secret`, token, e-mail pessoal, receita privada ou dado de usuário.
 
 ## Migration nova
 
 - O SQL entra primeiro na fila do banco compartilhado, em `supabase/migrations/` do repositório `Developer/brztt-site`, e se aplica só pelo `supabase/bronzatto-migrations.ps1` de lá, com o ok do Bronza; procedimento no `supabase/README.md` do brztt-site. Versão aplicada fora da fila (ferramenta do Supabase, Editor SQL) trava a aplicação dos outros aplicativos: foi o caso desta tabela, registrada depois no PR 447 do brztt-site.
 - Aplicada, a cópia em `supabase/migrations/<versão>_<nome>.sql` daqui leva o carimbo que o banco registrou e o texto da fila, byte a byte.
+
+## O que só existe no computador do Bronza
+
+A sessão da nuvem não lê nada disto. Se a tarefa depende de algum item, pare e diga no PR ou na conversa o que faltou, sem supor o conteúdo.
+
+- A pasta do projeto pizza (`C:\Users\Alexandre\Cowork-Ativo\pizza`): base de fichas de massa, decisões e pendências do Bronza (`TASKS.md`), trava `IN_PROGRESS` lida pelo script de publicação.
+- O Registro dos assistentes, no vault do Obsidian, também lido pelo script.
+- O repositório `brztt-site` e a fila de migrations do banco compartilhado, se não estiverem ligados à sessão.
+- A conta da Vercel e o painel do Supabase.
