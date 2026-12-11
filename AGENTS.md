@@ -41,7 +41,7 @@ A área pessoal não se testa na nuvem: precisa da biblioteca do Supabase em `cd
 - Trabalho em ramo próprio, com PR para a `main`. Juntar na `main` espera o ok do Bronza.
 - Mensagem de commit e texto do PR em português, dizendo o que muda e por quê, no estilo do histórico (`git log`).
 - Publicar se faz só pelo `scripts/publicar.py` (README, "Como publicar"), e fica fora da sessão da nuvem: o script recusa sem acesso ao computador do Bronza, e a nuvem não tem token da Vercel. Quem publica, depois do merge, é o Bronza ou um assistente no computador dele.
-- Nos commits recentes da `main`, o GitHub não registra deploy nem status da Vercel: pelo que se vê daqui, juntar na `main` não publica sozinho. Não está conferido no painel da Vercel.
+- Juntar na `main` não publica sozinho: o PR 5 entrou na `main` em 09/12/2026 e a produção seguiu no deploy de 08/12 até a publicação pelo script em 10/12/2026.
 
 ## O que a sessão faz sozinha
 
