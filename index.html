@@ -2415,6 +2415,61 @@ a:hover { color: var(--accent-hover); }
   text-overflow: ellipsis;
 }
 
+.proximo-passo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 0.85rem;
+  box-shadow: var(--shadow-sm);
+}
+.proximo-passo[hidden] { display: none; }
+.proximo-passo .pp-k {
+  font: 600 var(--fs-xs)/1.2 var(--sans);
+  color: var(--muted);
+}
+.proximo-passo .pp-acao {
+  font: 700 1.2rem/1.2 var(--sans);
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+.proximo-passo .pp-quando {
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  margin-top: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.proximo-passo .pp-quando strong { color: var(--accent); }
+.proximo-passo .pp-passou {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
+  color: var(--warn);
+  background: var(--warn-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.7rem;
+}
+.proximo-passo.pp-atrasado .pp-acao { color: var(--warn); }
+.pp-btn {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--accent);
+  font: 700 var(--fs-sm)/1.2 var(--sans);
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  .proximo-passo { margin-bottom: 0.6rem; padding: 0.75rem 0.85rem; }
+  html[data-mobile-tab="ferramentas"] #proximo-passo,
+  html[data-mobile-tab="ajustes"] #proximo-passo { display: none !important; }
+}
+@media print { #proximo-passo { display: none !important; } }
 .bento-ferm {
   background: var(--card);
   border: 1px solid var(--line);
@@ -3282,6 +3337,8 @@ h1 { font-weight: 700; }
   <nav class="preset-bar" aria-label="Receitas prontas" id="preset-bar">
     <!-- Preenchido via JS -->
   </nav>
+
+  <section id="proximo-passo" class="proximo-passo" aria-live="polite" hidden></section>
 
   <section id="bento-stage" class="bento-stage" aria-label="Calculadora compacta"></section>
   <div id="inv-banner" class="inv-banner" hidden>
@@ -5173,6 +5230,8 @@ function selfTest() {
     state.total = fmtN(o.total);
     state.frigo = fmtN(o.geladeira);
     state.temp = fmtN(o.temp);
+    planoEscolhido = true; // escolher uma opção da hora marcada também vira o plano da pessoa
+    mexeuNestaVisita = true;
     syncForm();
     render();
     hm.aplicado = "Receita ajustada: " + hmHorasTxt(o.total) + (o.op.gel ? ", " + hmHorasTxt(o.geladeira) + " na geladeira" : ", sem geladeira") + ", " + fmtN(o.temp) + "°C.";
@@ -5236,10 +5295,11 @@ function selfTest() {
     });
   }
 
-  function linhasPlano(p, nF, nDepois) {
+  function etapasDoPlano(p, nF, nDepois) {
     const itens = [];
     itens.push({
       cls: "step-mix",
+      ms: p.mix,
       time: fmtMoment(p.mix),
       action: "Misture",
       note: nF > 0
@@ -5247,12 +5307,63 @@ function selfTest() {
         : "Ambiente por " + fmt(p.rpre, 2) + "h até a divisão",
     });
     if (nF > 0) {
-      itens.push({ cls: "step-cold", time: fmtMoment(p.entra), action: "Leve à geladeira", note: "Maturação a frio por " + fmt(nF, 2) + "h" });
-      itens.push({ cls: "step-div", time: fmtMoment(p.sai), action: "Tire e divida a frio", note: "Ambiente por " + fmt(nDepois, 2) + "h até o forno" });
+      itens.push({ cls: "step-cold", ms: p.entra, time: fmtMoment(p.entra), action: "Leve à geladeira", note: "Maturação a frio por " + fmt(nF, 2) + "h" });
+      itens.push({ cls: "step-div", ms: p.sai, time: fmtMoment(p.sai), action: "Tire e divida a frio", note: "Ambiente por " + fmt(nDepois, 2) + "h até o forno" });
     } else {
-      itens.push({ cls: "step-div", time: fmtMoment(p.sai), action: "Divida e boleie", note: "Ambiente por " + fmt(nDepois, 2) + "h até o forno" });
+      itens.push({ cls: "step-div", ms: p.sai, time: fmtMoment(p.sai), action: "Divida e boleie", note: "Ambiente por " + fmt(nDepois, 2) + "h até o forno" });
     }
-    itens.push({ cls: "step-pizza", time: fmtMoment(p.pizza), action: "Asse a primeira", note: "Total de " + fmt(p.total, 2) + "h · " + fmt(p.efetivas, 2) + "h de tempo efetivo" });
+    itens.push({ cls: "step-pizza", ms: p.pizza, time: fmtMoment(p.pizza), action: "Asse a primeira", note: "Total de " + fmt(p.total, 2) + "h · " + fmt(p.efetivas, 2) + "h de tempo efetivo" });
+    return itens;
+  }
+
+  // Agora no relógio do aparelho, no mesmo formato dos horários do plano (data e hora de calendário, sem fuso).
+  function agoraMs() {
+    const d = new Date();
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes());
+  }
+
+  function fmtFalta(ms) {
+    const min = Math.max(1, Math.round(ms / 60000));
+    if (min < 60) return min + "min";
+    const h = Math.floor(min / 60), m = min % 60;
+    if (h >= 48) return Math.round(h / 24) + " dias";
+    return h + "h" + (m ? m + "min" : "");
+  }
+
+  let ultimoPlano = null;
+  let planoEscolhido = false;   // a pessoa escolheu data ou hora da pizza (fica guardado no aparelho)
+  let mexeuNestaVisita = false; // mexeu na data ou na hora desde que abriu o app
+  const DOZE_H = 12 * 3600000;
+  const FOLGA = 15 * 60000; // etapa de até 15 min atrás ainda conta como "agora"
+  function renderProximoPasso() {
+    const el = $("proximo-passo");
+    if (!el) return;
+    const u = ultimoPlano;
+    const agora = agoraMs();
+    if (!planoEscolhido || !u || !u.p || !u.p.ok || isNaN(u.p.pizza) || u.p.pizza < agora - DOZE_H) { el.hidden = true; el.innerHTML = ""; return; }
+    const etapas = etapasDoPlano(u.p, u.nF, u.nDepois);
+    const prox = etapas.find((e) => e.ms > agora - FOLGA);
+    const passadas = etapas.filter((e) => e.ms <= agora - FOLGA);
+    const btn = "<button type='button' class='pp-btn' data-pp-agenda='1'>Ver cronograma</button>";
+    let html;
+    if (!prox) {
+      el.classList.add("pp-atrasado");
+      html = "<div><div class='pp-k'>Cronograma</div><div class='pp-acao'>O dia de pizza já passou</div>" +
+        "<div class='pp-quando'>Era " + esc(etapas[etapas.length - 1].time) + ": escolha outra data ou hora no cronograma.</div></div>" + btn;
+    } else {
+      el.classList.remove("pp-atrasado");
+      html = "<div><div class='pp-k'>Próximo passo</div><div class='pp-acao'>" + esc(prox.action) + "</div>" +
+        "<div class='pp-quando'>" + esc(prox.time) + " · <strong>" + esc(prox.ms <= agora ? "agora" : "daqui a " + fmtFalta(prox.ms - agora)) + "</strong></div></div>" + btn;
+      if (passadas.length && mexeuNestaVisita) {
+        html += "<div class='pp-passou'>A mistura estava marcada para " + esc(passadas[0].time) + ": se ainda não misturou, mude a hora da pizza no cronograma.</div>";
+      }
+    }
+    el.innerHTML = html;
+    el.hidden = false;
+  }
+
+  function linhasPlano(p, nF, nDepois) {
+    const itens = etapasDoPlano(p, nF, nDepois);
 
     return renderPhaseBar(p, nF, nDepois) +
       "<ol class='timeline'>" +
@@ -5879,6 +5990,11 @@ function selfTest() {
     if (r.plano && !r.plano.ok) {
       cron += "<div class='callout warn'><strong>Os horários não fecham.</strong> O tempo total de " + fmt(r.plano.total, 2) + "h não comporta " + fmt(r.nF, 2) + "h de geladeira mais " + fmt(r.nDepois, 2) + "h de descanso final. Faltam " + Math.round(-r.plano.rpre * 60) + "min. Reduza a geladeira ou o descanso final.</div>";
     }
+    if (r.plano && r.plano.ok && r.plano.mix <= agoraMs() - FOLGA && (mexeuNestaVisita || !planoEscolhido)) {
+      cron += r.plano.pizza <= agoraMs()
+        ? "<div class='callout warn'>O dia de pizza já passou: escolha outra data ou hora acima.</div>"
+        : "<div class='callout warn'>A mistura estava marcada para " + esc(fmtMoment(r.plano.mix)) + ": se ainda não misturou, mude a data ou a hora da pizza.</div>";
+    }
     if (r.plano && r.plano.ok) {
       cron += "<p class='timeline-heading'>" + (st.modo === "inverso" ? "Pela fórmula, com o fermento informado" : "Pela receita calculada") + "</p>" + linhasPlano(r.plano, r.nF, r.nDepois);
     }
@@ -5890,6 +6006,9 @@ function selfTest() {
     }
     $("out-cron").innerHTML = cron;
     renderHoraMarcada(r);
+    ultimoPlano = r.plano && r.plano.ok ? { p: r.plano, nF: r.nF, nDepois: r.nDepois } : null;
+    renderProximoPasso();
+    guardarMassa();
 
     // Temperatura da água (DDT)
     let ag = "";
@@ -6583,6 +6702,13 @@ function selfTest() {
       if (shTrigger) openSheet(shTrigger.dataset.sheet);
     });
 
+    $("proximo-passo").addEventListener("click", (e) => {
+      if (!e.target.closest("[data-pp-agenda]")) return;
+      setMobileTab("agenda");
+      const sec = $("sec-cronograma");
+      if (sec) { sec.open = true; sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+
     // Bottom Sheet
     $("btn-sheet-fechar").addEventListener("click", closeSheet);
     $("bento-sheet-overlay").addEventListener("click", (e) => {
@@ -6825,6 +6951,38 @@ function selfTest() {
     return inputs;
   }
 
+  // A última massa (receita e cronograma) fica guardada neste aparelho, para reabrir o app no dia seguinte e continuar.
+  const CHAVE_MASSA = "pizzabronz.ultimaMassa";
+  let podeGuardar = false;
+  function guardarMassa() {
+    if (!podeGuardar) return;
+    try {
+      const inputs = { modo: state.modo, tamanho: state.tamanho, tipo: state.tipo, mistura: state.mistura,
+        assadeira: state.assadeira, gelReal: state.gelReal, avancado: state.avancado,
+        doisTamanhos: state.doisTamanhos, sobra2: state.sobra2 };
+      CAMPOS_TEXTO.forEach((k) => { inputs[k] = state[k]; });
+      localStorage.setItem(CHAVE_MASSA, JSON.stringify({ v: 1, inputs, planoEscolhido }));
+    } catch (e) { /* sem armazenamento: o app segue sem guardar */ }
+  }
+  function recuperarMassa() {
+    let dados = null;
+    try { dados = JSON.parse(localStorage.getItem(CHAVE_MASSA) || "null"); } catch (e) { dados = null; }
+    if (dados && dados.v === 1 && dados.inputs) {
+      planoEscolhido = Boolean(dados.planoEscolhido);
+      aplicarReceita(dados.inputs);
+    }
+    podeGuardar = true;
+    guardarMassa();
+    // Mexer na data ou na hora da pizza é o que transforma o cronograma num plano da pessoa.
+    ["dataPizza", "horaPizza"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      const marcar = () => { planoEscolhido = true; mexeuNestaVisita = true; renderProximoPasso(); guardarMassa(); };
+      el.addEventListener("input", marcar);
+      el.addEventListener("change", marcar);
+    });
+  }
+
   function aplicarReceita(inputs) {
     if (!inputs || typeof inputs !== "object") return false;
     if (inputs.modo === "direto" || inputs.modo === "inverso") state.modo = inputs.modo;
@@ -7039,6 +7197,8 @@ function selfTest() {
     setMobileTab("receita");
     buildPresets();
     aplicar("casa");
+    recuperarMassa();
+    setInterval(renderProximoPasso, 60000);
     renderMix();
     renderGlossario();
     bind();
