@@ -10,6 +10,8 @@ Use online em [pizzabronz.com](https://pizzabronz.com). O app também está em [
 
 Abra o arquivo `index.html` no navegador. A calculadora pública não precisa de conta, de instalação nem de internet.
 
+Para conferir uma mudança sem abrir a tela, rode `node scripts/conferir.cjs` (precisa do Playwright com o Chromium). Ele exige o "Conferência interna OK" da página, o mesmo que a checagem do GitHub confere em todo PR.
+
 ## Área pessoal
 
 A área pessoal guarda as massas de quem entrou: nome, notas e os campos da calculadora. Não há cadastro na página. Só entra quem já tiver usuário no projeto Supabase Bronzatto, o mesmo projeto do site Bronzatto.
