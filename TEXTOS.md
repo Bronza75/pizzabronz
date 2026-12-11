@@ -30,6 +30,10 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Pizza em assadeira | Assadeira (teglia) | "Teglia" só no glossário. |
 | Temperatura da água | Temperatura da água · Temperatura final da massa | DDT só no glossário e no nome de fonte citada. |
 | Descrição das paletas | A cor que está na tela | "Verde-sálvia sobre cinza claro", "Verde-folha sobre cinza claro", "Azul-aço sobre cinza claro". Muda junto se a cor mudar. |
+| Pizza com hora certa | Tenho hora marcada | Cartão da aba Cronograma. As três opções: No dia · De véspera · Longa; a sugerida leva o selo "indicada". |
+| Limite de cada opção | Último horário para começar | |
+| Horas de mexer na massa | Mexer na massa das 7h às 23h | Guardado no aparelho, como a Hora livre. |
+| Horário fixo da pessoa | Hora livre | Botão "Na minha hora livre (20h)". |
 | Página | "Pizzabronz · calculadora de fermento para pizza" | Subtítulo: "Fermento, pesos, água e horários da sua massa." |
 
 ## Como escrever

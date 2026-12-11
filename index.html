@@ -5014,7 +5014,7 @@ function selfTest() {
   }
   function hmHoraTxt(ms) { const d = new Date(ms); return fmtClock(d.getUTCHours() + d.getUTCMinutes() / 60); }
   function hmQuando(ms) { return hmDiaTxt(ms) + ", " + hmHoraTxt(ms); }
-  function hmHorasTxt(h) { return fmtN(h) + " h"; }
+  function hmHorasTxt(h) { return fmtN(h) + "h"; }
 
   // Média da previsão nas horas em que a massa fica fora da geladeira; sem previsão, a temperatura da receita.
   function hmTemperatura(op, t, pizza, depois, nT) {
@@ -5077,7 +5077,7 @@ function selfTest() {
       el.innerHTML = "<div class='callout warn'><strong>Não cabe mais nenhuma opção.</strong>Para essa hora de pizza, a mistura teria de começar antes de agora ou fora do horário de mexer na massa.</div>";
       return;
     }
-    const gramas = (g) => g === null ? "–" : fmt(g, 2) + " g";
+    const gramas = (g) => g === null ? "–" : fmt(g, 2) + "g";
     let h = "<div class='hm-tiles'>";
     d.lista.forEach((o) => {
       const sel = o.op.id === hm.sel;
@@ -5120,7 +5120,7 @@ function selfTest() {
     h += "<div class='callout warn'>Último horário para começar: <b>" + esc(hmQuando(o.faixa.max)) + "</b>" +
       (o.t === o.faixa.max ? ". Você está nele." : "") + "</div>";
     h += "<div class='hm-kpis'><div class='hm-kpi yeast'><b>" + esc(gramas(o.fermento)) + "</b><span>" + esc(r.nomeTipo) + "</span></div>" +
-      "<div class='hm-kpi'><b>" + esc(fmtN(o.temp)) + " °C</b><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura da receita") + "</span></div></div>";
+      "<div class='hm-kpi'><b>" + esc(fmtN(o.temp)) + "°C</b><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura da receita") + "</span></div></div>";
     const fGel = state.gelReal && !r.fe.tGel ? fatorGeladeira(r.nTg, o.temp) : null;
     const plano = planejar(o.total, o.geladeira, r.nDepois, d.pizza, fGel);
     if (plano.ok) h += linhasPlano(plano, o.geladeira, r.nDepois);
@@ -5175,7 +5175,7 @@ function selfTest() {
     state.temp = fmtN(o.temp);
     syncForm();
     render();
-    hm.aplicado = "Receita ajustada: " + hmHorasTxt(o.total) + (o.op.gel ? ", " + hmHorasTxt(o.geladeira) + " na geladeira" : ", sem geladeira") + ", " + fmtN(o.temp) + " °C.";
+    hm.aplicado = "Receita ajustada: " + hmHorasTxt(o.total) + (o.op.gel ? ", " + hmHorasTxt(o.geladeira) + " na geladeira" : ", sem geladeira") + ", " + fmtN(o.temp) + "°C.";
     render();
     setMobileTab("receita");
     window.scrollTo({ top: 0, behavior: "smooth" });
