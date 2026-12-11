@@ -1489,6 +1489,21 @@ th.num, td.num {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+.timeline li.agora .tl-action { color: var(--accent); }
+.timeline li.agora::after { box-shadow: 0 0 0 4px var(--accent-soft); }
+.tl-agora {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 700 var(--fs-xs)/1.6 var(--sans);
+  vertical-align: 1px;
+}
+.tl-agora[hidden] { display: none; }
+.lembretes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 0.9rem; }
+.lembretes .hint { margin: 0; }
 .tl-row {
   display: flex;
   flex-wrap: wrap;
@@ -4169,7 +4184,7 @@ h1 { font-weight: 700; }
     </div>
 
     <div id="pessoal-off">
-      <p class="pessoal-estado">não configurado</p>
+      <p class="pessoal-estado" id="pessoal-estado">não configurado</p>
       <p id="pessoal-off-texto">Falta a URL e a chave anon em <code>supabase-config.js</code>. Enquanto isso, a calculadora pública continua normal.</p>
     </div>
 
@@ -5336,6 +5351,7 @@ function selfTest() {
   const DOZE_H = 12 * 3600000;
   const FOLGA = 15 * 60000; // etapa de até 15 min atrás ainda conta como "agora"
   function renderProximoPasso() {
+    marcarEtapaAtual();
     const el = $("proximo-passo");
     if (!el) return;
     const u = ultimoPlano;
@@ -5362,12 +5378,57 @@ function selfTest() {
     el.hidden = false;
   }
 
+  // No cronograma, destaca a próxima etapa da pessoa (a mesma do cartão de próximo passo).
+  function marcarEtapaAtual() {
+    const agora = agoraMs();
+    document.querySelectorAll("#out-cron ol.timeline").forEach((ol) => {
+      const lis = Array.from(ol.querySelectorAll("li[data-ms]"));
+      const ativo = planoEscolhido && lis.length && Number(lis[lis.length - 1].dataset.ms) >= agora - DOZE_H;
+      const prox = ativo ? lis.find((li) => Number(li.dataset.ms) > agora - FOLGA) : null;
+      lis.forEach((li) => {
+        li.classList.toggle("agora", li === prox);
+        const selo = li.querySelector(".tl-agora");
+        if (selo) selo.hidden = li !== prox;
+      });
+    });
+  }
+
+  // Lembretes num arquivo de agenda (.ics): as horas em que a pessoa está longe da massa.
+  function icsData(ms) {
+    const d = new Date(ms), z = (n) => (n < 10 ? "0" : "") + n;
+    return d.getUTCFullYear() + z(d.getUTCMonth() + 1) + z(d.getUTCDate()) + "T" + z(d.getUTCHours()) + z(d.getUTCMinutes()) + "00";
+  }
+  function baixarLembretes(botao) {
+    const u = ultimoPlano;
+    if (!u || !u.p || !u.p.ok) return;
+    const etapas = etapasDoPlano(u.p, u.nF, u.nDepois).filter((e) => e.cls === "step-div" || e.cls === "step-pizza");
+    const carimbo = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"; // carimbo em UTC, como pede o formato
+    const linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pizzabronz//Cronograma//PT-BR", "CALSCALE:GREGORIAN"];
+    etapas.forEach((e, i) => {
+      linhas.push("BEGIN:VEVENT", "UID:pizzabronz-" + e.ms + "-" + i + "@pizzabronz.com", "DTSTAMP:" + carimbo,
+        "DTSTART:" + icsData(e.ms), "DTEND:" + icsData(e.ms + 15 * 60000),
+        "SUMMARY:Pizzabronz: " + e.action, "DESCRIPTION:" + e.note.replace(/[,;\\]/g, (c) => "\\" + c),
+        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Pizzabronz: " + e.action, "TRIGGER:-PT0M", "END:VALARM", "END:VEVENT");
+    });
+    linhas.push("END:VCALENDAR");
+    try {
+      const blob = new Blob([linhas.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "pizzabronz-lembretes.ics";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      if (botao) { const t = botao.textContent; botao.textContent = "Arquivo baixado"; setTimeout(() => { botao.textContent = t; }, 2000); }
+    } catch (e) { /* navegador sem download: nada a fazer */ }
+  }
+
   function linhasPlano(p, nF, nDepois) {
     const itens = etapasDoPlano(p, nF, nDepois);
 
     return renderPhaseBar(p, nF, nDepois) +
       "<ol class='timeline'>" +
-      itens.map((it) => "<li class='" + it.cls + "'><div class='tl-row'><span class='tl-action'>" + esc(it.action) + "</span><span class='tl-time'>" + esc(it.time) + "</span></div><span class='tl-note'>" + esc(it.note) + "</span></li>").join("") +
+      itens.map((it) => "<li class='" + it.cls + "' data-ms='" + it.ms + "'><div class='tl-row'><span class='tl-action'>" + esc(it.action) + "<span class='tl-agora' hidden>próximo</span></span><span class='tl-time'>" + esc(it.time) + "</span></div><span class='tl-note'>" + esc(it.note) + "</span></li>").join("") +
       "</ol>";
   }
 
@@ -5996,7 +6057,9 @@ function selfTest() {
         : "<div class='callout warn'>A mistura estava marcada para " + esc(fmtMoment(r.plano.mix)) + ": se ainda não misturou, mude a data ou a hora da pizza.</div>";
     }
     if (r.plano && r.plano.ok) {
-      cron += "<p class='timeline-heading'>" + (st.modo === "inverso" ? "Pela fórmula, com o fermento informado" : "Pela receita calculada") + "</p>" + linhasPlano(r.plano, r.nF, r.nDepois);
+      cron += "<p class='timeline-heading'>" + (st.modo === "inverso" ? "Pela fórmula, com o fermento informado" : "Pela receita calculada") + "</p>" + linhasPlano(r.plano, r.nF, r.nDepois) +
+        "<div class='lembretes'><button type='button' class='btn-ghost' data-lembretes='1'>Lembretes na agenda</button>" +
+        "<span class='hint'>Baixa um arquivo com dois avisos: " + esc(r.nF > 0 ? "tirar da geladeira" : "dividir") + " e assar.</span></div>";
     }
     if (r.planoReal && !r.planoReal.ok) {
       cron += "<div class='callout warn'><strong>O cronograma real não fecha com essas horas.</strong> Com " + fmt(r.nTot, 2) + "h de tempo total, " + fmt(r.nF, 2) + "h de geladeira e " + fmt(r.nDepois, 2) + "h de descanso final, faltam " + Math.round(-r.planoReal.rpre * 60) + "min antes da geladeira.</div>";
@@ -6702,6 +6765,10 @@ function selfTest() {
       if (shTrigger) openSheet(shTrigger.dataset.sheet);
     });
 
+    $("out-cron").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-lembretes]");
+      if (b) baixarLembretes(b);
+    });
     $("proximo-passo").addEventListener("click", (e) => {
       if (!e.target.closest("[data-pp-agenda]")) return;
       setMobileTab("agenda");
