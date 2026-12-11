@@ -65,6 +65,9 @@ function achados(texto, onde, regra) {
     await largo.evaluate((i) => { const el = document.getElementById(i); if (!el.checked) el.click(); }, id);
   }
   await coletar(largo, "computador, opções ligadas");
+  await largo.evaluate(() => document.querySelector('input[name="vista"][value="tempo"]').click());
+  await coletar(largo, "computador, pergunta da data");
+  await largo.evaluate(() => document.getElementById("btn-so-receita").click());
   await largo.evaluate(() => document.querySelector('input[name="modo"][value="inverso"]').click());
   await coletar(largo, "computador, modo Tempo");
   await largo.evaluate(() => {
