@@ -1483,6 +1483,7 @@ th.num, td.num {
 
 .timeline li.step-cold::after { border-color: var(--cold); }
 .timeline li.step-div::after { border-color: var(--accent); }
+.timeline li.step-forno::after { border-color: var(--amber); }
 .timeline li.step-pizza::after {
   border-color: var(--accent);
   background: var(--accent);
@@ -1538,6 +1539,14 @@ th.num, td.num {
   font-size: var(--fs-sm);
   color: var(--muted);
   margin-top: 0.16rem;
+}
+
+.tl-como {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  margin-top: 0.3rem;
+  line-height: 1.45;
 }
 
 /* Tenho hora marcada */
@@ -5367,6 +5376,16 @@ function selfTest() {
     });
   }
 
+  // Como fazer cada etapa: tirado da ficha da massa do Bronza (Variante A e forno doméstico).
+  const PACOTINHO = "O fermento seco de pacotinho do mercado é o Instantâneo.";
+  // Menos de 1g não se pesa em balança de cozinha: a saída é dissolver 1g na água da receita e usar só uma parte.
+  function avisoFermento(g) {
+    if (!(g > 0) || g >= 1) return "";
+    const ml = Math.max(1, Math.round(g * 100));
+    return "<div class='callout info aviso-fermento'><strong>Menos de 1g de fermento:</strong> dissolva 1g em 100ml da água da receita e use " + ml + "ml dessa mistura.</div>";
+  }
+  const COMO_DIVIDIR = "Divida no peso de cada bola, tire o ar, forme as bolas, unte com um pouco de óleo e guarde em potes.";
+  const HORA_FORNO = 3600000;
   function etapasDoPlano(p, nF, nDepois) {
     const itens = [];
     itens.push({
@@ -5374,18 +5393,21 @@ function selfTest() {
       ms: p.mix,
       time: fmtMoment(p.mix),
       action: "Misture",
+      como: "Use a água na temperatura calculada. Na batedeira, velocidade baixa: uns 6min, pausa de 15min e mais 10 segundos. Depois, 2 dobras, uma a cada 30min.",
       note: nF > 0
         ? (p.rpre < 0.02 ? "Vai para a geladeira logo depois de misturar" : "Ambiente por " + fmt(p.rpre, 2) + "h antes da geladeira")
         : "Ambiente por " + fmt(p.rpre, 2) + "h até a divisão",
     });
     if (nF > 0) {
-      itens.push({ cls: "step-cold", ms: p.entra, time: fmtMoment(p.entra), action: "Leve à geladeira", note: "Maturação a frio por " + fmt(nF, 2) + "h" });
-      itens.push({ cls: "step-div", ms: p.sai, time: fmtMoment(p.sai), action: "Tire e divida a frio", note: "Ambiente por " + fmt(nDepois, 2) + "h até o forno" });
+      itens.push({ cls: "step-cold", ms: p.entra, time: fmtMoment(p.entra), action: "Leve à geladeira", como: "A massa vai inteira, em bloco; a divisão vem depois.", note: "Maturação a frio por " + fmt(nF, 2) + "h" });
+      itens.push({ cls: "step-div", ms: p.sai, time: fmtMoment(p.sai), action: "Tire e divida a frio", como: COMO_DIVIDIR, note: "Ambiente por " + fmt(nDepois, 2) + "h até o forno" });
     } else {
-      itens.push({ cls: "step-div", ms: p.sai, time: fmtMoment(p.sai), action: "Divida e boleie", note: "Ambiente por " + fmt(nDepois, 2) + "h até o forno" });
+      itens.push({ cls: "step-div", ms: p.sai, time: fmtMoment(p.sai), action: "Divida e boleie", como: COMO_DIVIDIR, note: "Ambiente por " + fmt(nDepois, 2) + "h até o forno" });
     }
-    itens.push({ cls: "step-pizza", ms: p.pizza, time: fmtMoment(p.pizza), action: "Asse a primeira", note: "Total de " + fmt(p.total, 2) + "h · " + fmt(p.efetivas, 2) + "h de tempo efetivo" });
-    return itens;
+    const forno = p.pizza - HORA_FORNO;
+    itens.push({ cls: "step-forno", ms: forno, time: fmtMoment(forno), action: "Ligue o forno", como: "Forno de casa: temperatura máxima com o grill ligado, pedra ou aço na grade de cima, por 45 a 60min. Forno de pizza: 1h de aquecimento.", note: "1h antes da primeira pizza" });
+    itens.push({ cls: "step-pizza", ms: p.pizza, time: fmtMoment(p.pizza), action: "Asse a primeira", como: "Abra com sêmola, tocando pouco a massa, e ponha um fio de azeite perto da borda. Uns 6min no forno de casa; 2 a 3min no forno de pizza.", note: "Total de " + fmt(p.total, 2) + "h · " + fmt(p.efetivas, 2) + "h de tempo efetivo" });
+    return itens.sort((a, b) => a.ms - b.ms);
   }
 
   // Agora no relógio do aparelho, no mesmo formato dos horários do plano (data e hora de calendário, sem fuso).
@@ -5458,7 +5480,7 @@ function selfTest() {
   function baixarLembretes(botao) {
     const u = ultimoPlano;
     if (!u || !u.p || !u.p.ok) return;
-    const etapas = etapasDoPlano(u.p, u.nF, u.nDepois).filter((e) => e.cls === "step-div" || e.cls === "step-pizza");
+    const etapas = etapasDoPlano(u.p, u.nF, u.nDepois).filter((e) => e.cls === "step-div" || e.cls === "step-forno" || e.cls === "step-pizza");
     const carimbo = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"; // carimbo em UTC, como pede o formato
     const linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pizzabronz//Cronograma//PT-BR", "CALSCALE:GREGORIAN"];
     etapas.forEach((e, i) => {
@@ -5485,7 +5507,7 @@ function selfTest() {
 
     return renderPhaseBar(p, nF, nDepois) +
       "<ol class='timeline'>" +
-      itens.map((it) => "<li class='" + it.cls + "' data-ms='" + it.ms + "'><div class='tl-row'><span class='tl-action'>" + esc(it.action) + "<span class='tl-agora' hidden>próximo</span></span><span class='tl-time'>" + esc(it.time) + "</span></div><span class='tl-note'>" + esc(it.note) + "</span></li>").join("") +
+      itens.map((it) => "<li class='" + it.cls + "' data-ms='" + it.ms + "'><div class='tl-row'><span class='tl-action'>" + esc(it.action) + "<span class='tl-agora' hidden>próximo</span></span><span class='tl-time'>" + esc(it.time) + "</span></div><span class='tl-note'>" + esc(it.note) + "</span>" + (it.como ? "<span class='tl-como'>" + esc(it.como) + "</span>" : "") + "</li>").join("") +
       "</ol>";
   }
 
@@ -5624,13 +5646,13 @@ function selfTest() {
         "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.gordura, "gord")) + "g</div>" +
         "<div class='bento-tile-lbl'>Gordura</div>" +
         "</button>" +
-        "</div>";
+        "</div>" + avisoFermento(d.fermento);
     }
 
     const ambH = !isNaN(r.nTot) && !isNaN(r.nF) ? Math.max(0, r.nTot - r.nF) : NaN;
     const fermHtml = "<div class='bento-ferm' id='bento-ferm'>" +
       "<div class='bento-ferm-head'>" +
-      "<span>Forno: " + esc(st.horaPizza || "13:00") + "</span>" +
+      "<span>Forno: " + esc(diaDoForno(st.dataPizza) + (st.horaPizza || "13:00")) + "</span>" +
       "<button type='button' class='bento-ferm-link' data-go-agenda='1'>Planejar o dia de pizza →</button>" +
       "</div>" +
       "<div class='bento-ferm-cols'>" +
@@ -5755,7 +5777,7 @@ function selfTest() {
 
     if (activeSheet === "fermento") {
       titleEl.textContent = "Tipo de fermento";
-      subEl.textContent = "Fresco (100%), Seco ativo (40% do fresco) ou Instantâneo (1/3).";
+      subEl.textContent = "Fresco (100%), Seco ativo (40% do fresco) ou Instantâneo (1/3). " + PACOTINHO;
       const d = r.direto;
       let eqInfo = "";
       if (d) {
@@ -5884,7 +5906,7 @@ function selfTest() {
       sal: "Faixa aceita: 0 a " + fmt(mSal.max, mSal.unit.indexOf("%") >= 0 ? 2 : 1) + " " + mSal.unit + " (base " + (st.sgBase === "agua" ? "água" : "farinha") + ").",
       gord: "Gordura (azeite ou outra): 0 a " + fmt(mGord.max, mGord.unit.indexOf("%") >= 0 ? 2 : 1) + " " + mGord.unit + " (0 = sem gordura).",
       integral: "Percentual da farinha total que será substituído por farinha integral (0 a 100%).",
-      tipo: "Fresco (100%), Seco ativo (40% do fresco) ou Instantâneo (1/3 do fresco).",
+      tipo: "Fresco (100%), Seco ativo (40% do fresco) ou Instantâneo (1/3 do fresco). " + PACOTINHO,
       tGel: "Temperatura interna da geladeira (0 a 12°C; padrão 4°C).",
       data: "Data da primeira pizza (usada para calcular o início da mistura).",
       hora: "Horário da primeira pizza no relógio 24h.",
@@ -6025,13 +6047,14 @@ function selfTest() {
           sub: fmt((d.fermento / d.ing.farinha) * 100, 3) + "% da farinha" + (mult ? " · " + fmt(d.fermento / r.lev, 2) + "g/leva" : ""),
         });
 
+        const avisoF = avisoFermento(d.fermento);
         cardsHtml += "<div class='res-grid'>" + mini.map((m) =>
           "<div class='res-card" + m.cls + "'>" +
           "<div class='res-kicker'><span class='ing-dot " + m.dot + "'></span><span>" + esc(m.lbl) + "</span></div>" +
           "<div class='res-val'>" + esc(m.val) + "</div>" +
           "<div class='res-sub'>" + esc(m.sub) + "</div>" +
           "</div>"
-        ).join("") + "</div>";
+        ).join("") + "</div>" + avisoF;
 
         const massaTot = d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura;
         cardsHtml += "<details class='recipe-details'><summary><span>Tabela completa, por leva e detalhes (" +
@@ -6219,7 +6242,7 @@ function selfTest() {
     $("btn-copiar-inv").hidden = !hasResumo;
     if (hasResumo) {
       const extra = [];
-      if (r.plano && r.plano.ok) {
+      if (r.plano && r.plano.ok && r.plano.pizza >= agoraLocalMs()) {
         extra.push("Misture: " + fmtMomentPlain(r.plano.mix));
         if (r.nF > 0) {
           extra.push("Leve à geladeira: " + fmtMomentPlain(r.plano.entra));
@@ -6227,6 +6250,7 @@ function selfTest() {
         } else {
           extra.push("Divida e boleie: " + fmtMomentPlain(r.plano.sai));
         }
+        extra.push("Ligue o forno: " + fmtMomentPlain(r.plano.pizza - HORA_FORNO));
         extra.push("Asse a primeira: " + fmtMomentPlain(r.plano.pizza));
       }
       if (r.agua !== null) extra.push("Água para a massa: " + fmt(r.agua, 1) + "°C (temperatura final da massa de " + fmt(r.nDdt, 0) + "°C, ambiente " + fmt(r.nT, 0) + "°C, farinha " + fmt(r.nTF, 0) + "°C, atrito " + fmt(r.nAt, 0) + "°C)");
@@ -7090,6 +7114,22 @@ function selfTest() {
       localStorage.setItem(CHAVE_MASSA, JSON.stringify({ v: 1, inputs, planoEscolhido, vista }));
     } catch (e) { /* sem armazenamento: o app segue sem guardar */ }
   }
+  // Sem plano escolhido pela pessoa, a data da pizza anda para o primeiro dia em que a hora ainda cabe
+  // no tempo total da receita: o app não abre com horário vencido nem com "Não cabe mais nenhuma opção".
+  function adiantarDataPadrao() {
+    const md = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(state.dataPizza || "").trim());
+    const mh = /^(\d{1,2}):(\d{2})$/.exec(String(state.horaPizza || "").trim());
+    if (!md || !mh) return false;
+    const total = parseNum(state.total);
+    const minimo = agoraLocalMs() + (isNaN(total) ? 0 : total) * 3600000;
+    let ms = Date.UTC(+md[3], +md[2] - 1, +md[1], +mh[1], +mh[2]);
+    if (ms >= minimo) return false;
+    while (ms < minimo) ms += 24 * 3600000;
+    const dt = new Date(ms), z = (n) => (n < 10 ? "0" : "") + n;
+    state.dataPizza = z(dt.getUTCDate()) + "/" + z(dt.getUTCMonth() + 1) + "/" + dt.getUTCFullYear();
+    if ($("dataPizza")) $("dataPizza").value = brParaIso(state.dataPizza);
+    return true;
+  }
   function recuperarMassa() {
     let dados = null;
     try { dados = JSON.parse(localStorage.getItem(CHAVE_MASSA) || "null"); } catch (e) { dados = null; }
@@ -7098,6 +7138,7 @@ function selfTest() {
       if (dados.vista === "tempo") vista = "tempo";
       aplicarReceita(dados.inputs);
     }
+    if (!planoEscolhido && adiantarDataPadrao()) render();
     podeGuardar = true;
     guardarMassa();
     // Mexer na data ou na hora da pizza é o que transforma o cronograma num plano da pessoa.
@@ -7334,6 +7375,17 @@ function selfTest() {
     const ms = pizzaMarcadaMs();
     if (isNaN(ms)) return true;
     return ms < agoraLocalMs() - 12 * 3600000;
+  }
+  // "hoje, ", "amanhã, " ou o dia da semana, para o horário do forno no cartão do celular.
+  function diaDoForno(br) {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(br || "").trim());
+    if (!m) return "";
+    const dia = Date.UTC(+m[3], +m[2] - 1, +m[1]);
+    const a = new Date(), hoje = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    const dif = Math.round((dia - hoje) / 86400000);
+    if (dif === 0) return "hoje, ";
+    if (dif === 1) return "amanhã, ";
+    return ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"][new Date(dia).getUTCDay()] + ", ";
   }
   function agoraLocalMs() {
     const agora = new Date();
