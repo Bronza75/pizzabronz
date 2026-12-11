@@ -1525,6 +1525,50 @@ th.num, td.num {
   margin-top: 0.16rem;
 }
 
+/* Tenho hora marcada */
+.hm-topo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.hm-topo .field-label { display: block; margin-bottom: 0.3rem; }
+.hm-topo input { width: 100%; box-sizing: border-box; }
+.hm-janela { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.5rem; margin-top: 0.75rem; padding: 0.35rem 0.35rem 0.35rem 0.8rem; border-radius: var(--radius-sm); background: var(--inset); font-size: var(--fs-sm); color: var(--ink-soft); }
+.hm-link { min-height: 44px; padding: 0 0.6rem; border: 0; background: transparent; color: var(--accent); font: 600 var(--fs-sm)/1 var(--sans); cursor: pointer; }
+.hm-cfg { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.65rem; }
+.hm-cfg label { display: flex; flex-direction: column; gap: 0.3rem; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-soft); }
+.hm-cfg select { min-height: 44px; padding: 0 0.6rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--field-bg); color: var(--ink); font: 500 var(--fs-sm)/1 var(--sans); }
+.hm-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.85rem; }
+.hm-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 0.18rem; min-height: 150px; padding: 0.7rem 0.6rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.hm-tile[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--accent-soft); padding: calc(0.7rem - 1px) calc(0.6rem - 1px); }
+.hm-tile:disabled { cursor: default; opacity: 0.55; }
+.hm-badge { font-size: 0.6875rem; font-weight: 700; color: var(--btn-prim-ink); background: var(--accent); border-radius: 999px; padding: 0.1rem 0.5rem; }
+.hm-nome { font-weight: 700; font-size: var(--fs-sm); }
+.hm-dia { font-size: var(--fs-xs); color: var(--muted); }
+.hm-hora { font-weight: 700; font-size: 1.25rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hm-total { font-size: var(--fs-xs); color: var(--ink-soft); }
+.hm-ferm { margin-top: auto; font-weight: 700; font-size: var(--fs-sm); color: var(--accent); font-variant-numeric: tabular-nums; }
+.hm-det { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.85rem; }
+.hm-det-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 0.75rem; }
+.hm-det-topo h3 { margin: 0; font-size: var(--fs-lg); }
+.hm-det-topo span, .hm-nota { font-size: var(--fs-sm); color: var(--muted); margin: 0; }
+.hm-det .callout { margin-top: 0; }
+.hm-passo { display: flex; align-items: center; gap: 0.6rem; }
+.hm-passo .step-btn { width: 48px; min-height: 48px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+.hm-passo .step-btn:first-child, .hm-passo .step-btn:last-child { border: 1px solid var(--line-strong); }
+.hm-passo .step-btn:disabled { opacity: 0.38; cursor: default; }
+.hm-inicio { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; }
+.hm-inicio b { font-size: 1.9rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hm-inicio span { font-size: var(--fs-sm); color: var(--muted); }
+.hm-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.hm-chips button { min-height: 44px; padding: 0 0.9rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); font: 600 var(--fs-sm)/1 var(--sans); cursor: pointer; }
+.hm-chips button.hm-livre { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+.hm-chips button:disabled { opacity: 0.4; cursor: default; }
+.hm-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.hm-kpi { border-radius: var(--radius); padding: 0.7rem 0.8rem; background: var(--inset); display: flex; flex-direction: column; gap: 0.15rem; }
+.hm-kpi.yeast { background: var(--tile-yeast); }
+.hm-kpi b { font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.hm-kpi span { font-size: var(--fs-xs); color: var(--ink-soft); }
+.hm-det .btn-prim { width: 100%; min-height: 48px; }
+.hm-fonte { font-size: var(--fs-xs); color: var(--muted); margin: 0; }
+@media (max-width: 360px) { .hm-tile { padding: 0.6rem 0.45rem; } .hm-hora { font-size: 1.1rem; } }
+
 /* Water Temperature (DDT) */
 .ddt-result {
   display: flex;
@@ -3650,6 +3694,33 @@ h1 { font-weight: 700; }
         </ul>
       </section>
 
+      <!-- TENHO HORA MARCADA -->
+      <details class="card acc-card" id="sec-hora" data-tab="agenda">
+        <summary class="acc-summary">
+          <div class="card-title-group">
+            <h2>Tenho hora marcada</h2>
+            <span class="card-sub">Diga quando sai a primeira pizza: o app propõe três jeitos de chegar lá e monta a receita.</span>
+          </div>
+          <svg class="adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="acc-body">
+          <div class="hm-topo">
+            <div><label class="field-label" for="hmData">Data da 1ª pizza</label><span class="input-wrap"><input type="date" id="hmData"></span></div>
+            <div><label class="field-label" for="hmHora">Hora da 1ª pizza</label><span class="input-wrap"><input type="time" id="hmHora"></span></div>
+          </div>
+          <div class="hm-janela">
+            <span id="hm-janela-txt"></span>
+            <button type="button" class="hm-link" id="hm-alterar" aria-expanded="false" aria-controls="hm-cfg">Alterar</button>
+          </div>
+          <div class="hm-cfg" id="hm-cfg" hidden>
+            <label>Mexer na massa a partir de<select id="hm-ini"></select></label>
+            <label>até<select id="hm-fim"></select></label>
+            <label>Hora livre<select id="hm-livre"></select></label>
+          </div>
+          <div id="out-hm"></div>
+        </div>
+      </details>
+
       <!-- CRONOGRAMA DE TRÁS PARA A FRENTE -->
       <details class="card acc-card" id="sec-cronograma" data-tab="agenda">
         <summary class="acc-summary">
@@ -4179,6 +4250,66 @@ function planejar(totalH, geladeiraH, depoisH, pizzaMs, f) {
   const mix = entra - min(rpre);
   return { ok: true, erro: "", rpre, total: totalH, efetivas, mix, entra, sai, pizza: pizzaMs };
 }
+/* Tenho hora marcada: três jeitos de começar para uma hora de pizza já marcada.
+   Horas em ms de calendário (Date.UTC), como o cronograma. Só escolhe horários: a fórmula não muda. */
+const HM_H = 3600000;
+const HM_ANTES = 2; // horas fora antes da geladeira
+const HM_OPCOES = [
+  { id: "dia", nome: "No dia", base: 8, gel: false },
+  { id: "vespera", nome: "De véspera", base: 25, gel: true },
+  { id: "longa", nome: "Longa", base: 63, gel: true },
+];
+function hmDia0(ms) { const d = new Date(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+function hmHod(ms) { return (ms - hmDia0(ms)) / HM_H; }
+function hmTeto(op, jan) { return op.gel ? jan.fim - HM_ANTES : jan.fim; }
+function hmFrente(op, ms, jan) {
+  const h = hmHod(ms), d0 = hmDia0(ms);
+  if (h < jan.ini) return d0 + jan.ini * HM_H;
+  if (h > hmTeto(op, jan)) return d0 + (24 + jan.ini) * HM_H;
+  return ms;
+}
+function hmTras(op, ms, jan) {
+  const h = hmHod(ms), d0 = hmDia0(ms);
+  if (h > hmTeto(op, jan)) return d0 + hmTeto(op, jan) * HM_H;
+  if (h < jan.ini) return d0 + (hmTeto(op, jan) - 24) * HM_H;
+  return ms;
+}
+function hmFaixa(op, pizza, depois, jan) {
+  const d0 = hmDia0(pizza), D = 24 * HM_H, teto = hmTeto(op, jan) * HM_H;
+  if (op.id === "dia") {
+    return { min: Math.max(pizza - 24 * HM_H, d0 + jan.ini * HM_H), max: Math.min(pizza - Math.max(3, depois) * HM_H, d0 + teto) };
+  }
+  const maxGel = pizza - Math.max(12, HM_ANTES + depois + 1) * HM_H;
+  if (op.id === "vespera") return { min: d0 - D + jan.ini * HM_H, max: Math.min(d0 - D + teto, maxGel) };
+  return { min: hmFrente(op, pizza - 72 * HM_H, jan), max: Math.min(d0 - 2 * D + teto, maxGel) };
+}
+function hmCedo(op, faixa, agora, jan) {
+  const meia = HM_H / 2;
+  return Math.max(faixa.min, hmFrente(op, Math.ceil(agora / meia) * meia, jan));
+}
+function hmSugestao(op, pizza, faixa, jan) {
+  let t = pizza - op.base * HM_H;
+  t = op.gel ? hmTras(op, t, jan) : hmFrente(op, t, jan);
+  return Math.min(Math.max(t, faixa.min), faixa.max);
+}
+function hmPasso(op, t, dir, cedo, faixa, jan) {
+  let n = t + dir * HM_H / 2;
+  n = dir > 0 ? hmFrente(op, n, jan) : hmTras(op, n, jan);
+  if (n < cedo || n > faixa.max) return t;
+  return n;
+}
+function hmOpcao(op, pizza, depois, jan, agora) {
+  const faixa = hmFaixa(op, pizza, depois, jan);
+  const cedo = hmCedo(op, faixa, agora, jan);
+  const sug = hmSugestao(op, pizza, faixa, jan);
+  const ok = faixa.min <= faixa.max && cedo <= faixa.max;
+  return { op, faixa, cedo, sug, ok, passou: ok && sug < cedo, inicial: sug < cedo ? cedo : sug };
+}
+function hmHoras(op, t, pizza, depois) {
+  const total = (pizza - t) / HM_H;
+  return { total, geladeira: op.gel ? total - HM_ANTES - depois : 0 };
+}
+
 function aguaIdeal(ddt, sala, farinha, atrito) { return ddt * 3 - sala - farinha - atrito; }
 function parseNum(s) {
   const t = String(s).trim().replace(",", ".");
@@ -4421,6 +4552,7 @@ function selfTest() {
       btn.setAttribute("aria-current", btn.dataset.tab === chosen ? "true" : "false");
     });
     if (chosen === "agenda") {
+      if ($("sec-hora")) $("sec-hora").open = true;
       if ($("sec-cronograma")) $("sec-cronograma").open = true;
       if ($("sec-ddt")) $("sec-ddt").open = true;
     } else if (chosen === "ferramentas") {
@@ -4853,6 +4985,255 @@ function selfTest() {
     bar += "<span>Total: " + fmt(p.total, 1) + "h (" + fmt(p.efetivas, 2) + "h de tempo efetivo)</span>";
     bar += "</div></div>";
     return bar;
+  }
+
+  /* Tenho hora marcada: estado da tela, preferências no aparelho e previsão do tempo. */
+  const hm = { sel: null, inicios: {}, chavePizza: null, prev: null, prevMsg: "", aplicado: "" };
+  const hmCfg = (() => {
+    const base = { ini: 7, fim: 23, livre: null };
+    try {
+      const s = JSON.parse(localStorage.getItem("pizzabronz.horaMarcada") || "null");
+      if (s && Number.isInteger(s.ini) && Number.isInteger(s.fim) && s.ini >= 0 && s.fim <= 23 && s.fim - s.ini >= 4) {
+        base.ini = s.ini; base.fim = s.fim;
+      }
+      if (s && Number.isInteger(s.livre) && s.livre >= 0 && s.livre <= 23) base.livre = s.livre;
+    } catch (e) { /* preferências inválidas: fica o padrão */ }
+    return base;
+  })();
+  function hmSalvarCfg() {
+    try { localStorage.setItem("pizzabronz.horaMarcada", JSON.stringify(hmCfg)); } catch (e) { /* sem armazenamento */ }
+  }
+  function hmAgoraCal() {
+    const d = new Date();
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes());
+  }
+  function hmDiaTxt(ms) {
+    const dias = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+    const d = new Date(ms), dd = d.getUTCDate(), mo = d.getUTCMonth() + 1;
+    return dias[d.getUTCDay()] + " " + (dd < 10 ? "0" : "") + dd + "/" + (mo < 10 ? "0" : "") + mo;
+  }
+  function hmHoraTxt(ms) { const d = new Date(ms); return fmtClock(d.getUTCHours() + d.getUTCMinutes() / 60); }
+  function hmQuando(ms) { return hmDiaTxt(ms) + ", " + hmHoraTxt(ms); }
+  function hmHorasTxt(h) { return fmtN(h) + "h"; }
+
+  // Média da previsão nas horas em que a massa fica fora da geladeira; sem previsão, a temperatura da receita.
+  function hmTemperatura(op, t, pizza, depois, nT) {
+    if (!hm.prev) return { temp: nT, fonte: "receita" };
+    const trechos = op.gel ? [[t, t + HM_ANTES * HM_H], [pizza - depois * HM_H, pizza]] : [[t, pizza]];
+    let soma = 0, n = 0;
+    for (const [a, b] of trechos) {
+      for (let h = Math.ceil(a / HM_H) * HM_H; h <= b; h += HM_H) {
+        const v = hm.prev.get(h);
+        if (v === undefined) return { temp: nT, fonte: "receita" };
+        soma += v; n++;
+      }
+    }
+    if (!n) return { temp: nT, fonte: "receita" };
+    return { temp: Math.max(15, Math.min(35, Math.round((soma / n) * 2) / 2)), fonte: "previsão" };
+  }
+
+  function hmOpcoes(r) {
+    const dataP = parseData(state.dataPizza), horaP = parseHora(state.horaPizza);
+    if (!dataP || !horaP || isNaN(r.nDepois) || r.fe.depois) return null;
+    const pizza = Date.UTC(dataP.y, dataP.m - 1, dataP.d, horaP.hh, horaP.mm);
+    const jan = hmCfg, agora = hmAgoraCal();
+    if (hm.chavePizza !== pizza + "|" + r.nDepois + "|" + jan.ini + "|" + jan.fim) {
+      hm.chavePizza = pizza + "|" + r.nDepois + "|" + jan.ini + "|" + jan.fim;
+      hm.inicios = {};
+    }
+    const farinha = r.direto ? r.direto.ing.farinha : r.farinhaInvCalc;
+    const receitaOk = !isNaN(farinha) && farinha > 0 && !r.fe.idro && !r.fe.sal && !r.fe.gord && !r.fe.temp;
+    const lista = HM_OPCOES.map((op) => {
+      const o = hmOpcao(op, pizza, r.nDepois, jan, agora);
+      if (!o.ok) return Object.assign(o, { t: null });
+      let t = hm.inicios[op.id];
+      if (t === undefined || t < o.cedo || t > o.faixa.max) t = o.inicial;
+      const hs = hmHoras(op, t, pizza, r.nDepois);
+      const tp = hmTemperatura(op, t, pizza, r.nDepois, r.nT);
+      let fermento = null;
+      if (receitaOk) {
+        const f = state.gelReal && !r.fe.tGel ? fatorGeladeira(r.nTg, tp.temp) : null;
+        const c = horasEfetivas(hs.total, hs.geladeira, f);
+        fermento = farinha * fracaoFermento(r.nI, r.nS, r.nG, tempEff(tp.temp, state.assadeira), c) * r.fator;
+      }
+      return Object.assign(o, { t, total: hs.total, geladeira: hs.geladeira, temp: tp.temp, fonteTemp: tp.fonte, fermento });
+    });
+    const ordem = ["vespera", "longa", "dia"];
+    const indicada = ordem.find((id) => lista.find((o) => o.op.id === id).ok) || null;
+    if (!hm.sel || !lista.find((o) => o.op.id === hm.sel && o.ok)) hm.sel = indicada;
+    return { pizza, lista, indicada, jan };
+  }
+
+  function renderHoraMarcada(r) {
+    const el = $("out-hm");
+    if (!el) return;
+    if (document.activeElement !== $("hmData")) $("hmData").value = brParaIso(state.dataPizza);
+    if (document.activeElement !== $("hmHora")) $("hmHora").value = state.horaPizza;
+    $("hm-janela-txt").innerHTML = "Mexer na massa das <strong>" + hmCfg.ini + "h às " + hmCfg.fim + "h</strong> · Hora livre: <strong>" +
+      (hmCfg.livre === null ? "não definida" : hmCfg.livre + "h") + "</strong>";
+    const d = hmOpcoes(r);
+    if (!d) { el.innerHTML = "<p class='hm-nota' style='margin-top:0.85rem'>Informe a data, a hora e o tempo após a geladeira para ver as opções.</p>"; return; }
+    if (!d.indicada) {
+      el.innerHTML = "<div class='callout warn'><strong>Não cabe mais nenhuma opção.</strong>Para essa hora de pizza, a mistura teria de começar antes de agora ou fora do horário de mexer na massa.</div>";
+      return;
+    }
+    const gramas = (g) => g === null ? "–" : fmt(g, 2) + "g";
+    let h = "<div class='hm-tiles'>";
+    d.lista.forEach((o) => {
+      const sel = o.op.id === hm.sel;
+      h += "<button type='button' class='hm-tile' data-hm='sel' data-op='" + o.op.id + "' aria-pressed='" + (sel ? "true" : "false") + "'" + (o.ok ? "" : " disabled") + ">";
+      if (o.op.id === d.indicada) h += "<span class='hm-badge'>indicada</span>";
+      h += "<span class='hm-nome'>" + esc(o.op.nome) + "</span>";
+      if (o.ok) {
+        h += "<span class='hm-dia'>" + esc(hmDiaTxt(o.t)) + "</span><span class='hm-hora'>" + esc(hmHoraTxt(o.t)) + "</span>" +
+          "<span class='hm-total'>" + esc(hmHorasTxt(o.total)) + "</span><span class='hm-ferm'>" + esc(gramas(o.fermento)) + "</span>";
+      } else {
+        h += "<span class='hm-total'>Não dá mais: o último horário era " + esc(hmQuando(o.faixa.max)) + ".</span>";
+      }
+      h += "</button>";
+    });
+    h += "</div>";
+
+    const o = d.lista.find((x) => x.op.id === hm.sel);
+    const menos = hmPasso(o.op, o.t, -1, o.cedo, o.faixa, d.jan), mais = hmPasso(o.op, o.t, 1, o.cedo, o.faixa, d.jan);
+    const alvo = hmCfg.livre === null ? null : hmDia0(o.t) + hmCfg.livre * HM_H;
+    const livreOk = alvo !== null && alvo !== o.t && alvo >= o.cedo && alvo <= o.faixa.max &&
+      hmHod(alvo) >= d.jan.ini && hmHod(alvo) <= hmTeto(o.op, d.jan);
+    const notas = {
+      dia: "Sem geladeira, no mesmo dia da pizza.",
+      vespera: "Começa na véspera e passa a noite na geladeira.",
+      longa: "Começa duas noites antes ou mais, quase todo o tempo na geladeira.",
+    };
+    h += "<div class='hm-det'>";
+    h += "<div class='hm-det-topo'><h3>" + esc(o.op.nome) + "</h3><span>" + esc(hmHorasTxt(o.total)) + " · " +
+      esc(o.op.gel ? hmHorasTxt(o.geladeira) + " na geladeira" : "sem geladeira") + "</span></div>";
+    h += "<p class='hm-nota'>" + esc(notas[o.op.id]) + "</p>";
+    if (o.passou && o.t === o.cedo) h += "<div class='callout warn'>O início sugerido, " + esc(hmQuando(o.sug)) + ", já passou. Esta é a hora mais cedo que ainda dá.</div>";
+    h += "<div><span class='field-label'>Começar a massa</span><div class='hm-passo'>" +
+      "<button type='button' class='step-btn' data-hm='menos' aria-label='30 minutos antes'" + (menos === o.t ? " disabled" : "") + ">−</button>" +
+      "<div class='hm-inicio' aria-live='polite'><span>" + esc(hmDiaTxt(o.t)) + "</span><b>" + esc(hmHoraTxt(o.t)) + "</b></div>" +
+      "<button type='button' class='step-btn' data-hm='mais' aria-label='30 minutos depois'" + (mais === o.t ? " disabled" : "") + ">+</button></div></div>";
+    const chips = [];
+    if (hmCfg.livre !== null) chips.push("<button type='button' class='hm-livre' data-hm='livre'" + (livreOk ? "" : " disabled") + ">Na minha hora livre (" + hmCfg.livre + "h)</button>");
+    if (o.t !== o.inicial) chips.push("<button type='button' data-hm='volta'>Voltar à sugestão</button>");
+    if (chips.length) h += "<div class='hm-chips'>" + chips.join("") + "</div>";
+    h += "<div class='callout warn'>Último horário para começar: <b>" + esc(hmQuando(o.faixa.max)) + "</b>" +
+      (o.t === o.faixa.max ? ". Você está nele." : "") + "</div>";
+    h += "<div class='hm-kpis'><div class='hm-kpi yeast'><b>" + esc(gramas(o.fermento)) + "</b><span>" + esc(r.nomeTipo) + "</span></div>" +
+      "<div class='hm-kpi'><b>" + esc(fmtN(o.temp)) + "°C</b><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura da receita") + "</span></div></div>";
+    const fGel = state.gelReal && !r.fe.tGel ? fatorGeladeira(r.nTg, o.temp) : null;
+    const plano = planejar(o.total, o.geladeira, r.nDepois, d.pizza, fGel);
+    if (plano.ok) h += linhasPlano(plano, o.geladeira, r.nDepois);
+    h += "<button type='button' class='btn-prim' data-hm='usar'>Usar esta receita</button>";
+    if (hm.aplicado) h += "<p class='hm-nota' role='status'>" + esc(hm.aplicado) + "</p>";
+    h += "<button type='button' class='btn-ghost' data-hm='prev'>" + (hm.prev ? "Atualizar a previsão do tempo" : "Usar a previsão do tempo") + "</button>";
+    if (hm.prevMsg) h += "<p class='hm-nota' role='status'>" + esc(hm.prevMsg) + "</p>";
+    h += "<p class='hm-fonte'>" + (hm.prev ? "Previsão: Open-Meteo.com (CC BY 4.0), média das horas em que a massa fica fora da geladeira." :
+      "Sem a previsão, vale a temperatura da receita.") + "</p>";
+    h += "</div>";
+    el.innerHTML = h;
+  }
+
+  function hmBuscarPrevisao() {
+    if (!navigator.geolocation) { hm.prevMsg = "Localização indisponível neste navegador."; render(); return; }
+    hm.prevMsg = "Consultando a previsão...";
+    render();
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=" + pos.coords.latitude.toFixed(4) + "&longitude=" + pos.coords.longitude.toFixed(4) +
+          "&hourly=temperature_2m&forecast_days=16&timezone=auto";
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        const horas = data && data.hourly ? data.hourly.time : null, temps = data && data.hourly ? data.hourly.temperature_2m : null;
+        if (!Array.isArray(horas) || !Array.isArray(temps)) throw new Error("Sem previsão");
+        const mapa = new Map();
+        horas.forEach((s, i) => {
+          const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(s);
+          if (m && typeof temps[i] === "number") mapa.set(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]), temps[i]);
+        });
+        if (!mapa.size) throw new Error("Sem previsão");
+        hm.prev = mapa;
+        hm.prevMsg = "";
+      } catch (e) {
+        hm.prevMsg = "Sem conexão para buscar a previsão agora.";
+      }
+      render();
+    }, () => { hm.prevMsg = "Permissão de localização recusada ou indisponível."; render(); },
+    { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
+  }
+
+  function hmAplicar() {
+    const r = calcular();
+    const d = hmOpcoes(r);
+    if (!d) return;
+    const o = d.lista.find((x) => x.op.id === hm.sel);
+    if (!o || !o.ok) return;
+    state.modo = "direto";
+    state.total = fmtN(o.total);
+    state.frigo = fmtN(o.geladeira);
+    state.temp = fmtN(o.temp);
+    syncForm();
+    render();
+    hm.aplicado = "Receita ajustada: " + hmHorasTxt(o.total) + (o.op.gel ? ", " + hmHorasTxt(o.geladeira) + " na geladeira" : ", sem geladeira") + ", " + fmtN(o.temp) + "°C.";
+    render();
+    setMobileTab("receita");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function hmBind() {
+    const opcoesHora = (sel, ini, fim, extra) => {
+      let h = extra || "";
+      for (let i = ini; i <= fim; i++) h += "<option value='" + i + "'>" + i + "h</option>";
+      sel.innerHTML = h;
+    };
+    opcoesHora($("hm-ini"), 0, 19);
+    opcoesHora($("hm-fim"), 4, 23);
+    opcoesHora($("hm-livre"), 0, 23, "<option value=''>Sem hora livre</option>");
+    const sincCfg = () => {
+      $("hm-ini").value = String(hmCfg.ini); $("hm-fim").value = String(hmCfg.fim);
+      $("hm-livre").value = hmCfg.livre === null ? "" : String(hmCfg.livre);
+    };
+    sincCfg();
+    $("hm-alterar").addEventListener("click", () => {
+      const abrir = $("hm-cfg").hidden;
+      $("hm-cfg").hidden = !abrir;
+      $("hm-alterar").setAttribute("aria-expanded", abrir ? "true" : "false");
+      $("hm-alterar").textContent = abrir ? "Fechar" : "Alterar";
+    });
+    ["hm-ini", "hm-fim", "hm-livre"].forEach((id) => $(id).addEventListener("change", () => {
+      const ini = Number($("hm-ini").value), fim = Number($("hm-fim").value);
+      if (fim - ini >= 4) { hmCfg.ini = ini; hmCfg.fim = fim; }
+      hmCfg.livre = $("hm-livre").value === "" ? null : Number($("hm-livre").value);
+      sincCfg();
+      hmSalvarCfg();
+      render();
+    }));
+    $("hmData").addEventListener("input", () => { if ($("hmData").value) { $("dataPizza").value = $("hmData").value; render(); } });
+    $("hmHora").addEventListener("input", () => { if ($("hmHora").value) { $("horaPizza").value = $("hmHora").value; render(); } });
+    $("out-hm").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-hm]");
+      if (!b || b.disabled) return;
+      const acao = b.dataset.hm;
+      if (acao === "sel") { hm.sel = b.dataset.op; hm.aplicado = ""; render(); return; }
+      if (acao === "usar") { hmAplicar(); return; }
+      if (acao === "prev") { hmBuscarPrevisao(); return; }
+      const r = calcular(), d = hmOpcoes(r);
+      if (!d) return;
+      const o = d.lista.find((x) => x.op.id === hm.sel);
+      if (!o || !o.ok) return;
+      let t = o.t;
+      if (acao === "menos") t = hmPasso(o.op, o.t, -1, o.cedo, o.faixa, d.jan);
+      if (acao === "mais") t = hmPasso(o.op, o.t, 1, o.cedo, o.faixa, d.jan);
+      if (acao === "volta") t = o.inicial;
+      if (acao === "livre" && hmCfg.livre !== null) t = hmDia0(o.t) + hmCfg.livre * HM_H;
+      if (t < o.cedo || t > o.faixa.max) return;
+      hm.inicios[o.op.id] = t;
+      hm.aplicado = "";
+      render();
+      const foco = el => el && el.focus();
+      if (acao === "menos" || acao === "mais") foco($("out-hm").querySelector("[data-hm='" + acao + "']:not(:disabled)"));
+    });
   }
 
   function linhasPlano(p, nF, nDepois) {
@@ -5508,6 +5889,7 @@ function selfTest() {
       cron += "<p class='timeline-heading'>Cronograma real, com o tempo total informado</p>" + linhasPlano(r.planoReal, r.nF, r.nDepois);
     }
     $("out-cron").innerHTML = cron;
+    renderHoraMarcada(r);
 
     // Temperatura da água (DDT)
     let ag = "";
@@ -6002,7 +6384,7 @@ function selfTest() {
   function bind() {
     const MAX_BY_KEY = { n: 100, peso: 2000, farinhaTotal: 25000, farinhaInv: 25000, fermentoInv: 5000, decorridas: 96, depois: 48, ddt: 40, tFarinha: 45, atrito: 30 };
     document.querySelectorAll("input, select, textarea").forEach((el) => {
-      if (el.closest("#painel-pessoal") || el.closest("#sec-mix") || el.closest("#sec-glossario") || el.closest("#bento-sheet-overlay") || el.closest("#sec-ajustes")) return;
+      if (el.closest("#painel-pessoal") || el.closest("#sec-mix") || el.closest("#sec-glossario") || el.closest("#bento-sheet-overlay") || el.closest("#sec-ajustes") || el.closest("#sec-hora")) return;
       if (el.name === "sgBase" || el.name === "sgUnid") return;
       el.addEventListener("input", () => {
         const k = el.dataset.key;
@@ -6660,6 +7042,7 @@ function selfTest() {
     renderMix();
     renderGlossario();
     bind();
+    hmBind();
     iniciarAreaPessoal();
     const t = selfTest();
     const stEl = $("selftest");
