@@ -1,0 +1,84 @@
+# TEXTOS.md — Guia de textos do Pizzabronz
+
+Cada coisa do app tem um nome só, igual em toda a página: rótulo, ajuda, aviso, título, o que o leitor de tela anuncia, o resumo de copiar e o relato de erro. Os nomes abaixo foram escolhidos pelo Bronza em 11/12/2026, cartão a cartão.
+
+Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no mesmo PR, e o que for rejeitado vai para a lista do fim. O teste `node scripts/conferir-textos.cjs` lê essa lista e reprova a página que usar um nome rejeitado; ele roda na checagem "Conferência" do GitHub.
+
+## Nomes
+
+| O quê | Nome | Observação |
+|---|---|---|
+| Os dois modos do app | **Receita** e **Tempo** | Sempre ditos como modos: "modo Receita", "modo Tempo". O seletor do topo leva o rótulo "Modo". |
+| Abas do celular | Receita · Cronograma · Ferramentas · Ajustes | A seção do cronograma se chama só "Cronograma". |
+| Painel de opções extras | Opções avançadas | No botão do topo, "Opções". |
+| Receita guardada na conta | Minhas receitas | "Salvar esta receita", "Receita salva.", "Nome da receita". "Massa" fica para a massa de verdade. |
+| Receitas de partida | Receitas prontas | "Da receita" na preferência de fermento. |
+| Bola de massa | Bolas | "Bolas (panetti)" só no rótulo principal; "panetto" e "panetti" só no glossário. |
+| Dois tamanhos de bola | Peso 1 · Peso 2 | "Bolas do peso 2", "Peso 2". |
+| Gordura | Gordura (azeite) | No cartão pequeno do celular, só "Gordura". "Sem gordura (0)" fica. |
+| Tipos de fermento | Fresco · Seco ativo · Instantâneo | Nunca "Seco" sozinho. A explicação da conversão pode dizer uma vez "biológico fresco" e "seco instantâneo". |
+| Farinha nos dois modos | Farinha total | "Farinha calculada" fica para o número que a conta devolve. |
+| Temperatura fora da geladeira | Ambiente, temperatura ambiente | Sem "sala" nem "TA" na tela; TA só como letra da equação. |
+| Horas que contam para o fermento | Tempo efetivo | "8h de tempo efetivo". O código continua chamando de `horasEfetivas`. "Horas equivalentes" só em citação de fonte. |
+| Tempo total | Tempo total | "Tempo total que você quer (opcional)" no modo Tempo. |
+| Geladeira pela temperatura real | Temperatura real da geladeira | Selo curto: "Geladeira real". "Modelo Q10 próprio". |
+| Depois da geladeira | Descanso final | |
+| Etapas do cronograma | Misture · Leve à geladeira · Tire e divida a frio · Divida e boleie · Asse a primeira | Iguais no cronograma e no resumo de copiar. "Divida e boleie" é a etapa sem geladeira. |
+| Divisão da massa | Leva | |
+| O dia de fazer pizza | Dia de pizza | |
+| Folga para o que fica na tigela | Margem de sobra (+2%) | Selo: "+2% de margem". |
+| Pizza em assadeira | Assadeira (teglia) | "Teglia" só no glossário. |
+| Temperatura da água | Temperatura da água · Temperatura final da massa | DDT só no glossário e no nome de fonte citada. |
+| Página | "Pizzabronz · calculadora de fermento para pizza" | Subtítulo: "Fermento, pesos, água e horários da sua massa." |
+
+## Como escrever
+
+- **Avisos em uma frase só.** O que falta ou está fora, dois-pontos, o que fazer: "Falta um dado: preencha ...". Avisos que orientam o preparo (água fria ou quente, "Limite da fórmula", horários que não fecham) mudam só com o sim do Bronza.
+- **Nada abreviado.** Fica só unidade e sigla: g, ml, h, min, °C, %, W, Q10. Onde não cabe, palavra mais curta, não abreviação.
+- **Unidade colada ao número.** "220g", "22°C", "8h", "30min", "50g/L". A unidade ao lado do campo editável é peça de formulário e fica separada.
+- **Sem "&".** Nome com conector perde o conector: "Aço", "Fórmula".
+- Fora deste guia: a fórmula, os números e o aviso "Conferência interna OK".
+
+## Em aberto
+
+- Descrição das paletas (cartão 23 do esboço): sem decisão. Hoje as descrições ("Papel quente, tomate assado e sálvia" e as outras) falam de cores que não estão mais na tela.
+
+## Nomes rejeitados
+
+Lido pelo `scripts/conferir-textos.cjs`. Uma linha por padrão: expressão regular do JavaScript, `⇒`, o nome certo. `[tela]` no fim confere só o texto que aparece na página aberta, para padrões que também são nome de variável no código; sem a marca, confere também o `index.html` (sem CSS e comentários).
+
+```rejeitados
+Quanto tempo falta ⇒ modo Tempo
+Calcular receita ⇒ modo Receita
+[Mm]odo inverso|Cálculo inverso|\(inverso\) ⇒ modo Tempo
+Na bancada|na bancada' ⇒ Opções avançadas
+[nd]o Avançado ⇒ nas opções avançadas
+Ajustes e aparência ⇒ Ajustes
+Cronograma de trás para a frente ⇒ Cronograma
+>Agenda< ⇒ Cronograma
+>Ajustar< ⇒ Opções
+Minhas massas|Nome da massa|Salvar massa|Massa salva|Massa excluída|Nenhuma massa salva ⇒ Minhas receitas, receita
+Estilos prontos|Do estilo|Receita de partida|trocar de estilo ⇒ Receitas prontas
+Panetti por leva ⇒ Bolas por leva
+[Gg]rupo [AB]\b ⇒ Peso 1, Peso 2
+Azeite / gord|Azeite ou gordura ⇒ Gordura (azeite)
+Biológico fresco|Seco instantâneo ⇒ Fresco, Instantâneo
+Farinha na massa ⇒ Farinha total
+\bTemp\. ⇒ Temperatura
+\(TA\)|\bh TA\b|em TA\b ⇒ ambiente
+\bsala\b ⇒ ambiente [tela]
+[Hh]oras efetivas|h efetivas|Hora efetiva|\befet\.|fermentação efetiva ⇒ tempo efetivo
+Horas totais|horas totais|Total real ⇒ Tempo total
+Geladeira real no lugar|Q10 nosso ⇒ Temperatura real da geladeira, Q10 próprio
+Após geladeira|Ambiente após|Tempo final de bancada|tempo após geladeira ⇒ Descanso final
+Misturar a massa|Entrar na geladeira|Sair da geladeira e dividir|Sair e dividir|Dividir e bolear|Primeira pizza ⇒ etapas no imperativo
+[Bb]atelada ⇒ leva
+[Ff]ornada|[Pp]izzada ⇒ dia de pizza
+Reserva de tigela|\+2% tigela ⇒ Margem de sobra (+2%)
+Pizza em assadeira ⇒ Assadeira (teglia)
+Temperatura da água \(DDT\)|>Massa final< ⇒ Temperatura da água, Temperatura final da massa
+Complete os dados|Complete os campos|Informe os gramas|Peso inválido|Fora da faixa (usual|comum) ⇒ aviso em uma frase
+\bInst\.|% far\.|% int\.|\bp/ |\bun\. ⇒ por extenso
+\d (g|ml|h|min|°C)\b ⇒ unidade colada ao número [tela]
+ & |&amp; ⇒ nome sem conector [tela]
+```
