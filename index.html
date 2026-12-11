@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pizzabronz</title>
-<meta name="description" content="Pizzabronz, calculadora de fermento para pizza. Receita por leva, cronograma de trás para a frente, temperatura da água e modo inverso.">
+<title>Pizzabronz · calculadora de fermento para pizza</title>
+<meta name="description" content="Pizzabronz, calculadora de fermento para pizza em dois modos: Receita (fermento, pesos e água) e Tempo (quanto falta para a massa ficar pronta), com cronograma por leva.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <script>
@@ -346,6 +346,8 @@ h1 {
   outline-offset: 2px;
 }
 
+.seg-modos .seg-cap { align-self: center; padding: 0 0.45rem 0 0.55rem; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ajustes-group .segmented { flex-wrap: wrap; max-width: 100%; }
 .segmented.compact label {
   min-height: 44px;
   padding: 0.4rem 0.85rem;
@@ -3206,28 +3208,29 @@ h1 { font-weight: 700; }
 
   <header class="topbar">
     <div>
-      <div class="brand-eyebrow">Pizzabronz · fórmula própria de fermentação</div>
+      <div class="brand-eyebrow">Pizzabronz · calculadora de fermento para pizza</div>
       <div class="brand-row">
         <h1>Pizzabronz</h1>
         <button type="button" class="btn-link-subtle" id="btn-pessoal">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span>Minhas massas</span>
+          <span>Minhas receitas</span>
         </button>
       </div>
-      <p class="lead">Pesos na balança, fermento ao vivo, água (DDT) e cronograma da massa.</p>
+      <p class="lead">Fermento, pesos, água e horários da sua massa.</p>
     </div>
     <div class="top-actions">
       <button type="button" class="theme-cycle-btn" id="btn-modo" title="Alternar claro e escuro">
         <span id="modo-icone" aria-hidden="true">☀</span>
         <span id="modo-nome">Claro</span>
       </button>
-      <button type="button" class="theme-cycle-btn" id="btn-bancada-topo" title="Extras na bancada">
+      <button type="button" class="theme-cycle-btn" id="btn-bancada-topo" title="Opções avançadas">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        <span>Na bancada</span>
+        <span>Opções</span>
       </button>
-      <div class="segmented" role="radiogroup" aria-label="Modo da calculadora">
-        <label><input type="radio" name="modo" value="direto" checked> Calcular receita</label>
-        <label><input type="radio" name="modo" value="inverso"> Quanto tempo falta</label>
+      <div class="segmented seg-modos" role="radiogroup" aria-label="Dois modos do app: Receita e Tempo">
+        <span class="seg-cap" aria-hidden="true">Modo</span>
+        <label title="Modo Receita: quanto fermento e quanto de cada ingrediente"><input type="radio" name="modo" value="direto" checked> Receita</label>
+        <label title="Modo Tempo: quanto falta para a massa ficar pronta"><input type="radio" name="modo" value="inverso"> Tempo</label>
       </div>
     </div>
   </header>
@@ -3238,8 +3241,8 @@ h1 { font-weight: 700; }
 
   <section id="bento-stage" class="bento-stage" aria-label="Calculadora compacta"></section>
   <div id="inv-banner" class="inv-banner" hidden>
-    <span>Modo <strong>Quanto tempo falta</strong> ativo</span>
-    <button type="button" class="btn-ghost" id="btn-voltar-direto">Voltar p/ receita</button>
+    <span>Modo <strong>Tempo</strong> ativo</span>
+    <button type="button" class="btn-ghost" id="btn-voltar-direto">Voltar ao modo Receita</button>
   </div>
   <div class="workbench">
     <!-- COLUNA ESQUERDA: CONTROLES -->
@@ -3263,7 +3266,7 @@ h1 { font-weight: 700; }
             </div>
             <div class="stepper" data-step-for="n">
               <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir bolas">−</button>
-              <span class="stepper-val"><input id="n" data-key="n" inputmode="numeric"><span class="unit">un.</span></span>
+              <span class="stepper-val"><input id="n" data-key="n" inputmode="numeric"><span class="unit">bolas</span></span>
               <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar bolas">+</button>
             </div>
             <p class="field-help" id="help-n" hidden></p>
@@ -3284,26 +3287,26 @@ h1 { font-weight: 700; }
           </div>
           <div class="field" id="campo-n2" hidden>
             <div class="field-head">
-              <label class="field-label" for="n2">Bolas grupo B</label>
-              <button type="button" class="help-btn" data-help="n2" aria-label="Ajuda sobre bolas do grupo B" aria-expanded="false">?</button>
+              <label class="field-label" for="n2">Bolas do peso 2</label>
+              <button type="button" class="help-btn" data-help="n2" aria-label="Ajuda sobre bolas do peso 2" aria-expanded="false">?</button>
             </div>
             <div class="stepper" data-step-for="n2">
-              <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir bolas do grupo B">−</button>
-              <span class="stepper-val"><input id="n2" data-key="n2" inputmode="numeric"><span class="unit">un.</span></span>
-              <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar bolas do grupo B">+</button>
+              <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir bolas do peso 2">−</button>
+              <span class="stepper-val"><input id="n2" data-key="n2" inputmode="numeric"><span class="unit">bolas</span></span>
+              <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar bolas do peso 2">+</button>
             </div>
             <p class="field-help" id="help-n2" hidden></p>
             <span class="hint" id="hint-n2"></span>
           </div>
           <div class="field" id="campo-peso2" hidden>
             <div class="field-head">
-              <label class="field-label" for="peso2">Peso grupo B</label>
-              <button type="button" class="help-btn" data-help="peso2" aria-label="Ajuda sobre peso do grupo B" aria-expanded="false">?</button>
+              <label class="field-label" for="peso2">Peso 2</label>
+              <button type="button" class="help-btn" data-help="peso2" aria-label="Ajuda sobre o peso 2" aria-expanded="false">?</button>
             </div>
             <div class="stepper" data-step-for="peso2">
-              <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir peso do grupo B">−</button>
+              <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir o peso 2">−</button>
               <span class="stepper-val"><input id="peso2" data-key="peso2" inputmode="decimal"><span class="unit">g</span></span>
-              <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar peso do grupo B">+</button>
+              <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar o peso 2">+</button>
             </div>
             <p class="field-help" id="help-peso2" hidden></p>
             <span class="hint" id="hint-peso2"></span>
@@ -3323,8 +3326,8 @@ h1 { font-weight: 700; }
           </div>
           <div class="field" id="campo-farinhaInv" hidden>
             <div class="field-head">
-              <label class="field-label" for="farinhaInv">Farinha na massa</label>
-              <button type="button" class="help-btn" data-help="farinhaInv" aria-label="Ajuda sobre farinha na massa" aria-expanded="false">?</button>
+              <label class="field-label" for="farinhaInv">Farinha total</label>
+              <button type="button" class="help-btn" data-help="farinhaInv" aria-label="Ajuda sobre farinha total" aria-expanded="false">?</button>
             </div>
             <div class="stepper" data-step-for="farinhaInv">
               <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir farinha na massa">−</button>
@@ -3386,7 +3389,7 @@ h1 { font-weight: 700; }
         <div class="fields-flow">
           <div class="field">
             <div class="field-head">
-              <label class="field-label" for="temp">Temp. ambiente</label>
+              <label class="field-label" for="temp">Temperatura ambiente</label>
               <span class="field-head-actions">
                 <button type="button" class="btn-auto-temp" data-auto-temp="1" title="Usar temperatura local automática">Auto</button>
                 <button type="button" class="help-btn" data-help="temp" aria-label="Ajuda sobre temperatura ambiente" aria-expanded="false">?</button>
@@ -3402,13 +3405,13 @@ h1 { font-weight: 700; }
           </div>
           <div class="field">
             <div class="field-head">
-              <label class="field-label" for="total" id="rotulo-total">Horas totais</label>
-              <button type="button" class="help-btn" data-help="total" aria-label="Ajuda sobre horas totais" aria-expanded="false">?</button>
+              <label class="field-label" for="total" id="rotulo-total">Tempo total</label>
+              <button type="button" class="help-btn" data-help="total" aria-label="Ajuda sobre tempo total" aria-expanded="false">?</button>
             </div>
             <div class="stepper" data-step-for="total">
-              <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir horas totais">−</button>
+              <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir tempo total">−</button>
               <span class="stepper-val"><input id="total" data-key="total" inputmode="decimal"><span class="unit">h</span></span>
-              <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar horas totais">+</button>
+              <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar tempo total">+</button>
             </div>
             <p class="field-help" id="help-total" hidden></p>
             <span class="hint" id="hint-total"></span>
@@ -3471,13 +3474,13 @@ h1 { font-weight: 700; }
           </div>
           <div class="field">
             <div class="field-head">
-              <label class="field-label" for="gord">Azeite / gordura</label>
-              <button type="button" class="help-btn" data-help="gord" aria-label="Ajuda sobre azeite ou gordura" aria-expanded="false">?</button>
+              <label class="field-label" for="gord">Gordura (azeite)</label>
+              <button type="button" class="help-btn" data-help="gord" aria-label="Ajuda sobre gordura" aria-expanded="false">?</button>
             </div>
             <div class="stepper" data-step-for="gord">
-              <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir azeite ou gordura">−</button>
+              <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir gordura">−</button>
               <span class="stepper-val"><input id="gord" data-key="gord" inputmode="decimal"><span class="unit" id="unit-gord">g/L</span></span>
-              <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar azeite ou gordura">+</button>
+              <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar gordura">+</button>
             </div>
             <p class="field-help" id="help-gord" hidden></p>
             <span class="hint" id="hint-gord"></span>
@@ -3526,7 +3529,7 @@ h1 { font-weight: 700; }
           <label class="switch-row">
             <span class="switch-text">
               <span class="switch-title">Dois tamanhos de bola</span>
-              <span class="switch-desc">Calcula Grupo A e Grupo B na mesma massa.</span>
+              <span class="switch-desc">Calcula bolas de dois pesos na mesma massa.</span>
             </span>
             <span class="switch-control">
               <input type="checkbox" id="doisTamanhos">
@@ -3536,8 +3539,8 @@ h1 { font-weight: 700; }
 
           <label class="switch-row">
             <span class="switch-text">
-              <span class="switch-title">Reserva de tigela (+2%)</span>
-              <span class="switch-desc">Compensa 2% extras para o que fica na tigela e bancada.</span>
+              <span class="switch-title">Margem de sobra (+2%)</span>
+              <span class="switch-desc">Soma 2% para o que fica na tigela e na bancada.</span>
             </span>
             <span class="switch-control">
               <input type="checkbox" id="sobra2">
@@ -3547,7 +3550,7 @@ h1 { font-weight: 700; }
 
           <label class="switch-row">
             <span class="switch-text">
-              <span class="switch-title">Pizza em assadeira (teglia)</span>
+              <span class="switch-title">Assadeira (teglia)</span>
               <span class="switch-desc">Em assadeira, a temperatura efetiva cai 25%.</span>
             </span>
             <span class="switch-control">
@@ -3559,7 +3562,7 @@ h1 { font-weight: 700; }
           <label class="switch-row cold-switch">
             <span class="switch-text">
               <span class="switch-title">Temperatura real da geladeira</span>
-              <span class="switch-desc">Modelo Q10 nosso no lugar da regra fixa de 10%.</span>
+              <span class="switch-desc">Modelo Q10 próprio no lugar da regra fixa de 10%.</span>
             </span>
             <span class="switch-control">
               <input type="checkbox" id="gelReal">
@@ -3570,7 +3573,7 @@ h1 { font-weight: 700; }
           <div id="bloco-tgel" style="margin-top: 0.7rem;" hidden>
             <div class="field">
               <div class="field-head">
-                <label class="field-label" for="tGel">Temp. da geladeira</label>
+                <label class="field-label" for="tGel">Temperatura da geladeira</label>
                 <button type="button" class="help-btn" data-help="tGel" aria-label="Ajuda sobre temperatura da geladeira" aria-expanded="false">?</button>
               </div>
               <div class="stepper" data-step-for="tGel">
@@ -3608,7 +3611,7 @@ h1 { font-weight: 700; }
       <section class="card" id="sec-inverso" hidden>
         <div class="card-head">
           <div class="card-title-group">
-            <h2>Quanto tempo falta (inverso)</h2>
+            <h2>Modo Tempo: quanto falta</h2>
             <span class="card-sub">Tempo de fermentação calculado a partir do fermento já usado na massa.</span>
           </div>
           <button type="button" class="btn-prim" id="btn-copiar-inv">
@@ -3625,7 +3628,7 @@ h1 { font-weight: 700; }
         <div class="card-head">
           <div class="card-title-group">
             <h2>Fórmula contra cronograma real</h2>
-            <span class="card-sub">Compara as horas efetivas da fórmula com o total planejado no relógio.</span>
+            <span class="card-sub">Compara o tempo efetivo da fórmula com o tempo total planejado.</span>
           </div>
         </div>
         <div id="out-real"></div>
@@ -3635,14 +3638,14 @@ h1 { font-weight: 700; }
       <section class="card cold-accent" id="sec-gel" hidden>
         <div class="card-head">
           <div class="card-title-group">
-            <h2>Geladeira real no lugar dos 10%</h2>
+            <h2>Temperatura real da geladeira</h2>
             <span class="card-sub">Modelo nosso (Q10). A regra padrão conta cada hora de geladeira como 10% de uma hora em ambiente.</span>
           </div>
         </div>
         <div id="gel-corpo"></div>
         <ul class="notas">
-          <li>O fator é a razão entre a velocidade do fermento na geladeira e na sala, com Q10 de 4,5 abaixo de 15 °C, 4,2 de 15 a 27 °C e 2,5 de 27 a 32 °C — curva do <a href="https://doughminator.com/en/guide/how-doughminator-calculates/" target="_blank" rel="noopener">Doughminator</a>, calibrada na tabela de TXCraig1 e conferida com a tabela AVPN 2022.</li>
-          <li>O <a href="https://pizzalovers.se/en/calculator/" target="_blank" rel="noopener">PizzaLovers</a> converte cada fase em horas equivalentes a 25 °C e valida o modelo contra os dados Craig e AVPN com margem de 40%.</li>
+          <li>O fator é a razão entre a velocidade do fermento na geladeira e no ambiente, com Q10 de 4,5 abaixo de 15°C, 4,2 de 15 a 27°C e 2,5 de 27 a 32°C — curva do <a href="https://doughminator.com/en/guide/how-doughminator-calculates/" target="_blank" rel="noopener">Doughminator</a>, calibrada na tabela de TXCraig1 e conferida com a tabela AVPN 2022.</li>
+          <li>O <a href="https://pizzalovers.se/en/calculator/" target="_blank" rel="noopener">PizzaLovers</a> converte cada fase em horas equivalentes a 25°C e valida o modelo contra os dados Craig e AVPN com margem de 40%.</li>
           <li>Só a equivalência da geladeira muda. O resto da fórmula é o mesmo. Com a opção desligada, tudo volta aos 10%.</li>
         </ul>
       </section>
@@ -3651,7 +3654,7 @@ h1 { font-weight: 700; }
       <details class="card acc-card" id="sec-cronograma" data-tab="agenda">
         <summary class="acc-summary">
           <div class="card-title-group">
-            <h2>Cronograma de trás para a frente</h2>
+            <h2>Cronograma</h2>
             <span class="card-sub">Parte da hora da primeira pizza e volta até a mistura, usando o total e a geladeira da fórmula.</span>
           </div>
           <svg class="adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -3678,13 +3681,13 @@ h1 { font-weight: 700; }
             </div>
             <div class="field">
               <div class="field-head">
-                <label class="field-label" for="depois">Após geladeira</label>
-                <button type="button" class="help-btn" data-help="depois" aria-label="Ajuda sobre tempo após geladeira" aria-expanded="false">?</button>
+                <label class="field-label" for="depois">Descanso final</label>
+                <button type="button" class="help-btn" data-help="depois" aria-label="Ajuda sobre descanso final" aria-expanded="false">?</button>
               </div>
               <div class="stepper" data-step-for="depois">
-                <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir tempo após geladeira">−</button>
+                <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir descanso final">−</button>
                 <span class="stepper-val"><input id="depois" data-key="depois" inputmode="decimal"><span class="unit">h</span></span>
-                <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar tempo após geladeira">+</button>
+                <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar descanso final">+</button>
               </div>
               <p class="field-help" id="help-depois" hidden></p>
               <span class="hint" id="hint-depois"></span>
@@ -3692,7 +3695,7 @@ h1 { font-weight: 700; }
           </div>
           <div id="out-cron"></div>
           <ul class="notas">
-            <li>Total = ambiente antes + geladeira + ambiente depois. As horas efetivas contam a geladeira a 10%, ou pelo fator real quando ligado no Avançado.</li>
+            <li>Total = ambiente antes + geladeira + descanso final. O tempo efetivo conta a geladeira a 10%, ou pelo fator real quando ligado nas opções avançadas.</li>
             <li>Com várias levas, os horários valem para a primeira. Datas e horas são só de calendário, sem fuso e sem horário de verão.</li>
           </ul>
         </div>
@@ -3702,7 +3705,7 @@ h1 { font-weight: 700; }
       <details class="card acc-card" id="sec-ddt" data-tab="agenda">
         <summary class="acc-summary">
           <div class="card-title-group">
-            <h2>Temperatura da água (DDT)</h2>
+            <h2>Temperatura da água</h2>
             <span class="card-sub">Regra da temperatura desejada da massa ao fim da mistura.</span>
           </div>
           <svg class="adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -3711,7 +3714,7 @@ h1 { font-weight: 700; }
           <div class="fields-flow">
             <div class="field">
               <div class="field-head">
-                <label class="field-label" for="ddt">Massa final</label>
+                <label class="field-label" for="ddt">Temperatura final da massa</label>
                 <button type="button" class="help-btn" data-help="ddt" aria-label="Ajuda sobre massa final" aria-expanded="false">?</button>
               </div>
               <div class="stepper" data-step-for="ddt">
@@ -3724,7 +3727,7 @@ h1 { font-weight: 700; }
             </div>
             <div class="field">
               <div class="field-head">
-                <label class="field-label" for="tFarinha">Temp. farinha</label>
+                <label class="field-label" for="tFarinha">Temperatura da farinha</label>
                 <button type="button" class="help-btn" data-help="tFarinha" aria-label="Ajuda sobre temperatura da farinha" aria-expanded="false">?</button>
               </div>
               <div class="stepper" data-step-for="tFarinha">
@@ -3742,8 +3745,8 @@ h1 { font-weight: 700; }
               </div>
               <span class="select-wrap">
                 <select id="tipo-mistura">
-                  <option value="batedeira">Batedeira (12 °C)</option>
-                  <option value="mao">À mão (2 °C)</option>
+                  <option value="batedeira">Batedeira (12°C)</option>
+                  <option value="mao">À mão (2°C)</option>
                   <option value="outro">Outro atrito</option>
                 </select>
               </span>
@@ -3767,7 +3770,7 @@ h1 { font-weight: 700; }
           </div>
           <div id="out-agua"></div>
           <ul class="notas">
-            <li>Conta: <code>água = 3 × DDT − sala − farinha − atrito</code>. Atrito de 12 °C (batedeira) e 2 °C (à mão) são referências que variam com o equipamento.</li>
+            <li>Conta: <code>água = 3 × temperatura final da massa − ambiente − farinha − atrito</code>. Atrito de 12°C (batedeira) e 2°C (à mão) são referências que variam com o equipamento.</li>
           </ul>
         </div>
       </details>
@@ -3790,9 +3793,9 @@ h1 { font-weight: 700; }
               <label class="field-label" for="eq-tipo">Fermento de origem</label>
               <span class="select-wrap">
                 <select id="eq-tipo">
-                  <option value="fresco">Biológico fresco</option>
+                  <option value="fresco">Fresco</option>
                   <option value="seco">Seco ativo (40%)</option>
-                  <option value="instantaneo">Seco instantâneo (1/3)</option>
+                  <option value="instantaneo">Instantâneo (1/3)</option>
                 </select>
               </span>
             </div>
@@ -3855,7 +3858,7 @@ h1 { font-weight: 700; }
           <div class="glossary-cats" id="glossario-cats" role="group" aria-label="Filtrar por categoria">
             <button type="button" class="glossary-cat-btn" data-cat="todos" aria-pressed="true">Todos</button>
             <button type="button" class="glossary-cat-btn" data-cat="fases" aria-pressed="false">Fases da massa</button>
-            <button type="button" class="glossary-cat-btn" data-cat="farinha" aria-pressed="false">Farinha &amp; Fórmula</button>
+            <button type="button" class="glossary-cat-btn" data-cat="farinha" aria-pressed="false">Fórmula</button>
             <button type="button" class="glossary-cat-btn" data-cat="fermentacao" aria-pressed="false">Fermentação</button>
           </div>
         </div>
@@ -3882,7 +3885,7 @@ h1 { font-weight: 700; }
       <summary class="acc-summary">
         <div class="card-title-group">
           <h2>Resumo para copiar</h2>
-          <span class="card-sub">Pronto para colar no WhatsApp, Keep ou caderno da pizzada.</span>
+          <span class="card-sub">Pronto para colar no WhatsApp, no Keep ou no caderno do dia de pizza.</span>
         </div>
         <svg class="adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
@@ -3901,7 +3904,7 @@ h1 { font-weight: 700; }
     <details class="card acc-card" id="sec-ajustes" data-tab="ajustes">
       <summary class="acc-summary">
         <div class="card-title-group">
-          <h2>Ajustes e aparência</h2>
+          <h2>Ajustes</h2>
           <span class="card-sub">Aparência (Auto/Claro/Escuro), 3 paletas, balança de precisão e preferências da cozinha.</span>
         </div>
         <svg class="adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -3922,37 +3925,37 @@ h1 { font-weight: 700; }
             <button type="button" class="pal-card" data-pal="forno" aria-pressed="false">
               <span class="pal-dots" aria-hidden="true"><span class="pal-dot pd-a"></span><span class="pal-dot pd-b"></span><span class="pal-dot pd-c"></span></span>
               <span class="pal-title">Forno a Lenha</span>
-              <span class="pal-desc">Papel quente, tomate assado e sálvia</span>
+              <span class="pal-desc">Verde-sálvia sobre cinza claro</span>
             </button>
             <button type="button" class="pal-card" data-pal="manjericao" aria-pressed="false">
               <span class="pal-dots" aria-hidden="true"><span class="pal-dot pd-a"></span><span class="pal-dot pd-b"></span><span class="pal-dot pd-c"></span></span>
               <span class="pal-title">Manjericão</span>
-              <span class="pal-desc">Folha fresca, creme limpo e brasa</span>
+              <span class="pal-desc">Verde-folha sobre cinza claro</span>
             </button>
             <button type="button" class="pal-card" data-pal="bancada" aria-pressed="false">
               <span class="pal-dots" aria-hidden="true"><span class="pal-dot pd-a"></span><span class="pal-dot pd-b"></span><span class="pal-dot pd-c"></span></span>
-              <span class="pal-title">Bancada &amp; Aço</span>
-              <span class="pal-desc">Farinha clara, grafite e fermento dourado</span>
+              <span class="pal-title">Aço</span>
+              <span class="pal-desc">Azul-aço sobre cinza claro</span>
             </button>
           </div>
         </div>
 
         <div class="ajustes-group">
-          <p class="group-label">Fermento padrão ao trocar de estilo</p>
+          <p class="group-label">Fermento ao escolher receita pronta</p>
           <div class="segmented compact" role="radiogroup" aria-label="Fermento padrão preferido">
-            <label><input type="radio" name="prefYeast" value="preset"> Do estilo</label>
+            <label><input type="radio" name="prefYeast" value="preset"> Da receita</label>
             <label><input type="radio" name="prefYeast" value="fresco"> Fresco</label>
-            <label><input type="radio" name="prefYeast" value="seco"> Seco</label>
-            <label><input type="radio" name="prefYeast" value="instantaneo"> Inst.</label>
+            <label><input type="radio" name="prefYeast" value="seco"> Seco ativo</label>
+            <label><input type="radio" name="prefYeast" value="instantaneo"> Instantâneo</label>
           </div>
         </div>
 
         <div class="ajustes-group">
           <p class="group-label">Precisão da balança</p>
           <div class="segmented compact" role="radiogroup" aria-label="Precisão da balança">
-            <label><input type="radio" name="prefBalanca" value="0.01"> 0,01 g</label>
-            <label><input type="radio" name="prefBalanca" value="0.1"> 0,1 g</label>
-            <label><input type="radio" name="prefBalanca" value="1"> 1 g</label>
+            <label><input type="radio" name="prefBalanca" value="0.01"> 0,01g</label>
+            <label><input type="radio" name="prefBalanca" value="0.1"> 0,1g</label>
+            <label><input type="radio" name="prefBalanca" value="1"> 1g</label>
           </div>
         </div>
 
@@ -3971,8 +3974,8 @@ h1 { font-weight: 700; }
         </div>
 
         <div class="ajustes-actions">
-          <button type="button" class="btn-ghost" id="btn-abrir-bancada">Abrir extras “Na bancada”</button>
-          <button type="button" class="btn-ghost" id="btn-ajustes-pessoal">Minhas massas (login)</button>
+          <button type="button" class="btn-ghost" id="btn-abrir-bancada">Abrir opções avançadas</button>
+          <button type="button" class="btn-ghost" id="btn-ajustes-pessoal">Minhas receitas (login)</button>
           <button type="button" class="btn-ghost" id="btn-reportar-ajustes">Reportar problema</button>
         </div>
       </div>
@@ -3988,20 +3991,20 @@ h1 { font-weight: 700; }
         <svg class="adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="formula-body">
-        <p style="margin-top: 0.9rem;">Hora efetiva da fórmula própria, com a geladeira contando 10%:</p>
+        <p style="margin-top: 0.9rem;">Tempo efetivo da fórmula própria, com a geladeira contando 10%:</p>
         <p class="eq">c = T − 0,9 · F</p>
         <p>Fração de fermento fresco sobre a farinha, com <em>i</em> a hidratação em %, <em>s</em> o sal e <em>g</em> a gordura em g por litro de água, <em>TA</em> a temperatura em °C:</p>
         <p class="eq">h = 2250 · (1 + s/200) · (1 + g/300) / ((4,2·i − 80 − 0,0305·i²) · TA<sup>2,5</sup> · c<sup>1,2</sup>)</p>
-        <p>Fermento fresco em gramas é a farinha vezes <em>h</em>. O modo inverso resolve a mesma equação para <em>c</em>. Com a geladeira real ligada no Avançado, o 0,9 da primeira linha vira 1 menos o fator da geladeira, e nada mais muda.</p>
+        <p>Fermento fresco em gramas é a farinha vezes <em>h</em>. O modo Tempo resolve a mesma equação para <em>c</em>. Com a temperatura real da geladeira ligada nas opções avançadas, o 0,9 da primeira linha vira 1 menos o fator da geladeira, e nada mais muda.</p>
         <ul class="notas">
-          <li><strong>Panetti e peso:</strong> a massa total (número vezes peso) vira farinha, nos dois modos: <code>Farinha = 100000 · massa ÷ (i·(s+g) + 1000·(i+100))</code>.</li>
-          <li><strong>Modo inverso:</strong> a farinha pode vir dos panetti e do peso, pela mesma conta, ou ser informada. O tempo sai do fermento já usado sobre essa farinha.</li>
+          <li><strong>Bolas e peso:</strong> a massa total (número vezes peso) vira farinha, nos dois modos: <code>Farinha = 100000 · massa ÷ (i·(s+g) + 1000·(i+100))</code>.</li>
+          <li><strong>Modo Tempo:</strong> a farinha pode vir das bolas e do peso, pela mesma conta, ou ser informada. O tempo sai do fermento já usado sobre essa farinha.</li>
           <li><strong>Fermento seco ativo e instantâneo:</strong> convenção deste app. Seco ativo = 40% e instantâneo = 1/3 do fresco.</li>
         </ul>
 
         <div class="callout warn">
           <strong>Limite da fórmula</strong>
-          Por padrão, a fórmula não considera a temperatura real da geladeira — ela desconta 90% das horas de geladeira. O modelo de geladeira real do Avançado corrige isso em parte, mas é nosso e continua ignorando o quanto a massa ainda está morna ao entrar.
+          Por padrão, a fórmula não considera a temperatura real da geladeira — ela desconta 90% das horas de geladeira. O modelo de temperatura real da geladeira, nas opções avançadas, corrige isso em parte, mas é nosso e continua ignorando o quanto a massa ainda está morna ao entrar.
         </div>
 
         <p style="font-size: var(--fs-xs); color: var(--muted); margin: 0.85rem 0 0;">
@@ -4031,7 +4034,7 @@ h1 { font-weight: 700; }
   <div class="pessoal-panel" role="dialog" aria-modal="true" aria-labelledby="pessoal-titulo">
     <div class="pessoal-head">
       <div>
-        <h2 id="pessoal-titulo">Minhas massas</h2>
+        <h2 id="pessoal-titulo">Minhas receitas</h2>
         <span class="card-sub">Só a sua conta. A calculadora pública não precisa de login.</span>
       </div>
       <button type="button" class="btn-ghost" id="btn-pessoal-fechar">Fechar</button>
@@ -4067,7 +4070,7 @@ h1 { font-weight: 700; }
       </div>
       <form id="form-salvar" class="pessoal-form">
         <label class="field">
-          <span class="field-label">Nome da massa</span>
+          <span class="field-label">Nome da receita</span>
           <input id="receita-nome" maxlength="80" required>
         </label>
         <label class="field">
@@ -4075,7 +4078,7 @@ h1 { font-weight: 700; }
           <textarea id="receita-notas" class="field-input" maxlength="2000"></textarea>
         </label>
         <div class="pessoal-actions">
-          <button type="submit" class="btn-prim" id="btn-salvar">Salvar massa atual</button>
+          <button type="submit" class="btn-prim" id="btn-salvar">Salvar esta receita</button>
         </div>
         <p id="salvar-msg" class="pessoal-msg" hidden></p>
       </form>
@@ -4089,9 +4092,9 @@ h1 { font-weight: 700; }
 /* Motor da fórmula própria de fermentação, com Q10 e DDT. Os números não mudam. */
 const YEAST_FACTOR = { fresco: 1, seco: 0.4, instantaneo: 1 / 3 };
 const YEAST_LABEL = {
-  fresco: "Fermento biológico fresco",
+  fresco: "Fermento fresco",
   seco: "Fermento seco ativo",
-  instantaneo: "Fermento seco instantâneo",
+  instantaneo: "Fermento instantâneo",
 };
 
 function idroTerm(idro) { return 4.2 * idro - 80 - 0.0305 * idro * idro; }
@@ -4187,7 +4190,7 @@ function fmtN(x) { return (Math.round(x * 10) / 10).toString().replace(".", ",")
 function fmtH(h) {
   const total = Math.round(h * 60);
   const hh = Math.floor(total / 60), mm = total % 60;
-  return fmt(h, 2) + " h (" + hh + " h " + mm + " min)";
+  return fmt(h, 2) + "h (" + hh + "h " + mm + "min)";
 }
 function fmtClock(h) {
   const total = Math.round(h * 60);
@@ -4212,7 +4215,7 @@ function inRange(x, lo, hi) { return !isNaN(x) && x >= lo && x <= hi; }
 const PRESETS = {
   casa: {
     titulo: "Em casa (4 pizzas)",
-    meta: "4 × 220 g · 63% · 1 leva · 8 h",
+    meta: "4 × 220g · 63% · 1 leva · 8h",
     modo: "direto", tamanho: "panetti",
     n: "4", peso: "220", idro: "63", sal: "42.6", gord: "15.8", temp: "22",
     total: "8", frigo: "0", integral: "5", farinhaInv: "528", fermentoInv: "0.87",
@@ -4220,7 +4223,7 @@ const PRESETS = {
   },
   bronza: {
     titulo: "Bronza padrão",
-    meta: "22 × 220 g · 63% · 2 levas · 8 h",
+    meta: "22 × 220g · 63% · 2 levas · 8h",
     modo: "direto", tamanho: "panetti",
     n: "22", peso: "220", idro: "63", sal: "42.6", gord: "15.8", temp: "22",
     total: "8", frigo: "0", integral: "5", farinhaInv: "2905", fermentoInv: "4.9",
@@ -4228,7 +4231,7 @@ const PRESETS = {
   },
   padrao: {
     titulo: "Clássica",
-    meta: "1 × 200 g · 65% · 50 g/L · 24 h",
+    meta: "1 × 200g · 65% · 50g/L · 24h",
     modo: "direto", tamanho: "panetti",
     n: "1", peso: "200", idro: "65", sal: "50", gord: "0", temp: "20",
     total: "24", frigo: "0", integral: "0", farinhaInv: "120", fermentoInv: "0.3",
@@ -4396,7 +4399,7 @@ function selfTest() {
         state.temp = String(tClamped).replace(".", ",");
         if ($("temp")) $("temp").value = state.temp;
         touched.add("temp");
-        autoTempMsg = "Local: " + fmt(tRaw, 1) + " °C (aplicado " + fmt(tClamped, 1) + " °C)";
+        autoTempMsg = "Local: " + fmt(tRaw, 1) + "°C (aplicado " + fmt(tClamped, 1) + "°C)";
         render();
       } catch (e) {
         autoTempMsg = "Sem conexão para buscar a temperatura agora.";
@@ -4514,7 +4517,7 @@ function selfTest() {
     if (base === "farinha" && unid === "g") {
       return { unit: "g/kg", step: isSal ? 1 : 2, dec: 1, max: Number(((maxGL * i) / 100).toFixed(1)), fallback: Number(((fbGL * i) / 100).toFixed(1)) };
     }
-    return { unit: "% far.", step: isSal ? 0.1 : 0.2, dec: 2, max: Number(((maxGL * i) / 1000).toFixed(2)), fallback: Number(((fbGL * i) / 1000).toFixed(2)) };
+    return { unit: "% da farinha", step: isSal ? 0.1 : 0.2, dec: 2, max: Number(((maxGL * i) / 1000).toFixed(2)), fallback: Number(((fbGL * i) / 1000).toFixed(2)) };
   }
 
   function atualizarUnidadesSg() {
@@ -4710,28 +4713,28 @@ function selfTest() {
     if (state.modo === "direto") {
       if (state.tamanho === "panetti") {
         if (isNaN(nN) || nN < 1 || nN > 100 || nN % 1 !== 0) fe.n = "Informe um inteiro de 1 a 100 bolas.";
-        if (!inRange(nP, 50, 2000)) fe.peso = "Informe de 50 a 2000 g por bola.";
+        if (!inRange(nP, 50, 2000)) fe.peso = "Informe de 50 a 2000g por bola.";
         if (state.doisTamanhos) {
           if (isNaN(nN2) || nN2 < 1 || nN2 > 100 || nN2 % 1 !== 0) fe.n2 = "Informe um inteiro de 1 a 100 bolas.";
-          if (!inRange(nP2, 50, 2000)) fe.peso2 = "Informe de 50 a 2000 g por bola.";
+          if (!inRange(nP2, 50, 2000)) fe.peso2 = "Informe de 50 a 2000g por bola.";
         }
-      } else if (!inRange(nFT, 100, 25000)) fe.farinhaTotal = "Informe de 100 a 25.000 g.";
-      if (!inRange(nTot, 3, 96)) fe.total = "Informe de 3 a 96 h.";
+      } else if (!inRange(nFT, 100, 25000)) fe.farinhaTotal = "Informe de 100 a 25.000g.";
+      if (!inRange(nTot, 3, 96)) fe.total = "Informe de 3 a 96h.";
       if (isNaN(nF) || nF < 0) fe.frigo = "Informe 0 ou mais.";
-      else if (nF !== 0 && nF > nTot - 1) fe.frigo = "No máximo o total menos 1 h.";
+      else if (nF !== 0 && nF > nTot - 1) fe.frigo = "No máximo o total menos 1h.";
       if (!inRange(nInt, 0, 100)) fe.integral = "Informe de 0 a 100.";
     } else {
       if (state.tamanho === "panetti") {
         if (isNaN(nN) || nN < 1 || nN > 100 || nN % 1 !== 0) fe.n = "Informe um inteiro de 1 a 100 bolas.";
-        if (!inRange(nP, 50, 2000)) fe.peso = "Informe de 50 a 2000 g por bola.";
+        if (!inRange(nP, 50, 2000)) fe.peso = "Informe de 50 a 2000g por bola.";
         if (state.doisTamanhos) {
           if (isNaN(nN2) || nN2 < 1 || nN2 > 100 || nN2 % 1 !== 0) fe.n2 = "Informe um inteiro de 1 a 100 bolas.";
-          if (!inRange(nP2, 50, 2000)) fe.peso2 = "Informe de 50 a 2000 g por bola.";
+          if (!inRange(nP2, 50, 2000)) fe.peso2 = "Informe de 50 a 2000g por bola.";
         }
-      } else if (!inRange(nFarInv, 100, 25000)) fe.farinhaInv = "Informe de 100 a 25.000 g.";
-      if (!inRange(nFerInv, 0.01, 5000)) fe.fermentoInv = "Informe de 0,01 a 5000 g.";
+      } else if (!inRange(nFarInv, 100, 25000)) fe.farinhaInv = "Informe de 100 a 25.000g.";
+      if (!inRange(nFerInv, 0.01, 5000)) fe.fermentoInv = "Informe de 0,01 a 5000g.";
       if (isNaN(nF) || nF < 0) fe.frigo = "Informe 0 ou mais.";
-      if (!inRange(nDec, 0, 96)) fe.decorridas = "Informe de 0 a 96 h.";
+      if (!inRange(nDec, 0, 96)) fe.decorridas = "Informe de 0 a 96h.";
       if (state.total.trim() !== "" && (isNaN(nTot) || nTot <= nF)) fe.total = "Maior que a geladeira ou deixe vazio.";
     }
 
@@ -4740,21 +4743,21 @@ function selfTest() {
     const nDepois = parseNum(state.depois);
     if (!dataP) fe.data = "Use dd/mm/aaaa, ex. 15/08/2027.";
     if (!horaP) fe.hora = "Use hh:mm, ex. 13:00.";
-    if (!inRange(nDepois, 0, 48)) fe.depois = "Informe de 0 a 48 h.";
+    if (!inRange(nDepois, 0, 48)) fe.depois = "Informe de 0 a 48h.";
 
     const nDdt = parseNum(state.ddt), nTF = parseNum(state.tFarinha), nAt = parseNum(state.atrito);
-    if (!inRange(nDdt, 10, 40)) fe.ddt = "Informe de 10 a 40 °C.";
-    if (!inRange(nTF, -5, 45)) fe.tFarinha = "Informe de −5 a 45 °C.";
-    if (!inRange(nAt, 0, 30)) fe.atrito = "Informe de 0 a 30 °C.";
+    if (!inRange(nDdt, 10, 40)) fe.ddt = "Informe de 10 a 40°C.";
+    if (!inRange(nTF, -5, 45)) fe.tFarinha = "Informe de −5 a 45°C.";
+    if (!inRange(nAt, 0, 30)) fe.atrito = "Informe de 0 a 30°C.";
 
     if (state.gelReal) {
-      if (!inRange(nTg, 0, 12)) fe.tGel = "Informe de 0 a 12 °C.";
-      else if (!isNaN(nT) && nTg >= nT) fe.tGel = "Mais fria que a sala.";
+      if (!inRange(nTg, 0, 12)) fe.tGel = "Informe de 0 a 12°C.";
+      else if (!isNaN(nT) && nTg >= nT) fe.tGel = "Mais fria que o ambiente.";
     }
 
     const ok = (chaves) => chaves.every((k) => fe[k] === undefined);
     const fGel = state.gelReal && !fe.tGel && !fe.temp ? fatorGeladeira(nTg, nT) : null;
-    const textoGel = fGel !== null ? "geladeira real a " + fmt(nTg, 1) + " °C (fator " + fmt(fGel, 3) + ")" : "geladeira contada a 10%";
+    const textoGel = fGel !== null ? "geladeira real a " + fmt(nTg, 1) + "°C (fator " + fmt(fGel, 3) + ")" : "geladeira contada a 10%";
 
     const multSobra = state.sobra2 ? 1.02 : 1;
     let direto = null;
@@ -4844,10 +4847,10 @@ function selfTest() {
     if (nF > 0) bar += "<div class='phase-seg cold' style='width:" + pCold.toFixed(2) + "%'></div>";
     if (nDepois > 0) bar += "<div class='phase-seg post' style='width:" + pPost.toFixed(2) + "%'></div>";
     bar += "</div><div class='phase-legend'>";
-    if (p.rpre > 0.02) bar += "<span><i style='background:var(--amber)'></i>Ambiente antes: " + fmt(p.rpre, 1) + " h</span>";
-    if (nF > 0) bar += "<span><i style='background:var(--cold)'></i>Geladeira: " + fmt(nF, 1) + " h</span>";
-    if (nDepois > 0) bar += "<span><i style='background:var(--accent)'></i>Ambiente após: " + fmt(nDepois, 1) + " h</span>";
-    bar += "<span>Total: " + fmt(p.total, 1) + " h (" + fmt(p.efetivas, 2) + " h efetivas)</span>";
+    if (p.rpre > 0.02) bar += "<span><i style='background:var(--amber)'></i>Ambiente antes: " + fmt(p.rpre, 1) + "h</span>";
+    if (nF > 0) bar += "<span><i style='background:var(--cold)'></i>Geladeira: " + fmt(nF, 1) + "h</span>";
+    if (nDepois > 0) bar += "<span><i style='background:var(--accent)'></i>Descanso final: " + fmt(nDepois, 1) + "h</span>";
+    bar += "<span>Total: " + fmt(p.total, 1) + "h (" + fmt(p.efetivas, 2) + "h de tempo efetivo)</span>";
     bar += "</div></div>";
     return bar;
   }
@@ -4857,18 +4860,18 @@ function selfTest() {
     itens.push({
       cls: "step-mix",
       time: fmtMoment(p.mix),
-      action: "Misturar a massa",
+      action: "Misture",
       note: nF > 0
-        ? (p.rpre < 0.02 ? "Vai para a geladeira logo depois de misturar" : "Ambiente por " + fmt(p.rpre, 2) + " h antes da geladeira")
-        : "Ambiente por " + fmt(p.rpre, 2) + " h até a divisão",
+        ? (p.rpre < 0.02 ? "Vai para a geladeira logo depois de misturar" : "Ambiente por " + fmt(p.rpre, 2) + "h antes da geladeira")
+        : "Ambiente por " + fmt(p.rpre, 2) + "h até a divisão",
     });
     if (nF > 0) {
-      itens.push({ cls: "step-cold", time: fmtMoment(p.entra), action: "Entrar na geladeira", note: "Maturação a frio por " + fmt(nF, 2) + " h" });
-      itens.push({ cls: "step-div", time: fmtMoment(p.sai), action: "Sair da geladeira e dividir a frio", note: "Ambiente por " + fmt(nDepois, 2) + " h até o forno" });
+      itens.push({ cls: "step-cold", time: fmtMoment(p.entra), action: "Leve à geladeira", note: "Maturação a frio por " + fmt(nF, 2) + "h" });
+      itens.push({ cls: "step-div", time: fmtMoment(p.sai), action: "Tire e divida a frio", note: "Ambiente por " + fmt(nDepois, 2) + "h até o forno" });
     } else {
-      itens.push({ cls: "step-div", time: fmtMoment(p.sai), action: "Dividir e bolear", note: "Ambiente por " + fmt(nDepois, 2) + " h até o forno" });
+      itens.push({ cls: "step-div", time: fmtMoment(p.sai), action: "Divida e boleie", note: "Ambiente por " + fmt(nDepois, 2) + "h até o forno" });
     }
-    itens.push({ cls: "step-pizza", time: fmtMoment(p.pizza), action: "Primeira pizza", note: "Total de " + fmt(p.total, 2) + " h · " + fmt(p.efetivas, 2) + " h efetivas" });
+    itens.push({ cls: "step-pizza", time: fmtMoment(p.pizza), action: "Asse a primeira", note: "Total de " + fmt(p.total, 2) + "h · " + fmt(p.efetivas, 2) + "h de tempo efetivo" });
 
     return renderPhaseBar(p, nF, nDepois) +
       "<ol class='timeline'>" +
@@ -4881,13 +4884,13 @@ function selfTest() {
     if (!base) { el.hidden = true; return; }
     const massa = base.ing.farinha + base.ing.agua + base.ing.sal + base.ing.gordura;
     const cards = [
-      { v: fmt(base.ing.farinha, 0) + " g", l: "Farinha", d: mult ? fmt(base.ing.farinha / r.lev, 0) + " g / leva" : "", hi: false },
-      { v: fmt(massa, 0) + " g", l: "Massa total", d: mult ? fmt(massa / r.lev, 0) + " g / leva" : "sem fermento", hi: false },
+      { v: fmt(base.ing.farinha, 0) + "g", l: "Farinha", d: mult ? fmt(base.ing.farinha / r.lev, 0) + "g / leva" : "", hi: false },
+      { v: fmt(massa, 0) + "g", l: "Massa total", d: mult ? fmt(massa / r.lev, 0) + "g / leva" : "sem fermento", hi: false },
       { v: fmt(r.nI, 1) + "%", l: "Hidratação", d: "", hi: false },
-      { v: fmt((base.ing.sal / base.ing.farinha) * 100, 2) + "%", l: "Sal", d: fmt(r.nS, 1) + " g/L água", hi: false },
+      { v: fmt((base.ing.sal / base.ing.farinha) * 100, 2) + "%", l: "Sal", d: fmt(r.nS, 1) + "g/L água", hi: false },
     ];
     if (base.ing.gordura > 0) {
-      cards.push({ v: fmt((base.ing.gordura / base.ing.farinha) * 100, 2) + "%", l: "Azeite / gord.", d: fmt(r.nG, 1) + " g/L água", hi: false });
+      cards.push({ v: fmt((base.ing.gordura / base.ing.farinha) * 100, 2) + "%", l: "Gordura (azeite)", d: fmt(r.nG, 1) + "g/L água", hi: false });
     }
     cards.push({ v: fmt((base.ferm / base.ing.farinha) * 100, 3) + "%", l: "Fermento", d: r.nomeTipo.replace("Fermento ", ""), hi: true });
     el.innerHTML = cards.map((c) =>
@@ -4919,22 +4922,22 @@ function selfTest() {
     } else if (st.doisTamanhos) {
       heroBody = "<div class='bento-dual-wrap'>" +
         "<div class='bento-dual-group'>" +
-        "<span class='bento-dual-lbl'>Grupo A</span>" +
+        "<span class='bento-dual-lbl'>Peso 1</span>" +
         "<div class='bento-dual-row'>" +
-        "<button type='button' class='bento-step-circle sm' data-bento-step='n' data-dir='-1' aria-label='Diminuir bolas grupo A'>−</button>" +
+        "<button type='button' class='bento-step-circle sm' data-bento-step='n' data-dir='-1' aria-label='Diminuir bolas do peso 1'>−</button>" +
         "<span class='bento-dual-val'>" + esc(st.n) + "</span>" +
-        "<button type='button' class='bento-step-circle sm' data-bento-step='n' data-dir='1' aria-label='Aumentar bolas grupo A'>+</button>" +
+        "<button type='button' class='bento-step-circle sm' data-bento-step='n' data-dir='1' aria-label='Aumentar bolas do peso 1'>+</button>" +
         "</div>" +
-        "<button type='button' class='bento-dual-peso' data-sheet='peso'>" + esc(st.peso) + " g</button>" +
+        "<button type='button' class='bento-dual-peso' data-sheet='peso'>" + esc(st.peso) + "g</button>" +
         "</div>" +
         "<div class='bento-dual-group'>" +
-        "<span class='bento-dual-lbl'>Grupo B</span>" +
+        "<span class='bento-dual-lbl'>Peso 2</span>" +
         "<div class='bento-dual-row'>" +
-        "<button type='button' class='bento-step-circle sm' data-bento-step='n2' data-dir='-1' aria-label='Diminuir bolas grupo B'>−</button>" +
+        "<button type='button' class='bento-step-circle sm' data-bento-step='n2' data-dir='-1' aria-label='Diminuir bolas do peso 2'>−</button>" +
         "<span class='bento-dual-val'>" + esc(st.n2) + "</span>" +
-        "<button type='button' class='bento-step-circle sm' data-bento-step='n2' data-dir='1' aria-label='Aumentar bolas grupo B'>+</button>" +
+        "<button type='button' class='bento-step-circle sm' data-bento-step='n2' data-dir='1' aria-label='Aumentar bolas do peso 2'>+</button>" +
         "</div>" +
-        "<button type='button' class='bento-dual-peso' data-sheet='peso'>" + esc(st.peso2) + " g</button>" +
+        "<button type='button' class='bento-dual-peso' data-sheet='peso'>" + esc(st.peso2) + "g</button>" +
         "</div></div>";
     } else {
       heroBody = "<div class='bento-hero-main'>" +
@@ -4943,24 +4946,24 @@ function selfTest() {
         "<button type='button' class='bento-hero-count' data-sheet='peso'><strong>" + esc(st.n) + "</strong> " + (Number(r.nN) === 1 ? "bola" : "bolas") + "</button>" +
         "<button type='button' class='bento-step-circle' data-bento-step='n' data-dir='1' aria-label='Aumentar bolas'>+</button>" +
         "</div>" +
-        "<button type='button' class='bento-weight-pill' data-sheet='peso'>" + esc(st.peso) + " g cada</button>" +
+        "<button type='button' class='bento-weight-pill' data-sheet='peso'>" + esc(st.peso) + "g cada</button>" +
         "</div>";
     }
 
     const d = r.direto;
     const massaTotal = d ? (d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura) : NaN;
     const footParts = [];
-    if (!isNaN(massaTotal)) footParts.push("Massa: " + fmt(massaTotal, 0) + " g");
+    if (!isNaN(massaTotal)) footParts.push("Massa: " + fmt(massaTotal, 0) + "g");
     footParts.push("Hidratação " + fmt(r.nI, 0) + "%");
     if (mult) footParts.push(r.lev + " levas");
-    if (st.assadeira) footParts.push("Teglia");
+    if (st.assadeira) footParts.push("Assadeira");
 
     const heroHtml = "<div class='bento-hero' id='bento-hero'>" +
       "<div class='bento-hero-top'>" +
       "<button type='button' class='bento-style-btn' data-sheet='estilos'>" + esc(estiloNome) + " ▾</button>" +
       "<div class='bento-hero-actions'>" +
-      (st.sobra2 ? "<span class='bento-badge-sobra'>+2% tigela</span>" : "") +
-      "<button type='button' class='bento-icon-btn' data-sheet='bancada' aria-label='Abrir extras na bancada' title='Na bancada'>" +
+      (st.sobra2 ? "<span class='bento-badge-sobra'>+2% de margem</span>" : "") +
+      "<button type='button' class='bento-icon-btn' data-sheet='bancada' aria-label='Abrir opções avançadas' title='Opções avançadas'>" +
       "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><line x1='4' y1='21' x2='4' y2='14'/><line x1='4' y1='10' x2='4' y2='3'/><line x1='12' y1='21' x2='12' y2='12'/><line x1='12' y1='8' x2='12' y2='3'/><line x1='20' y1='21' x2='20' y2='16'/><line x1='20' y1='12' x2='20' y2='3'/><line x1='1' y1='14' x2='7' y2='14'/><line x1='9' y1='8' x2='15' y2='8'/><line x1='17' y1='16' x2='23' y2='16'/></svg>" +
       "</button>" +
       "<button type='button' class='bento-icon-btn' id='btn-bento-copiar' aria-label='Copiar resumo da receita' title='Copiar resumo'>" +
@@ -4973,43 +4976,43 @@ function selfTest() {
 
     let gridHtml = "";
     if (!d) {
-      gridHtml = "<div class='callout info'><strong>Complete os dados.</strong> Toque num card ou em Na bancada para ajustar um valor fora da faixa.</div>";
+      gridHtml = "<div class='callout info'><strong>Falta um dado ou há um valor fora da faixa:</strong> toque num card ou em Opções para corrigir.</div>";
     } else {
       const fSub = r.nInt > 0
-        ? "Farinha (" + fmt(r.nInt, 0) + "% int.)"
-        : (mult ? "Farinha (" + fmtPeso(d.ing.farinha / r.lev, "farinha") + " g/leva)" : "Farinha");
-      const aSub = mult ? "Água (" + fmtPeso(d.ing.agua / r.lev, "agua") + " ml/leva)" : "Água (" + fmtPeso(d.ing.agua, "agua") + " ml)";
-      const yeastShort = st.tipo === "fresco" ? "Fresco" : (st.tipo === "seco" ? "Seco" : "Inst.");
+        ? "Farinha (" + fmt(r.nInt, 0) + "% integral)"
+        : (mult ? "Farinha (" + fmtPeso(d.ing.farinha / r.lev, "farinha") + "g/leva)" : "Farinha");
+      const aSub = mult ? "Água (" + fmtPeso(d.ing.agua / r.lev, "agua") + "ml/leva)" : "Água (" + fmtPeso(d.ing.agua, "agua") + "ml)";
+      const yeastShort = st.tipo === "fresco" ? "Fresco" : (st.tipo === "seco" ? "Seco ativo" : "Instantâneo");
       const salPct = fmt((d.ing.sal / d.ing.farinha) * 100, 1) + "%";
       const oilPct = fmt((d.ing.gordura / d.ing.farinha) * 100, 1) + "%";
 
       gridHtml = "<div class='bento-grid-top' id='bento-grid'>" +
         "<button type='button' class='bento-tile tile-flour' data-sheet='farinha'>" +
-        "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-flour'></span></span><span class='bento-tile-pill'>" + (r.nInt > 0 ? esc(fmt(r.nInt, 0) + "% int.") : "100%") + "</span></div>" +
-        "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.farinha, "farinha")) + " g</div>" +
+        "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-flour'></span></span><span class='bento-tile-pill'>" + (r.nInt > 0 ? esc(fmt(r.nInt, 0) + "% integral") : "100%") + "</span></div>" +
+        "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.farinha, "farinha")) + "g</div>" +
         "<div class='bento-tile-lbl'>" + esc(fSub) + "</div>" +
         "</button>" +
         "<button type='button' class='bento-tile tile-water' data-sheet='agua'>" +
         "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-water'></span></span><span class='bento-tile-pill'>" + esc(fmt(r.nI, 0)) + "%</span></div>" +
-        "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.agua, "agua")) + " g</div>" +
+        "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.agua, "agua")) + "g</div>" +
         "<div class='bento-tile-lbl'>" + esc(aSub) + "</div>" +
         "</button>" +
         "</div>" +
         "<div class='bento-grid-bot'>" +
         "<button type='button' class='bento-tile tile-salt' data-sheet='sal'>" +
         "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-salt'></span></span><span class='bento-tile-pill'>" + esc(salPct) + "</span></div>" +
-        "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.sal, "sal")) + " g</div>" +
+        "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.sal, "sal")) + "g</div>" +
         "<div class='bento-tile-lbl'>Sal</div>" +
         "</button>" +
         "<button type='button' class='bento-tile tile-yeast' data-sheet='fermento'>" +
         "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-yeast'></span></span><span class='bento-tile-pill'>" + esc(yeastShort) + "</span></div>" +
-        "<div class='bento-tile-val'>" + esc(fmtPeso(d.fermento, "fermento")) + " g</div>" +
+        "<div class='bento-tile-val'>" + esc(fmtPeso(d.fermento, "fermento")) + "g</div>" +
         "<div class='bento-tile-lbl'>Fermento</div>" +
         "</button>" +
         "<button type='button' class='bento-tile tile-oil' data-sheet='azeite'>" +
         "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-oil'></span></span><span class='bento-tile-pill'>" + esc(oilPct) + "</span></div>" +
-        "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.gordura, "gord")) + " g</div>" +
-        "<div class='bento-tile-lbl'>Azeite</div>" +
+        "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.gordura, "gord")) + "g</div>" +
+        "<div class='bento-tile-lbl'>Gordura</div>" +
         "</button>" +
         "</div>";
     }
@@ -5018,20 +5021,20 @@ function selfTest() {
     const fermHtml = "<div class='bento-ferm' id='bento-ferm'>" +
       "<div class='bento-ferm-head'>" +
       "<span>Forno: " + esc(st.horaPizza || "13:00") + "</span>" +
-      "<button type='button' class='bento-ferm-link' data-go-agenda='1'>Planejar fornada →</button>" +
+      "<button type='button' class='bento-ferm-link' data-go-agenda='1'>Planejar o dia de pizza →</button>" +
       "</div>" +
       "<div class='bento-ferm-cols'>" +
       "<button type='button' class='bento-ferm-cell' data-sheet='fermentacao'>" +
       "<span class='bento-ferm-k'>Ambiente</span>" +
-      "<span class='bento-ferm-v'>" + esc(isNaN(ambH) ? "--" : fmt(ambH, 1) + " h") + "</span>" +
+      "<span class='bento-ferm-v'>" + esc(isNaN(ambH) ? "--" : fmt(ambH, 1) + "h") + "</span>" +
       "</button>" +
       "<button type='button' class='bento-ferm-cell' data-sheet='fermentacao'>" +
       "<span class='bento-ferm-k'>Geladeira</span>" +
-      "<span class='bento-ferm-v'>" + esc(fmt(r.nF, 0) + " h" + (st.gelReal ? " · " + fmt(r.nTg, 0) + "°" : "")) + "</span>" +
+      "<span class='bento-ferm-v'>" + esc(fmt(r.nF, 0) + "h" + (st.gelReal ? " · " + fmt(r.nTg, 0) + "°" : "")) + "</span>" +
       "</button>" +
       "<div class='bento-ferm-cell-wrap'>" +
       "<button type='button' class='bento-ferm-hit' data-sheet='fermentacao'><span class='bento-ferm-k'>Temperatura</span></button>" +
-      "<span class='bento-ferm-v'><button type='button' class='bento-ferm-hit' data-sheet='fermentacao'>" + esc(fmt(r.nT, 0)) + " °C</button><button type='button' class='btn-auto-temp' data-auto-temp='1'>Auto</button></span>" +
+      "<span class='bento-ferm-v'><button type='button' class='bento-ferm-hit' data-sheet='fermentacao'>" + esc(fmt(r.nT, 0)) + "°C</button><button type='button' class='btn-auto-temp' data-auto-temp='1'>Auto</button></span>" +
       "</div>" +
       "</div></div>";
 
@@ -5064,11 +5067,11 @@ function selfTest() {
     const titleEl = $("sheet-title");
     const subEl = $("sheet-sub");
     const chips = (key, opts, curNum) => "<div class='sheet-chips'>" + opts.map((v) =>
-      "<button type='button' class='sheet-chip' data-sheet-chip='" + key + "' data-val='" + v + "' aria-pressed='" + (Math.abs(curNum - v) < 1e-6 ? "true" : "false") + "'>" + fmt(v, v % 1 ? 1 : 0) + (key === "peso" || key === "peso2" ? " g" : "%") + "</button>"
+      "<button type='button' class='sheet-chip' data-sheet-chip='" + key + "' data-val='" + v + "' aria-pressed='" + (Math.abs(curNum - v) < 1e-6 ? "true" : "false") + "'>" + fmt(v, v % 1 ? 1 : 0) + (key === "peso" || key === "peso2" ? "g" : "%") + "</button>"
     ).join("") + "</div>";
 
     if (activeSheet === "estilos") {
-      titleEl.textContent = "Estilos prontos";
+      titleEl.textContent = "Receitas prontas";
       subEl.textContent = "Escolha uma receita de partida ou restaure os padrões.";
       body.innerHTML = "<div class='sheet-preset-list'>" +
         Object.keys(PRESETS).map((k) => {
@@ -5081,16 +5084,16 @@ function selfTest() {
     }
 
     if (activeSheet === "peso") {
-      titleEl.textContent = state.doisTamanhos ? "Bolas e pesos (Grupo A e B)" : "Bolas e peso por bola";
+      titleEl.textContent = state.doisTamanhos ? "Bolas e pesos (Peso 1 e Peso 2)" : "Bolas e peso por bola";
       subEl.textContent = "Defina a quantidade e o peso de cada bola.";
       let h = "<div class='fields-flow'>" +
-        sheetStepper("n", state.doisTamanhos ? "Bolas grupo A" : "Número de bolas", "un.", 1, 100, "numeric") +
-        sheetStepper("peso", state.doisTamanhos ? "Peso grupo A" : "Peso por bola", "g", 50, 2000, "decimal") +
+        sheetStepper("n", state.doisTamanhos ? "Bolas do peso 1" : "Número de bolas", "bolas", 1, 100, "numeric") +
+        sheetStepper("peso", state.doisTamanhos ? "Peso 1" : "Peso por bola", "g", 50, 2000, "decimal") +
         "</div>" + chips("peso", [180, 220, 250, 280, 300], r.nP);
       if (state.doisTamanhos) {
         h += "<div class='sheet-inline-box'>" +
-          sheetStepper("n2", "Bolas grupo B", "un.", 1, 100, "numeric") +
-          sheetStepper("peso2", "Peso grupo B", "g", 50, 2000, "decimal") +
+          sheetStepper("n2", "Bolas do peso 2", "bolas", 1, 100, "numeric") +
+          sheetStepper("peso2", "Peso 2", "g", 50, 2000, "decimal") +
           "</div>" + chips("peso2", [150, 180, 200, 250], r.nP2);
       }
       body.innerHTML = h;
@@ -5123,7 +5126,7 @@ function selfTest() {
 
     if (activeSheet === "sal" || activeSheet === "azeite") {
       const isSal = activeSheet === "sal";
-      titleEl.textContent = isSal ? "Sal" : "Azeite / gordura";
+      titleEl.textContent = isSal ? "Sal" : "Gordura (azeite)";
       subEl.textContent = "Alterne entre g/L (ou g/kg) e porcentagem sobre água ou farinha.";
       const u = sgMeta(isSal ? "sal" : "gord", state.sgBase, state.sgUnid, r.nI).unit;
       let h = "<div class='sheet-chips'>" +
@@ -5132,7 +5135,7 @@ function selfTest() {
         "<button type='button' class='sheet-chip' data-sheet-sgunid='g' aria-pressed='" + (state.sgUnid === "g" ? "true" : "false") + "'>" + (state.sgBase === "agua" ? "g/L" : "g/kg") + "</button>" +
         "<button type='button' class='sheet-chip' data-sheet-sgunid='pct' aria-pressed='" + (state.sgUnid === "pct" ? "true" : "false") + "'>%</button>" +
         "</div>" +
-        sheetStepper(isSal ? "sal" : "gord", isSal ? "Sal" : "Azeite / gordura", u, 0, 150, "decimal");
+        sheetStepper(isSal ? "sal" : "gord", isSal ? "Sal" : "Gordura (azeite)", u, 0, 150, "decimal");
       if (!isSal) {
         h += "<div class='sheet-chips'><button type='button' class='sheet-chip' data-sheet-chip='gord' data-val='0' aria-pressed='" + (r.nG === 0 ? "true" : "false") + "'>Sem gordura (0)</button></div>";
       }
@@ -5147,9 +5150,9 @@ function selfTest() {
       let eqInfo = "";
       if (d) {
         eqInfo = "<div class='sheet-inline-box'>" +
-          "<span>Fresco: <strong>" + esc(fmtPeso(d.fresco, "fermento")) + " g</strong></span>" +
-          "<span>Seco ativo: <strong>" + esc(fmtPeso(d.fresco * 0.4, "fermento")) + " g</strong></span>" +
-          "<span>Instantâneo: <strong>" + esc(fmtPeso(d.fresco / 3, "fermento")) + " g</strong></span>" +
+          "<span>Fresco: <strong>" + esc(fmtPeso(d.fresco, "fermento")) + "g</strong></span>" +
+          "<span>Seco ativo: <strong>" + esc(fmtPeso(d.fresco * 0.4, "fermento")) + "g</strong></span>" +
+          "<span>Instantâneo: <strong>" + esc(fmtPeso(d.fresco / 3, "fermento")) + "g</strong></span>" +
           "</div>";
       }
       body.innerHTML = "<div class='sheet-chips'>" +
@@ -5161,42 +5164,42 @@ function selfTest() {
 
     if (activeSheet === "fermentacao") {
       titleEl.textContent = "Fermentação e temperatura";
-      subEl.textContent = "Ajuste as horas totais, tempo de geladeira e temperatura da sala.";
+      subEl.textContent = "Ajuste o tempo total, o tempo de geladeira e a temperatura ambiente.";
       let h = "<div class='fields-flow'>" +
-        sheetStepper("total", "Horas totais", "h", 3, 96, "decimal") +
+        sheetStepper("total", "Tempo total", "h", 3, 96, "decimal") +
         sheetStepper("frigo", "Geladeira", "h", 0, 95, "decimal") +
-        sheetStepper("temp", "Temp. ambiente", "°C", 15, 35, "decimal") +
+        sheetStepper("temp", "Temperatura ambiente", "°C", 15, 35, "decimal") +
         "</div>" +
         "<div class='sheet-chips'><button type='button' class='sheet-chip' data-auto-temp='1'>Usar temperatura local automática</button></div>";
       if (autoTempMsg) h += "<p class='status-note'>" + esc(autoTempMsg) + "</p>";
       if (state.gelReal) {
-        h += "<div class='sheet-inline-box'>" + sheetStepper("tGel", "Temp. da geladeira", "°C", 0, 12, "decimal") + "</div>";
+        h += "<div class='sheet-inline-box'>" + sheetStepper("tGel", "Temperatura da geladeira", "°C", 0, 12, "decimal") + "</div>";
       }
       body.innerHTML = h;
       return;
     }
 
     if (activeSheet === "bancada") {
-      titleEl.textContent = "Na bancada";
-      subEl.textContent = "Ligue apenas os extras que vai usar nesta fornada.";
-      let h = sheetSwitch("doisTamanhos", "Dois tamanhos de bola", "Calcula Grupo A e Grupo B na mesma massa.", state.doisTamanhos);
+      titleEl.textContent = "Opções avançadas";
+      subEl.textContent = "Ligue só o que vai usar nesta massa.";
+      let h = sheetSwitch("doisTamanhos", "Dois tamanhos de bola", "Calcula bolas de dois pesos na mesma massa.", state.doisTamanhos);
       if (state.doisTamanhos) {
         h += "<div class='sheet-inline-box'>" +
-          sheetStepper("n2", "Bolas grupo B", "un.", 1, 100, "numeric") +
-          sheetStepper("peso2", "Peso grupo B", "g", 50, 2000, "decimal") +
+          sheetStepper("n2", "Bolas do peso 2", "bolas", 1, 100, "numeric") +
+          sheetStepper("peso2", "Peso 2", "g", 50, 2000, "decimal") +
           "</div>";
       }
-      h += sheetSwitch("sobra2", "Reserva de tigela (+2%)", "Compensa 2% extras para o que fica na tigela e bancada.", state.sobra2);
+      h += sheetSwitch("sobra2", "Margem de sobra (+2%)", "Soma 2% para o que fica na tigela e na bancada.", state.sobra2);
       h += sheetSwitch("assadeira", "Assadeira (teglia)", "Em assadeira, a temperatura efetiva cai 25%.", state.assadeira);
       h += sheetSwitch("gelReal", "Temperatura real da geladeira", "Usa o modelo Q10 no lugar da regra fixa de 10%.", state.gelReal);
       if (state.gelReal) {
-        h += "<div class='sheet-inline-box'>" + sheetStepper("tGel", "Temp. da geladeira", "°C", 0, 12, "decimal") + "</div>";
+        h += "<div class='sheet-inline-box'>" + sheetStepper("tGel", "Temperatura da geladeira", "°C", 0, 12, "decimal") + "</div>";
       }
-      h += sheetSwitch("dividirLevas", "Dividir em levas", "Parte os pesos em bateladas iguais para a masseira.", r.lev > 1);
+      h += sheetSwitch("dividirLevas", "Dividir em levas", "Parte os pesos em levas iguais para a masseira.", r.lev > 1);
       if (r.lev > 1) {
         h += "<div class='sheet-inline-box'>" + sheetStepper("levas", "Número de levas", "×", 1, 20, "numeric") + "</div>";
       }
-      h += sheetSwitch("modoInverso", "Cálculo inverso (quanto tempo falta)", "Descobre quantas horas faltam pelo fermento já colocado.", state.modo === "inverso");
+      h += sheetSwitch("modoInverso", "Modo Tempo (quanto falta)", "Descobre quantas horas faltam pelo fermento já colocado.", state.modo === "inverso");
       body.innerHTML = h;
     }
   }
@@ -5247,39 +5250,39 @@ function selfTest() {
     $("campo-farinhaInv").hidden = !(st.modo === "inverso" && st.tamanho === "farinha");
     $("campo-fermentoInv").hidden = st.modo !== "inverso";
     $("campo-decorridas").hidden = st.modo !== "inverso";
-    $("rotulo-total").textContent = st.modo === "direto" ? "Horas totais" : "Total real (opcional)";
-    $("hint-total-dica").dataset.dica = st.modo === "direto" ? "de 3 a 96 h" : "da mistura até a pizza";
+    $("rotulo-total").textContent = st.modo === "direto" ? "Tempo total" : "Tempo total que você quer (opcional)";
+    $("hint-total-dica").dataset.dica = st.modo === "direto" ? "de 3 a 96h" : "da mistura até a pizza";
     $("campo-atrito").hidden = !(st.avancado || st.mistura === "outro" || (parseNum(st.atrito) !== 12 && parseNum(st.atrito) !== 2));
 
     atualizarUnidadesSg();
     const mSal = sgMeta("sal", st.sgBase, st.sgUnid, r.nI);
     const mGord = sgMeta("gord", st.sgBase, st.sgUnid, r.nI);
     const helpTexts = {
-      n: "Número de bolas (panetti) de 1 a 100.",
-      peso: "Peso por bola de 50 a 2000 g (ex.: 220 g para napoletana).",
-      n2: "Quantidade de bolas do Grupo B (1 a 100).",
-      peso2: "Peso por bola do Grupo B (50 a 2000 g).",
-      farinhaTotal: "Soma da farinha em todas as levas (100 a 25.000 g).",
-      farinhaInv: "Farinha total usada na massa (100 a 25.000 g).",
-      fermentoInv: "Quantidade de " + r.nomeTipo.toLowerCase() + " já colocada (0,01 a 5000 g).",
-      decorridas: "Horas em ambiente que já se passaram desde a mistura (0 a 96 h).",
+      n: "Número de bolas, de 1 a 100.",
+      peso: "Peso por bola de 50 a 2000g (ex.: 220g para napoletana).",
+      n2: "Quantidade de bolas do peso 2 (1 a 100).",
+      peso2: "Peso de cada bola do peso 2 (50 a 2000g).",
+      farinhaTotal: "Soma da farinha em todas as levas (100 a 25.000g).",
+      farinhaInv: "Farinha total usada na massa (100 a 25.000g).",
+      fermentoInv: "Quantidade de " + r.nomeTipo.toLowerCase() + " já colocada (0,01 a 5000g).",
+      decorridas: "Horas em ambiente que já se passaram desde a mistura (0 a 96h).",
       idro: "Porcentagem de água sobre a farinha (50 a 100%).",
-      temp: "Temperatura ambiente média da fermentação (15 a 35 °C).",
-      total: st.modo === "direto" ? "Tempo total da mistura até assar (3 a 96 h)." : "Se você já tem um relógio definido, informe o total para comparar com a fórmula.",
-      frigo: st.modo === "direto" ? "Horas em geladeira dentro do total (0 até total menos 1 h)." : "Horas previstas de geladeira dentro do ciclo.",
-      levas: "Divide os pesos por batelada se fizer mais de uma mistura (1 a 20).",
+      temp: "Temperatura ambiente média da fermentação (15 a 35°C).",
+      total: st.modo === "direto" ? "Tempo total da mistura até assar (3 a 96h)." : "Se você já tem um relógio definido, informe o total para comparar com a fórmula.",
+      frigo: st.modo === "direto" ? "Horas em geladeira dentro do total (0 até total menos 1h)." : "Horas previstas de geladeira dentro do ciclo.",
+      levas: "Divide os pesos por leva se fizer mais de uma mistura (1 a 20).",
       sal: "Faixa aceita: 0 a " + fmt(mSal.max, mSal.unit.indexOf("%") >= 0 ? 2 : 1) + " " + mSal.unit + " (base " + (st.sgBase === "agua" ? "água" : "farinha") + ").",
-      gord: "Azeite ou gordura: 0 a " + fmt(mGord.max, mGord.unit.indexOf("%") >= 0 ? 2 : 1) + " " + mGord.unit + " (0 = sem gordura).",
+      gord: "Gordura (azeite ou outra): 0 a " + fmt(mGord.max, mGord.unit.indexOf("%") >= 0 ? 2 : 1) + " " + mGord.unit + " (0 = sem gordura).",
       integral: "Percentual da farinha total que será substituído por farinha integral (0 a 100%).",
       tipo: "Fresco (100%), Seco ativo (40% do fresco) ou Instantâneo (1/3 do fresco).",
-      tGel: "Temperatura interna da geladeira (0 a 12 °C; padrão 4 °C).",
+      tGel: "Temperatura interna da geladeira (0 a 12°C; padrão 4°C).",
       data: "Data da primeira pizza (usada para calcular o início da mistura).",
       hora: "Horário da primeira pizza no relógio 24h.",
-      depois: "Tempo final de bancada após sair da geladeira até assar (0 a 48 h).",
-      ddt: "Temperatura desejada da massa ao fim da mistura (comum: 22 a 25 °C; faixa 10 a 40 °C).",
-      tFarinha: "Temperatura da farinha antes de misturar (−5 a 45 °C).",
-      mistura: "Define o ganho de calor (atrito) durante a sova: 12 °C batedeira, 2 °C à mão.",
-      atrito: "Calor ganho na sova (0 a 30 °C). Ajuste medindo sua massa ao fim da mistura.",
+      depois: "Descanso final: horas em ambiente depois de sair da geladeira, até assar (0 a 48h).",
+      ddt: "Temperatura desejada da massa ao fim da mistura (comum: 22 a 25°C; faixa 10 a 40°C).",
+      tFarinha: "Temperatura da farinha antes de misturar (−5 a 45°C).",
+      mistura: "Define o ganho de calor (atrito) durante a sova: 12°C batedeira, 2°C à mão.",
+      atrito: "Calor ganho na sova (0 a 30°C). Ajuste medindo sua massa ao fim da mistura.",
       "eq-peso": "Acompanha automaticamente o fermento da receita até você ajustar este valor.",
     };
     Object.keys(helpTexts).forEach((k) => {
@@ -5298,10 +5301,10 @@ function selfTest() {
 
     // Chips de avançado quando recolhido
     const chips = [];
-    if (st.doisTamanhos && st.tamanho === "panetti") chips.push({ text: "2 tamanhos (" + st.n + "×" + st.peso + " + " + st.n2 + "×" + st.peso2 + " g)", cold: false });
-    if (st.sobra2) chips.push({ text: "+2% tigela", cold: false });
-    if (st.assadeira) chips.push({ text: "Assadeira (−25% TA)", cold: false });
-    if (st.gelReal) chips.push({ text: "Geladeira real " + fmt(r.nTg, 1) + " °C", cold: true });
+    if (st.doisTamanhos && st.tamanho === "panetti") chips.push({ text: "2 tamanhos (" + st.n + "×" + st.peso + " + " + st.n2 + "×" + st.peso2 + "g)", cold: false });
+    if (st.sobra2) chips.push({ text: "+2% de margem", cold: false });
+    if (st.assadeira) chips.push({ text: "Assadeira (−25% no ambiente)", cold: false });
+    if (st.gelReal) chips.push({ text: "Geladeira real " + fmt(r.nTg, 1) + "°C", cold: true });
     const ativosEl = $("ativos");
     ativosEl.hidden = st.avancado || chips.length === 0;
     ativosEl.innerHTML = chips.map((c) => "<span class='chip" + (c.cold ? " cold" : "") + "'>" + esc(c.text) + "</span>").join("");
@@ -5315,14 +5318,14 @@ function selfTest() {
     if (st.gelReal && r.fGel !== null) {
       $("gel-corpo").innerHTML =
         specGrid([
-          ["Fator desta geladeira", "1 h a " + fmt(r.nTg, 1) + " °C = " + fmt(r.fGel, 3) + " h a " + fmt(r.nT, 1) + " °C"],
+          ["Fator desta geladeira", "1h a " + fmt(r.nTg, 1) + "°C = " + fmt(r.fGel, 3) + "h a " + fmt(r.nT, 1) + "°C"],
           ["Fator padrão da fórmula", "0,100 (10%)"],
-          ["Geladeira que daria 10% nesta sala", fmt(geladeiraEquivalente(0.1, r.nT), 1) + " °C"],
+          ["Geladeira que daria 10% neste ambiente", fmt(geladeiraEquivalente(0.1, r.nT), 1) + "°C"],
         ]) +
         "<div style='margin-top:0.85rem'>" +
-        tabela(["Geladeira", "Fator de 1 h", "24 h na geladeira valem"], [2, 4, 6, 8, 10].map((g) => {
+        tabela(["Geladeira", "Fator de 1h", "24h na geladeira valem"], [2, 4, 6, 8, 10].map((g) => {
           const f = fatorGeladeira(g, r.nT);
-          return [g + " °C", fmt(f, 3), fmt(f * 24, 1) + " h a " + fmt(r.nT, 0) + " °C"];
+          return [g + "°C", fmt(f, 3), fmt(f * 24, 1) + "h a " + fmt(r.nT, 0) + "°C"];
         }), 1) +
         "</div>";
     }
@@ -5331,10 +5334,10 @@ function selfTest() {
     const outD = $("out-direto");
     if (st.modo === "direto") {
       if (!r.direto) {
-        outD.innerHTML = "<div class='callout info'><strong>Complete os campos.</strong> Os resultados aparecem assim que todos os campos estiverem válidos. O aviso de erro surge abaixo do campo ao sair dele.</div>";
+        outD.innerHTML = "<div class='callout info'><strong>Falta um campo válido:</strong> corrija o campo com aviso logo abaixo dele para ver o resultado.</div>";
       } else {
         const d = r.direto;
-        const cel = (v, dec, ml, kind) => (kind ? fmtPeso(v, kind) : fmt(v, dec)) + " g" + (ml ? " (" + fmtPeso(v, "agua") + " ml)" : "");
+        const cel = (v, dec, ml, kind) => (kind ? fmtPeso(v, kind) : fmt(v, dec)) + "g" + (ml ? " (" + fmtPeso(v, "agua") + "ml)" : "");
         const rows = [];
         rows.push({ name: "Farinha total", dot: "dot-flour", val: d.ing.farinha, dec: 0, ml: false, pct: "100%", cls: "" });
         if (r.nInt > 0) {
@@ -5344,7 +5347,7 @@ function selfTest() {
         rows.push({ name: "Água", dot: "dot-water", val: d.ing.agua, dec: 0, ml: true, pct: fmt(r.nI, 1) + "%", cls: "" });
         rows.push({ name: "Sal", dot: "dot-salt", val: d.ing.sal, dec: 1, ml: false, pct: fmt((d.ing.sal / d.ing.farinha) * 100, 2) + "%", cls: "" });
         if (d.ing.gordura > 0) {
-          rows.push({ name: "Azeite ou gordura", dot: "dot-oil", val: d.ing.gordura, dec: 1, ml: false, pct: fmt((d.ing.gordura / d.ing.farinha) * 100, 2) + "%", cls: "" });
+          rows.push({ name: "Gordura (azeite)", dot: "dot-oil", val: d.ing.gordura, dec: 1, ml: false, pct: fmt((d.ing.gordura / d.ing.farinha) * 100, 2) + "%", cls: "" });
         }
         rows.push({ name: r.nomeTipo, dot: "dot-yeast", val: d.fermento, dec: 2, ml: false, pct: fmt((d.fermento / d.ing.farinha) * 100, 3) + "%", cls: "row-yeast" });
 
@@ -5363,53 +5366,53 @@ function selfTest() {
         tbl += "</tbody></table></div>";
 
         const itens = [
-          ["Horas efetivas (c)", fmtH(d.c)],
+          ["Tempo efetivo (c)", fmtH(d.c)],
           ["Regime da geladeira", r.textoGel],
-          ["Tempo em ambiente / geladeira", fmt(d.ambiente, 1) + " h TA · " + fmt(r.nF, 1) + " h geladeira"],
-          ["Massa total (sem fermento)", fmt(d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura, 0) + " g"],
+          ["Tempo em ambiente / geladeira", fmt(d.ambiente, 1) + "h em ambiente · " + fmt(r.nF, 1) + "h geladeira"],
+          ["Massa total (sem fermento)", fmt(d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura, 0) + "g"],
         ];
         if (mult) {
-          itens.push(["Massa por leva", fmt((d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura) / r.lev, 0) + " g"]);
-          if (st.tamanho === "panetti") itens.push(["Panetti por leva", fmtN(r.nN / r.lev)]);
+          itens.push(["Massa por leva", fmt((d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura) / r.lev, 0) + "g"]);
+          if (st.tamanho === "panetti") itens.push(["Bolas por leva", fmtN(r.nN / r.lev)]);
         }
-        if (st.tipo !== "fresco") itens.push(["Fermento fresco equivalente", fmt(d.fresco, 2) + " g"]);
+        if (st.tipo !== "fresco") itens.push(["Fermento fresco equivalente", fmt(d.fresco, 2) + "g"]);
 
         farinhaReceitaAtual = Math.round(d.ing.farinha);
         const fBranca = d.ing.farinha * (1 - r.nInt / 100);
         const fInt = d.ing.farinha * (r.nInt / 100);
         const farSubs = [];
-        if (r.nInt > 0) farSubs.push("Branca " + fmt(fBranca, 0) + " g · Integral " + fmt(fInt, 0) + " g (" + fmt(r.nInt, 0) + "%)");
-        if (mult) farSubs.push("Por leva (" + r.lev + "×): " + fmt(d.ing.farinha / r.lev, 0) + " g");
+        if (r.nInt > 0) farSubs.push("Branca " + fmt(fBranca, 0) + "g · Integral " + fmt(fInt, 0) + "g (" + fmt(r.nInt, 0) + "%)");
+        if (mult) farSubs.push("Por leva (" + r.lev + "×): " + fmt(d.ing.farinha / r.lev, 0) + "g");
 
         let cardsHtml = "<div class='res-hero-card'>" +
           "<div class='res-kicker'><span class='ing-dot dot-flour'></span><span>Farinha" + (mult ? " total" : "") + "</span></div>" +
-          "<div class='res-val'>" + esc(fmtPeso(d.ing.farinha, "farinha")) + " g</div>" +
+          "<div class='res-val'>" + esc(fmtPeso(d.ing.farinha, "farinha")) + "g</div>" +
           (farSubs.length ? "<div class='res-sub'>" + esc(farSubs.join(" · ")) + "</div>" : "") +
           "</div>";
 
         const mini = [
           {
             cls: "", dot: "dot-water", lbl: "Água",
-            val: fmtPeso(d.ing.agua, "agua") + " g",
-            sub: fmt(d.ing.agua, 0) + " ml · " + fmt(r.nI, 1) + "%" + (mult ? " · " + fmt(d.ing.agua / r.lev, 0) + " g/leva" : ""),
+            val: fmtPeso(d.ing.agua, "agua") + "g",
+            sub: fmt(d.ing.agua, 0) + "ml · " + fmt(r.nI, 1) + "%" + (mult ? " · " + fmt(d.ing.agua / r.lev, 0) + "g/leva" : ""),
           },
           {
             cls: "", dot: "dot-salt", lbl: "Sal",
-            val: fmtPeso(d.ing.sal, "sal") + " g",
-            sub: fmt((d.ing.sal / d.ing.farinha) * 100, 2) + "% far." + (mult ? " · " + fmt(d.ing.sal / r.lev, 1) + " g/leva" : ""),
+            val: fmtPeso(d.ing.sal, "sal") + "g",
+            sub: fmt((d.ing.sal / d.ing.farinha) * 100, 2) + "% da farinha" + (mult ? " · " + fmt(d.ing.sal / r.lev, 1) + "g/leva" : ""),
           },
         ];
         if (d.ing.gordura > 0) {
           mini.push({
-            cls: "", dot: "dot-oil", lbl: "Azeite / gordura",
-            val: fmtPeso(d.ing.gordura, "gord") + " g",
-            sub: fmt((d.ing.gordura / d.ing.farinha) * 100, 2) + "% far." + (mult ? " · " + fmt(d.ing.gordura / r.lev, 1) + " g/leva" : ""),
+            cls: "", dot: "dot-oil", lbl: "Gordura (azeite)",
+            val: fmtPeso(d.ing.gordura, "gord") + "g",
+            sub: fmt((d.ing.gordura / d.ing.farinha) * 100, 2) + "% da farinha" + (mult ? " · " + fmt(d.ing.gordura / r.lev, 1) + "g/leva" : ""),
           });
         }
         mini.push({
           cls: " yeast", dot: "dot-yeast", lbl: r.nomeTipo.replace("Fermento ", ""),
-          val: fmtPeso(d.fermento, "fermento") + " g",
-          sub: fmt((d.fermento / d.ing.farinha) * 100, 3) + "% far." + (mult ? " · " + fmt(d.fermento / r.lev, 2) + " g/leva" : ""),
+          val: fmtPeso(d.fermento, "fermento") + "g",
+          sub: fmt((d.fermento / d.ing.farinha) * 100, 3) + "% da farinha" + (mult ? " · " + fmt(d.fermento / r.lev, 2) + "g/leva" : ""),
         });
 
         cardsHtml += "<div class='res-grid'>" + mini.map((m) =>
@@ -5422,7 +5425,7 @@ function selfTest() {
 
         const massaTot = d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura;
         cardsHtml += "<details class='recipe-details'><summary><span>Tabela completa, por leva e detalhes (" +
-          esc(fmtH(d.c)) + " efet. · massa " + esc(fmt(massaTot, 0)) + " g)</span>" +
+          esc(fmtH(d.c)) + " de tempo efetivo · massa " + esc(fmt(massaTot, 0)) + "g)</span>" +
           "<svg class='adv-chevron' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='6 9 12 15 18 9'/></svg></summary>" +
           tbl + specGrid(itens) + "</details>";
 
@@ -5434,35 +5437,35 @@ function selfTest() {
     const outI = $("out-inverso");
     if (st.modo === "inverso") {
       if (!r.inverso) {
-        outI.innerHTML = "<div class='callout info'><strong>Complete os campos.</strong> Os resultados aparecem assim que todos os campos estiverem válidos. O aviso de erro surge abaixo do campo ao sair dele.</div>";
+        outI.innerHTML = "<div class='callout info'><strong>Falta um campo válido:</strong> corrija o campo com aviso logo abaixo dele para ver o resultado.</div>";
       } else {
         farinhaReceitaAtual = Math.round(r.farinhaInvCalc);
         const inv = r.inverso;
         let html = "<div class='hero-metrics'>" + [
-          { v: fmt(inv.c, 2) + " h", l: "Horas efetivas (c)", d: "A " + fmt(r.nT, 0) + " °C · " + r.textoGel, prim: false },
-          { v: fmt(inv.ambienteNec, 2) + " h", l: "Em ambiente (TA)", d: "Com " + fmt(r.nF, 1) + " h de geladeira", prim: false },
-          { v: fmt(inv.relogio, 2) + " h", l: "Total no relógio", d: fmtH(inv.relogio), prim: false },
-          { v: fmt(inv.faltam, 2) + " h", l: "Ainda faltam em TA", d: fmtH(inv.faltam), prim: true },
+          { v: fmt(inv.c, 2) + "h", l: "Tempo efetivo (c)", d: "A " + fmt(r.nT, 0) + "°C · " + r.textoGel, prim: false },
+          { v: fmt(inv.ambienteNec, 2) + "h", l: "Em ambiente", d: "Com " + fmt(r.nF, 1) + "h de geladeira", prim: false },
+          { v: fmt(inv.relogio, 2) + "h", l: "Tempo total no relógio", d: fmtH(inv.relogio), prim: false },
+          { v: fmt(inv.faltam, 2) + "h", l: "Ainda faltam em ambiente", d: fmtH(inv.faltam), prim: true },
         ].map((c) => "<div class='hero-metric" + (c.prim ? " primary" : "") + "'><div class='v'>" + esc(c.v) + "</div><div class='l'>" + esc(c.l) + "</div>" + (c.d ? "<div class='d'>" + esc(c.d) + "</div>" : "") + "</div>").join("") + "</div>";
 
         const itens = [];
         if (st.tamanho === "panetti") {
           const ing = ingredientes(r.farinhaInvCalc, r.nI, r.nS, r.nG);
-          itens.push(["Massa informada", fmt(r.massaInv, 0) + " g (" + st.n + " × " + st.peso + " g)"]);
-          itens.push(["Farinha calculada", fmt(r.farinhaInvCalc, 0) + " g"]);
-          itens.push(["Água", fmt(ing.agua, 0) + " g (" + fmt(ing.agua, 0) + " ml)"]);
-          itens.push(["Sal", fmt(ing.sal, 1) + " g"]);
-          if (r.nG > 0) itens.push(["Azeite ou gordura", fmt(ing.gordura, 1) + " g"]);
+          itens.push(["Massa informada", fmt(r.massaInv, 0) + "g (" + st.n + " × " + st.peso + "g)"]);
+          itens.push(["Farinha calculada", fmt(r.farinhaInvCalc, 0) + "g"]);
+          itens.push(["Água", fmt(ing.agua, 0) + "g (" + fmt(ing.agua, 0) + "ml)"]);
+          itens.push(["Sal", fmt(ing.sal, 1) + "g"]);
+          if (r.nG > 0) itens.push(["Gordura (azeite)", fmt(ing.gordura, 1) + "g"]);
         }
-        itens.push(["Fermento fresco equivalente", fmt(inv.fresco, 2) + " g" + (mult ? " total · " + fmt(inv.fresco / r.lev, 2) + " g / leva" : "")]);
-        if (mult) itens.push(["Farinha por leva", fmt(r.farinhaInvCalc / r.lev, 0) + " g (" + r.lev + " levas)"]);
-        if (st.tamanho === "panetti" && mult) itens.push(["Panetti por leva", fmtN(r.nN / r.lev)]);
+        itens.push(["Fermento fresco equivalente", fmt(inv.fresco, 2) + "g" + (mult ? " total · " + fmt(inv.fresco / r.lev, 2) + "g / leva" : "")]);
+        if (mult) itens.push(["Farinha por leva", fmt(r.farinhaInvCalc / r.lev, 0) + "g (" + r.lev + " levas)"]);
+        if (st.tamanho === "panetti" && mult) itens.push(["Bolas por leva", fmtN(r.nN / r.lev)]);
         itens.push(["Fermento sobre a farinha", fmt(inv.fracao * 100 * r.fator, 3) + "%"]);
-        itens.push(["Horas efetivas detalhadas", fmtH(inv.c)]);
+        itens.push(["Tempo efetivo detalhado", fmtH(inv.c)]);
         html += specGrid(itens);
 
         if (inv.relogio < 3 || inv.relogio > 96) {
-          html += "<div class='callout warn'><strong>Fora da faixa usual.</strong> A fórmula vale para tempos totais entre 3 e 96 horas. Use o resultado com cautela.</div>";
+          html += "<div class='callout warn'><strong>Fora da faixa:</strong> a fórmula vale para tempo total de 3 a 96 horas, então use o resultado com cautela.</div>";
         }
         outI.innerHTML = html;
       }
@@ -5474,35 +5477,35 @@ function selfTest() {
       secReal.hidden = false;
       const real = r.real, inv = r.inverso;
       let html = tabela(["Parâmetro", "Pela fórmula", "Cronograma real"], [
-        ["Horas efetivas", fmt(inv.c, 2) + " h", fmt(real.cReal, 2) + " h"],
-        ["Horas em ambiente (TA)", fmt(inv.ambienteNec, 2) + " h", fmt(real.ambiente, 2) + " h"],
-        ["Horas na geladeira", fmt(r.nF, 1) + " h", fmt(r.nF, 1) + " h"],
-        [r.nomeTipo + (mult ? " (por leva)" : ""), fmt(r.nFerInv / r.lev, 2) + " g usados", fmt(real.pedido / r.lev, 2) + " g pedidos"],
+        ["Tempo efetivo", fmt(inv.c, 2) + "h", fmt(real.cReal, 2) + "h"],
+        ["Horas em ambiente", fmt(inv.ambienteNec, 2) + "h", fmt(real.ambiente, 2) + "h"],
+        ["Horas na geladeira", fmt(r.nF, 1) + "h", fmt(r.nF, 1) + "h"],
+        [r.nomeTipo + (mult ? " (por leva)" : ""), fmt(r.nFerInv / r.lev, 2) + "g usados", fmt(real.pedido / r.lev, 2) + "g pedidos"],
       ], 1);
       const lead = real.dif >= 0 ? "O cronograma real passa do ponto da fórmula" : "O cronograma real fica antes do ponto da fórmula";
       const extra = real.equilibrio !== null
-        ? "A " + fmt(real.equilibrio, 1) + " °C de ambiente, o mesmo fermento fecha exatamente o cronograma real."
-        : "Entre 15 e 35 °C de ambiente nenhuma temperatura fecha o cronograma real com esse fermento.";
-      html += "<div class='callout " + (real.dif > 0.25 ? "warn" : "info") + "'><strong>" + esc(lead) + "</strong>O cronograma real tem " + esc(fmtH(Math.abs(real.dif))) + (real.dif >= 0 ? " a mais" : " a menos") + " de fermentação efetiva que o ponto calculado pela fórmula para o fermento usado, com " + esc(r.textoGel) + ". " + esc(extra) + "</div>";
+        ? "A " + fmt(real.equilibrio, 1) + "°C de ambiente, o mesmo fermento fecha exatamente o cronograma real."
+        : "Entre 15 e 35°C de ambiente nenhuma temperatura fecha o cronograma real com esse fermento.";
+      html += "<div class='callout " + (real.dif > 0.25 ? "warn" : "info") + "'><strong>" + esc(lead) + "</strong>O cronograma real tem " + esc(fmtH(Math.abs(real.dif))) + (real.dif >= 0 ? " a mais" : " a menos") + " de tempo efetivo que o ponto calculado pela fórmula para o fermento usado, com " + esc(r.textoGel) + ". " + esc(extra) + "</div>";
       $("out-real").innerHTML = html;
     } else secReal.hidden = true;
 
     // Cronograma
     let cron = "";
     if (r.cronOk && r.totalFormula === null) {
-      cron += "<div class='callout info'><strong>Falta o resultado da massa.</strong> O cronograma usa o total de horas da receita calculada. Complete os campos da massa para ver os horários.</div>";
+      cron += "<div class='callout info'><strong>Falta a receita:</strong> complete os campos da massa para ver os horários.</div>";
     }
     if (r.plano && !r.plano.ok) {
-      cron += "<div class='callout warn'><strong>Os horários não fecham.</strong> O tempo total de " + fmt(r.plano.total, 2) + " h não comporta " + fmt(r.nF, 2) + " h de geladeira mais " + fmt(r.nDepois, 2) + " h em ambiente depois dela. Faltam " + Math.round(-r.plano.rpre * 60) + " min. Reduza a geladeira ou o tempo em ambiente depois.</div>";
+      cron += "<div class='callout warn'><strong>Os horários não fecham.</strong> O tempo total de " + fmt(r.plano.total, 2) + "h não comporta " + fmt(r.nF, 2) + "h de geladeira mais " + fmt(r.nDepois, 2) + "h de descanso final. Faltam " + Math.round(-r.plano.rpre * 60) + "min. Reduza a geladeira ou o descanso final.</div>";
     }
     if (r.plano && r.plano.ok) {
       cron += "<p class='timeline-heading'>" + (st.modo === "inverso" ? "Pela fórmula, com o fermento informado" : "Pela receita calculada") + "</p>" + linhasPlano(r.plano, r.nF, r.nDepois);
     }
     if (r.planoReal && !r.planoReal.ok) {
-      cron += "<div class='callout warn'><strong>O cronograma real não fecha com essas horas.</strong> Com " + fmt(r.nTot, 2) + " h totais, " + fmt(r.nF, 2) + " h de geladeira e " + fmt(r.nDepois, 2) + " h em ambiente depois, faltam " + Math.round(-r.planoReal.rpre * 60) + " min antes da geladeira.</div>";
+      cron += "<div class='callout warn'><strong>O cronograma real não fecha com essas horas.</strong> Com " + fmt(r.nTot, 2) + "h de tempo total, " + fmt(r.nF, 2) + "h de geladeira e " + fmt(r.nDepois, 2) + "h de descanso final, faltam " + Math.round(-r.planoReal.rpre * 60) + "min antes da geladeira.</div>";
     }
     if (r.planoReal && r.planoReal.ok) {
-      cron += "<p class='timeline-heading'>Cronograma real, com as horas totais informadas</p>" + linhasPlano(r.planoReal, r.nF, r.nDepois);
+      cron += "<p class='timeline-heading'>Cronograma real, com o tempo total informado</p>" + linhasPlano(r.planoReal, r.nF, r.nDepois);
     }
     $("out-cron").innerHTML = cron;
 
@@ -5511,14 +5514,14 @@ function selfTest() {
     if (r.agua !== null) {
       const warnWater = r.agua < 4 || r.agua > 38;
       ag += "<div class='ddt-result" + (warnWater ? " state-warn" : "") + "'>" +
-        "<div class='ddt-main'><span class='ddt-temp'>" + esc(fmt(r.agua, 1)) + " °C</span><span class='ddt-label'>Temperatura ideal da água</span></div>" +
+        "<div class='ddt-main'><span class='ddt-temp'>" + esc(fmt(r.agua, 1)) + "°C</span><span class='ddt-label'>Temperatura ideal da água</span></div>" +
         "<span class='ddt-calc'>3 × " + esc(fmt(r.nDdt, 1)) + " − " + esc(fmt(r.nT, 1)) + " − " + esc(fmt(r.nTF, 1)) + " − " + esc(fmt(r.nAt, 1)) + "</span>" +
         "</div>";
-      if (!inRange(r.nDdt, 22, 25)) ag += "<div class='callout info'><strong>Fora da faixa comum.</strong> A faixa citada para massa napoletana é de 22 a 25 °C no fim da mistura.</div>";
-      if (r.agua < 4) ag += "<div class='callout warn'><strong>Água muito fria.</strong> Água abaixo de 4 °C pede gelo triturado em parte da água. Confirme a temperatura com termômetro antes de misturar.</div>";
-      if (r.agua > 38) ag += "<div class='callout warn'><strong>Água quente demais.</strong> Água acima de 38 °C prejudica o fermento. Reduza a temperatura final desejada ou use farinha mais fria.</div>";
+      if (!inRange(r.nDdt, 22, 25)) ag += "<div class='callout info'><strong>Fora da faixa:</strong> para massa napoletana, a faixa citada é de 22 a 25°C no fim da mistura.</div>";
+      if (r.agua < 4) ag += "<div class='callout warn'><strong>Água muito fria.</strong> Água abaixo de 4°C pede gelo triturado em parte da água. Confirme a temperatura com termômetro antes de misturar.</div>";
+      if (r.agua > 38) ag += "<div class='callout warn'><strong>Água quente demais.</strong> Água acima de 38°C prejudica o fermento. Reduza a temperatura final desejada ou use farinha mais fria.</div>";
     } else {
-      ag = "<div class='callout info'><strong>Falta um dado.</strong> Preencha a temperatura final da massa, a da farinha, o atrito e a temperatura ambiente para calcular a água.</div>";
+      ag = "<div class='callout info'><strong>Falta um dado:</strong> preencha a temperatura final da massa, a da farinha, o atrito e a temperatura ambiente para calcular a água.</div>";
     }
     $("out-agua").innerHTML = ag;
 
@@ -5541,21 +5544,21 @@ function selfTest() {
     if (isNaN(eqPesoNum) || eqPesoNum < 0) {
       eqHintEl.textContent = "Informe 0 ou mais.";
       eqHintEl.className = "hint erro";
-      $("out-equivalencia").innerHTML = "<div class='callout info'><strong>Peso inválido.</strong> Informe um peso de fermento maior ou igual a 0 g para converter.</div>";
+      $("out-equivalencia").innerHTML = "<div class='callout info'><strong>Peso fora da faixa:</strong> informe um peso de fermento de 0g para cima para converter.</div>";
     } else {
       eqHintEl.textContent = "";
       eqHintEl.className = "hint";
       const baseFresco = eqPesoNum / YEAST_FACTOR[eqTipoVal];
       const eqRows = [
-        ["fresco", "Biológico fresco", baseFresco, "100%"],
+        ["fresco", "Fresco", baseFresco, "100%"],
         ["seco", "Seco ativo", baseFresco * YEAST_FACTOR.seco, "40%"],
-        ["instantaneo", "Seco instantâneo", baseFresco * YEAST_FACTOR.instantaneo, "1/3"],
+        ["instantaneo", "Instantâneo", baseFresco * YEAST_FACTOR.instantaneo, "1/3"],
       ];
       $("out-equivalencia").innerHTML = "<div class='yeast-eq-rows'>" + eqRows.map((row) => {
         const active = row[0] === eqTipoVal ? " active" : "";
         return "<div class='yeast-eq-row" + active + "'>" +
           "<span class='yeast-eq-name'>" + esc(row[1]) + "</span>" +
-          "<span class='yeast-eq-val'>" + esc(fmt(row[2], 2)) + " g</span>" +
+          "<span class='yeast-eq-val'>" + esc(fmt(row[2], 2)) + "g</span>" +
           "<span class='yeast-eq-ratio'>" + esc(row[3]) + "</span>" +
           "</div>";
       }).join("") + "</div>";
@@ -5568,24 +5571,24 @@ function selfTest() {
     if (st.modo === "direto" && r.direto) {
       const d = r.direto;
       const linhas = [];
-      linhas.push(st.tamanho === "panetti" ? ("Massa: " + st.n + " bolas de " + st.peso + " g" + (st.doisTamanhos ? " + " + st.n2 + " bolas de " + st.peso2 + " g" : "") + (st.sobra2 ? " (+2% tigela)" : "")) : ("Massa: farinha total de " + fmtPeso(d.ing.farinha, "farinha") + " g" + (st.sobra2 ? " (+2% tigela)" : "")));
-      if (mult) linhas.push("Levas: " + r.lev + ", cada uma com " + fmt(d.ing.farinha / r.lev, 0) + " g de farinha" + (st.tamanho === "panetti" ? " e " + fmtN(r.nN / r.lev) + " panetti" : ""));
-      linhas.push("Farinha: " + fmt(d.ing.farinha, 0) + " g" + (r.nInt > 0 ? " (integral " + fmt(d.ing.farinha * (r.nInt / 100), 0) + " g)" : ""));
-      linhas.push("Água: " + fmt(d.ing.agua, 0) + " g (" + fmt(d.ing.agua, 0) + " ml), hidratação de " + fmt(r.nI, 1) + "%");
-      linhas.push("Sal: " + fmtPeso(d.ing.sal, "sal") + " g");
-      if (d.ing.gordura > 0) linhas.push("Azeite ou gordura: " + fmtPeso(d.ing.gordura, "gord") + " g");
-      linhas.push(r.nomeTipo + ": " + fmtPeso(d.fermento, "fermento") + " g");
-      if (mult) linhas.push("Por leva: farinha " + fmt(d.ing.farinha / r.lev, 0) + " g, água " + fmt(d.ing.agua / r.lev, 0) + " g, sal " + fmt(d.ing.sal / r.lev, 1) + " g, fermento " + fmt(d.fermento / r.lev, 2) + " g");
-      linhas.push("Tempo: " + fmt(r.nTot, 1) + " h no total, " + fmt(r.nF, 1) + " h de geladeira, a " + fmt(r.nT, 0) + " °C (" + fmt(d.c, 2) + " h efetivas)");
+      linhas.push(st.tamanho === "panetti" ? ("Massa: " + st.n + " bolas de " + st.peso + "g" + (st.doisTamanhos ? " + " + st.n2 + " bolas de " + st.peso2 + "g" : "") + (st.sobra2 ? " (+2% de margem)" : "")) : ("Massa: farinha total de " + fmtPeso(d.ing.farinha, "farinha") + "g" + (st.sobra2 ? " (+2% de margem)" : "")));
+      if (mult) linhas.push("Levas: " + r.lev + ", cada uma com " + fmt(d.ing.farinha / r.lev, 0) + "g de farinha" + (st.tamanho === "panetti" ? " e " + fmtN(r.nN / r.lev) + " bolas" : ""));
+      linhas.push("Farinha: " + fmt(d.ing.farinha, 0) + "g" + (r.nInt > 0 ? " (integral " + fmt(d.ing.farinha * (r.nInt / 100), 0) + "g)" : ""));
+      linhas.push("Água: " + fmt(d.ing.agua, 0) + "g (" + fmt(d.ing.agua, 0) + "ml), hidratação de " + fmt(r.nI, 1) + "%");
+      linhas.push("Sal: " + fmtPeso(d.ing.sal, "sal") + "g");
+      if (d.ing.gordura > 0) linhas.push("Gordura (azeite): " + fmtPeso(d.ing.gordura, "gord") + "g");
+      linhas.push(r.nomeTipo + ": " + fmtPeso(d.fermento, "fermento") + "g");
+      if (mult) linhas.push("Por leva: farinha " + fmt(d.ing.farinha / r.lev, 0) + "g, água " + fmt(d.ing.agua / r.lev, 0) + "g, sal " + fmt(d.ing.sal / r.lev, 1) + "g, fermento " + fmt(d.fermento / r.lev, 2) + "g");
+      linhas.push("Tempo: " + fmt(r.nTot, 1) + "h no total, " + fmt(r.nF, 1) + "h de geladeira, a " + fmt(r.nT, 0) + "°C (" + fmt(d.c, 2) + "h de tempo efetivo)");
       resumo = linhas.join("\n");
     } else if (st.modo === "inverso" && r.inverso) {
       const linhas = [];
-      if (st.tamanho === "panetti") linhas.push("Massa: " + st.n + " panetti de " + st.peso + " g, farinha calculada de " + fmt(r.farinhaInvCalc, 0) + " g" + (mult ? ", " + r.lev + " levas de " + fmt(r.farinhaInvCalc / r.lev, 0) + " g" : "") + ", hidratação de " + fmt(r.nI, 1) + "%");
-      else linhas.push("Farinha: " + fmt(r.farinhaInvCalc, 0) + " g no total" + (mult ? ", " + r.lev + " levas de " + fmt(r.farinhaInvCalc / r.lev, 0) + " g" : "") + ", hidratação de " + fmt(r.nI, 1) + "%");
-      linhas.push(r.nomeTipo + " usado: " + fmt(r.nFerInv, 2) + " g" + (mult ? " (" + fmt(r.nFerInv / r.lev, 2) + " g por leva)" : ""));
-      linhas.push("Temperatura ambiente: " + fmt(r.nT, 0) + " °C");
-      linhas.push("Pela fórmula: " + fmt(r.inverso.c, 2) + " h efetivas, " + fmt(r.inverso.ambienteNec, 2) + " h em ambiente com " + fmt(r.nF, 1) + " h de geladeira");
-      if (r.real) linhas.push("Cronograma real: " + fmt(r.real.cReal, 2) + " h efetivas (" + fmt(r.real.ambiente, 2) + " h em ambiente, " + fmt(r.nF, 1) + " h de geladeira), " + fmtSinal(r.real.dif, 2) + " h contra a fórmula");
+      if (st.tamanho === "panetti") linhas.push("Massa: " + st.n + " bolas de " + st.peso + "g, farinha calculada de " + fmt(r.farinhaInvCalc, 0) + "g" + (mult ? ", " + r.lev + " levas de " + fmt(r.farinhaInvCalc / r.lev, 0) + "g" : "") + ", hidratação de " + fmt(r.nI, 1) + "%");
+      else linhas.push("Farinha: " + fmt(r.farinhaInvCalc, 0) + "g no total" + (mult ? ", " + r.lev + " levas de " + fmt(r.farinhaInvCalc / r.lev, 0) + "g" : "") + ", hidratação de " + fmt(r.nI, 1) + "%");
+      linhas.push(r.nomeTipo + " usado: " + fmt(r.nFerInv, 2) + "g" + (mult ? " (" + fmt(r.nFerInv / r.lev, 2) + "g por leva)" : ""));
+      linhas.push("Temperatura ambiente: " + fmt(r.nT, 0) + "°C");
+      linhas.push("Pela fórmula: " + fmt(r.inverso.c, 2) + "h de tempo efetivo, " + fmt(r.inverso.ambienteNec, 2) + "h em ambiente com " + fmt(r.nF, 1) + "h de geladeira");
+      if (r.real) linhas.push("Cronograma real: " + fmt(r.real.cReal, 2) + "h de tempo efetivo (" + fmt(r.real.ambiente, 2) + "h em ambiente, " + fmt(r.nF, 1) + "h de geladeira), " + fmtSinal(r.real.dif, 2) + "h contra a fórmula");
       resumo = linhas.join("\n");
     }
 
@@ -5595,17 +5598,17 @@ function selfTest() {
     if (hasResumo) {
       const extra = [];
       if (r.plano && r.plano.ok) {
-        extra.push("Misturar: " + fmtMomentPlain(r.plano.mix));
+        extra.push("Misture: " + fmtMomentPlain(r.plano.mix));
         if (r.nF > 0) {
-          extra.push("Entrar na geladeira: " + fmtMomentPlain(r.plano.entra));
-          extra.push("Sair e dividir a frio: " + fmtMomentPlain(r.plano.sai));
+          extra.push("Leve à geladeira: " + fmtMomentPlain(r.plano.entra));
+          extra.push("Tire e divida a frio: " + fmtMomentPlain(r.plano.sai));
         } else {
-          extra.push("Dividir e bolear: " + fmtMomentPlain(r.plano.sai));
+          extra.push("Divida e boleie: " + fmtMomentPlain(r.plano.sai));
         }
-        extra.push("Primeira pizza: " + fmtMomentPlain(r.plano.pizza));
+        extra.push("Asse a primeira: " + fmtMomentPlain(r.plano.pizza));
       }
-      if (r.agua !== null) extra.push("Água para a massa: " + fmt(r.agua, 1) + " °C (massa final de " + fmt(r.nDdt, 0) + " °C, sala " + fmt(r.nT, 0) + " °C, farinha " + fmt(r.nTF, 0) + " °C, atrito " + fmt(r.nAt, 0) + " °C)");
-      if (r.fGel !== null) extra.push("Geladeira: modelo com temperatura real de " + fmt(r.nTg, 1) + " °C, fator " + fmt(r.fGel, 3));
+      if (r.agua !== null) extra.push("Água para a massa: " + fmt(r.agua, 1) + "°C (temperatura final da massa de " + fmt(r.nDdt, 0) + "°C, ambiente " + fmt(r.nT, 0) + "°C, farinha " + fmt(r.nTF, 0) + "°C, atrito " + fmt(r.nAt, 0) + "°C)");
+      if (r.fGel !== null) extra.push("Geladeira: modelo com temperatura real de " + fmt(r.nTg, 1) + "°C, fator " + fmt(r.fGel, 3));
       $("resumo").value = resumo + (extra.length ? "\n" + extra.join("\n") : "");
       $("sec-resumo").hidden = false;
     } else {
@@ -5622,15 +5625,15 @@ function selfTest() {
       const curTIdx = nearestIdx(temps, r.nT);
       const curHIdx = nearestIdx(horas, r.direto.c);
 
-      $("cap-tabela").textContent = "Gramas de " + r.nomeTipo.toLowerCase() + " para " + fmt(r.direto.ing.farinha, 0) + " g de farinha no total, sem geladeira. Destaque no ponto mais próximo da sua receita (" + fmt(r.direto.c, 1) + " h efetivas · " + fmt(r.nT, 0) + " °C).";
+      $("cap-tabela").textContent = "Gramas de " + r.nomeTipo.toLowerCase() + " para " + fmt(r.direto.ing.farinha, 0) + "g de farinha no total, sem geladeira. Destaque no ponto mais próximo da sua receita (" + fmt(r.direto.c, 1) + "h de tempo efetivo · " + fmt(r.nT, 0) + "°C).";
 
       let mt = "<p class='scroll-hint'>Deslize para o lado para ver todas as temperaturas →</p><div class='scroll scroll-matrix'><table class='matrix-table'><thead><tr><th>Horas</th>";
       temps.forEach((t, ti) => {
-        mt += "<th class='num" + (ti === curTIdx ? " col-cur" : "") + "'>" + t + " °C</th>";
+        mt += "<th class='num" + (ti === curTIdx ? " col-cur" : "") + "'>" + t + "°C</th>";
       });
       mt += "</tr></thead><tbody>";
       horas.forEach((h, hi) => {
-        mt += "<tr" + (hi === curHIdx ? " class='row-cur'" : "") + "><td>" + h + " h</td>";
+        mt += "<tr" + (hi === curHIdx ? " class='row-cur'" : "") + "><td>" + h + "h</td>";
         temps.forEach((t, ti) => {
           const v = r.direto.ing.farinha * fracaoFermento(r.nI, r.nS, r.nG, tempEff(t, st.assadeira), h) * r.fator;
           mt += "<td class='num" + (ti === curTIdx ? " col-cur" : "") + "'>" + esc(fmtPeso(v, "fermento")) + "</td>";
@@ -5750,17 +5753,17 @@ function selfTest() {
 
     const totalG = mixFarinhas.reduce((acc, f) => acc + (f.g > 0 ? f.g : 0), 0);
     if (totalG <= 0) {
-      outEl.innerHTML = "<div class='callout info'><strong>Informe os gramas.</strong> Preencha pelo menos uma farinha com peso maior que 0 g para calcular o W do blend.</div>";
+      outEl.innerHTML = "<div class='callout info'><strong>Faltam os gramas:</strong> preencha ao menos uma farinha com mais de 0g para calcular o W do blend.</div>";
       return;
     }
     const wFinal = mixFarinhas.reduce((acc, f) => acc + (f.g > 0 ? f.w * f.g : 0), 0) / totalG;
     outEl.innerHTML = "<div class='res-hero-card'><div class='res-kicker'>W obtido</div>" +
       "<div class='res-val'>" + esc(fmt(wFinal, 0)) + " W</div>" +
-      "<div class='res-sub'>" + esc(classificarW(wFinal)) + " · Total " + esc(fmt(totalG, 0)) + " g</div></div>" +
+      "<div class='res-sub'>" + esc(classificarW(wFinal)) + " · Total " + esc(fmt(totalG, 0)) + "g</div></div>" +
       "<div class='res-grid'>" + mixFarinhas.map((f, idx) =>
         "<div class='res-card'><div class='res-kicker'>Farinha " + (idx + 1) + " (W " + esc(String(f.w)) + ")</div>" +
         "<div class='res-val'>" + esc(fmt((Math.max(0, f.g) / totalG) * 100, 1)) + "%</div>" +
-        "<div class='res-sub'>" + esc(fmt(Math.max(0, f.g), 0)) + " g</div></div>"
+        "<div class='res-sub'>" + esc(fmt(Math.max(0, f.g), 0)) + "g</div></div>"
       ).join("") + "</div>";
   }
 
@@ -5779,13 +5782,13 @@ function selfTest() {
     { cat: "farinha", termo: "Autólise", def: "Mistura prévia só de farinha e parte (ou toda) a água antes do sal e do fermento para hidratar proteínas e reduzir o tempo de sova." },
     { cat: "farinha", termo: "Farinha Tipo 00 / Tipo 0", def: "Classificação italiana ligada ao teor de cinzas (refino), não à força. Existem farinhas 00 fracas (W 170) e fortes (W 340)." },
     { cat: "fermentacao", termo: "Panetto (plural: panetti)", def: "Termo italiano para cada bola individual de massa já dividida e boleada para uma pizza." },
-    { cat: "fermentacao", termo: "Temperatura final da massa (DDT)", def: "Temperatura alvo ao término da sova (geralmente 22–25 °C na napoletana), controlada ajustando a temperatura da água." },
+    { cat: "fermentacao", termo: "Temperatura final da massa (DDT)", def: "Temperatura alvo ao término da sova (geralmente 22–25°C na napoletana), controlada ajustando a temperatura da água." },
     { cat: "fermentacao", termo: "Maturação vs. Fermentação", def: "Fermentação é produção de gás e ácidos pelas leveduras; maturação é quebra enzimática de amidos e proteínas que traz leveza e digestibilidade." },
-    { cat: "fermentacao", termo: "Geladeira (regra dos 10% e Q10)", def: "Em 4 °C o fermento trabalha em fração mínima da velocidade ambiente. A fórmula padrão considera 10%; o modelo Q10 ajusta pela temperatura real." },
+    { cat: "fermentacao", termo: "Geladeira (regra dos 10% e Q10)", def: "Em 4°C o fermento trabalha em fração mínima da velocidade ambiente. A fórmula padrão considera 10%; o modelo Q10 ajusta pela temperatura real." },
     { cat: "fermentacao", termo: "Fermento fresco, seco ativo e instantâneo", def: "Em peso: seco ativo equivale a 40% do fresco; instantâneo equivale a 1/3 do fresco." },
     { cat: "fermentacao", termo: "Teglia (assadeira)", def: "Pizza assada em forma/assadeira (como pizza al taglio), geralmente com maior hidratação e fermento reduzido pela regra da fórmula." },
   ];
-  const CAT_LABEL = { fases: "Fases da massa", farinha: "Farinha & Fórmula", fermentacao: "Fermentação" };
+  const CAT_LABEL = { fases: "Fases da massa", farinha: "Fórmula", fermentacao: "Fermentação" };
   let glossarioCat = "todos";
 
   function renderGlossario() {
@@ -5836,7 +5839,7 @@ function selfTest() {
   // ferramentas à parte (equivalência, misturador, glossário, ajustes).
   const REPORT_ISSUES_URL = "https://github.com/Bronza75/pizzabronz/issues/new";
   const REPORT_URL_MAX = 7500;
-  const ROTULO_MODO = { direto: "Calcular receita", inverso: "Quanto tempo falta" };
+  const ROTULO_MODO = { direto: "Receita", inverso: "Tempo" };
   const REPORT_FORA = "#painel-pessoal, #sec-equivalencia, #sec-mix, #sec-glossario, #sec-ajustes";
 
   function rotuloCampo(el) {
@@ -5868,7 +5871,7 @@ function selfTest() {
     // ainda é o da conta anterior: o relato leva o que a tela mostra.
     const painel = $("bento-stage");
     const aviso = painel && painel.querySelector(".callout");
-    if (aviso && /Complete os dados/.test(aviso.textContent)) {
+    if (aviso && /Falta um dado ou há um valor fora da faixa/.test(aviso.textContent)) {
       return "Sem receita calculada. A tela mostrou: " + aviso.textContent.trim();
     }
     return $("resumo").value || "(a página não mostrou resultado)";
@@ -5882,9 +5885,9 @@ function selfTest() {
 
     const campos = [
       "- Modo: " + modo,
-      "- Receita de partida: " + receita,
-      "- Tamanho por: " + (inputs.tamanho === "farinha" ? "Farinha" : "Panetti"),
-      "- Ajustes avançados abertos: " + (inputs.avancado ? "sim" : "não"),
+      "- Receita pronta: " + receita,
+      "- Tamanho por: " + (inputs.tamanho === "farinha" ? "Farinha" : "Bolas"),
+      "- Opções avançadas abertas: " + (inputs.avancado ? "sim" : "não"),
     ];
     document.querySelectorAll("input, select").forEach((el) => {
       if (el.type === "radio" || el.closest(REPORT_FORA) || !campoAtivo(el)) return;
@@ -6326,14 +6329,14 @@ function selfTest() {
         const wFinal = mixFarinhas.reduce((acc, f) => acc + (f.g > 0 ? f.w * f.g : 0), 0) / totalG;
         outEl.innerHTML = "<div class='res-hero-card'><div class='res-kicker'>W obtido</div>" +
           "<div class='res-val'>" + esc(fmt(wFinal, 0)) + " W</div>" +
-          "<div class='res-sub'>" + esc(classificarW(wFinal)) + " · Total " + esc(fmt(totalG, 0)) + " g</div></div>" +
+          "<div class='res-sub'>" + esc(classificarW(wFinal)) + " · Total " + esc(fmt(totalG, 0)) + "g</div></div>" +
           "<div class='res-grid'>" + mixFarinhas.map((f, i) =>
             "<div class='res-card'><div class='res-kicker'>Farinha " + (i + 1) + " (W " + esc(String(f.w)) + ")</div>" +
             "<div class='res-val'>" + esc(fmt((Math.max(0, f.g) / totalG) * 100, 1)) + "%</div>" +
-            "<div class='res-sub'>" + esc(fmt(Math.max(0, f.g), 0)) + " g</div></div>"
+            "<div class='res-sub'>" + esc(fmt(Math.max(0, f.g), 0)) + "g</div></div>"
           ).join("") + "</div>";
       } else if (outEl) {
-        outEl.innerHTML = "<div class='callout info'><strong>Informe os gramas.</strong> Preencha pelo menos uma farinha com peso maior que 0 g para calcular o W do blend.</div>";
+        outEl.innerHTML = "<div class='callout info'><strong>Faltam os gramas:</strong> preencha ao menos uma farinha com mais de 0g para calcular o W do blend.</div>";
       }
     });
     $("btn-mix-add").addEventListener("click", () => {
@@ -6466,7 +6469,7 @@ function selfTest() {
   function desenharReceitas() {
     const ul = $("lista-receitas");
     if (!receitasSalvas.length) {
-      ul.innerHTML = "<li class='receita-item'><span class='receita-notas'>Nenhuma massa salva ainda.</span></li>";
+      ul.innerHTML = "<li class='receita-item'><span class='receita-notas'>Nenhuma receita salva ainda.</span></li>";
       return;
     }
     ul.innerHTML = receitasSalvas.map((r) => {
@@ -6546,7 +6549,7 @@ function selfTest() {
       }).catch(() => {
         mostrarPessoal("off");
         $("pessoal-estado").textContent = "sem conexão";
-        $("pessoal-off-texto").textContent = "Não foi possível carregar a área pessoal. A calculadora segue disponível.";
+        $("pessoal-off-texto").textContent = "Não foi possível carregar Minhas receitas, mas a calculadora segue disponível.";
       });
     }
 
@@ -6610,7 +6613,7 @@ function selfTest() {
         if (error) throw error;
         $("receita-nome").value = "";
         $("receita-notas").value = "";
-        msgPessoal("salvar-msg", "Massa salva.");
+        msgPessoal("salvar-msg", "Receita salva.");
         await carregarReceitas();
       } catch (err) {
         msgPessoal("salvar-msg", "Não foi possível salvar esta massa.", true);
@@ -6639,7 +6642,7 @@ function selfTest() {
         const client = await obterCliente();
         const { error } = await client.from("pizza_recipes").delete().eq("id", receita.id);
         if (error) throw error;
-        msgPessoal("salvar-msg", "Massa excluída.");
+        msgPessoal("salvar-msg", "Receita excluída.");
         await carregarReceitas();
       } catch (err) {
         msgPessoal("salvar-msg", "Não foi possível excluir esta massa.", true);
@@ -6670,7 +6673,7 @@ function selfTest() {
     <div class="sheet-handle" aria-hidden="true"></div>
     <div class="sheet-head">
       <div>
-        <h2 id="sheet-title">Ajustar</h2>
+        <h2 id="sheet-title">Opções</h2>
         <span class="card-sub" id="sheet-sub"></span>
       </div>
       <button type="button" class="btn-ghost" id="btn-sheet-fechar">Pronto</button>
@@ -6685,7 +6688,7 @@ function selfTest() {
   </button>
   <button type="button" class="mobile-nav-btn" data-tab="agenda" aria-current="false">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-    <span>Agenda</span>
+    <span>Cronograma</span>
   </button>
   <button type="button" class="mobile-nav-btn" data-tab="ferramentas" aria-current="false">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="13" x2="12" y2="13"/><line x1="15" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/><line x1="15" y1="17" x2="16" y2="17"/></svg>

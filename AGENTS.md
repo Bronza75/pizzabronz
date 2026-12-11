@@ -6,7 +6,7 @@ Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o
 
 ## O que há aqui
 
-O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js` e `vercel.json` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
+O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js` e `vercel.json` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
 
 Para achar código, busque pelo nome; os números de linha mudam a cada mudança:
 
@@ -22,8 +22,9 @@ Para achar código, busque pelo nome; os números de linha mudam a cada mudança
 ## Como conferir uma mudança
 
 1. Rode `node scripts/conferir.cjs`: abre `index.html` sem tela e sai com erro se não aparecer "✓ Conferência interna OK" ou se a página der erro de JavaScript. O texto vem do `selfTest()`, que roda a cada abertura.
-2. Confira a tela em 320, 390 e 1440 px de largura.
-3. O `selfTest()` confere também os casos abaixo, calculados pelo próprio código (07/12/2026, reconferidos em 10/12/2026), não por fonte externa: servem para pegar mudança sem querer na fórmula ou nos ingredientes. Caso que falha é sinal para parar e perguntar ao Bronza, nunca para ajustar o valor esperado.
+2. Se mexeu em texto: siga o `TEXTOS.md` (um nome só para cada coisa, avisos em uma frase, nada abreviado, unidade colada ao número) e rode `node scripts/conferir-textos.cjs`, que reprova nome rejeitado pelo guia. Nome novo ou trocado entra no `TEXTOS.md` no mesmo PR.
+3. Confira a tela em 320, 390 e 1440 px de largura.
+4. O `selfTest()` confere também os casos abaixo, calculados pelo próprio código (07/12/2026, reconferidos em 10/12/2026), não por fonte externa: servem para pegar mudança sem querer na fórmula ou nos ingredientes. Caso que falha é sinal para parar e perguntar ao Bronza, nunca para ajustar o valor esperado.
 
 | Caso | Entrada | Esperado (g) |
 |---|---|---|
@@ -32,7 +33,7 @@ Para achar código, busque pelo nome; os números de linha mudam a cada mudança
 | Quatro pizzas | 4 × 250 g, 60%, sal 50 g/L, 20 °C, 8 h | farinha 613,5; água 368,1; sal 18,4; fresco 1,28; seco 0,51; instantâneo 0,43 |
 | Com geladeira | igual ao anterior, 18 °C, 24 h totais, 18 h na geladeira (regra de 10%) | fresco 1,72 |
 
-4. Se mexeu em `scripts/publicar.py`: `python3 -X utf8 scripts/publicar.py --testar`. Não publica nada.
+5. Se mexeu em `scripts/publicar.py`: `python3 -X utf8 scripts/publicar.py --testar`. Não publica nada.
 
 A área pessoal não se testa na nuvem: precisa da biblioteca do Supabase em `cdn.jsdelivr.net` (versão fixa 2.120.0), que a rede da nuvem hoje bloqueia, e de um usuário criado à mão no projeto Bronzatto. Mudança nela se diz no PR como não testada.
 
