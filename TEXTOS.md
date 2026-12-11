@@ -29,6 +29,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Folga para o que fica na tigela | Margem de sobra (+2%) | Selo: "+2% de margem". |
 | Pizza em assadeira | Assadeira (teglia) | "Teglia" só no glossário. |
 | Temperatura da água | Temperatura da água · Temperatura final da massa | DDT só no glossário e no nome de fonte citada. |
+| Descrição das paletas | A cor que está na tela | "Verde-sálvia sobre cinza claro", "Verde-folha sobre cinza claro", "Azul-aço sobre cinza claro". Muda junto se a cor mudar. |
 | Página | "Pizzabronz · calculadora de fermento para pizza" | Subtítulo: "Fermento, pesos, água e horários da sua massa." |
 
 ## Como escrever
@@ -38,10 +39,6 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 - **Unidade colada ao número.** "220g", "22°C", "8h", "30min", "50g/L". A unidade ao lado do campo editável é peça de formulário e fica separada.
 - **Sem "&".** Nome com conector perde o conector: "Aço", "Fórmula".
 - Fora deste guia: a fórmula, os números e o aviso "Conferência interna OK".
-
-## Em aberto
-
-- Descrição das paletas (cartão 23 do esboço): sem decisão. Hoje as descrições ("Papel quente, tomate assado e sálvia" e as outras) falam de cores que não estão mais na tela.
 
 ## Nomes rejeitados
 
@@ -81,4 +78,5 @@ Complete os dados|Complete os campos|Informe os gramas|Peso inválido|Fora da fa
 \bInst\.|% far\.|% int\.|\bp/ |\bun\. ⇒ por extenso
 \d (g|ml|h|min|°C)\b ⇒ unidade colada ao número [tela]
  & |&amp; ⇒ nome sem conector [tela]
+Papel quente|Folha fresca, creme|Farinha clara, grafite ⇒ a cor que está na tela
 ```
