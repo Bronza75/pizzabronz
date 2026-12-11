@@ -1,6 +1,7 @@
 # O que nunca sobe para pizzabronz.com.
 # O site é só index.html, favicon.svg, supabase-config.js e vercel.json.
 /README.md
+/TEXTOS.md
 /scripts
 /supabase
 /docs
@@ -8,3 +9,4 @@
 /.claude
 /.playwright-mcp
 *.b64
+/.github

@@ -470,6 +470,38 @@ def _env_sem_vazamento() -> dict[str, str]:
     return env
 
 
+def checar_ligacao(cwd: Path) -> str | None:
+    """Recusa se a pasta estiver ligada a outro projeto da Vercel.
+
+    Cópia de trabalho (.claude/worktrees/...) não tem o .vercel/ da principal; em
+    08/12/2026 a CLI criou ali um projeto novo com o nome da pasta. A publicação
+    agora fixa o projeto por variável de ambiente, e esta checagem barra a ligação
+    errada antes de tudo.
+    """
+    arq = cwd / ".vercel" / "project.json"
+    if not arq.is_file():
+        return None
+    try:
+        dados = json.loads(arq.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError):
+        return f"Não consegui ler {arq}. Apague o arquivo ou copie o da cópia principal."
+    if dados.get("projectId") == PROJETO_ID:
+        return None
+    nome = dados.get("projectName") or dados.get("projectId") or "desconhecido"
+    return (
+        f"Esta pasta está ligada ao projeto '{nome}' da Vercel, não ao {PROJETO}. "
+        f"Publicar daqui iria para o projeto errado. Apague {arq} "
+        "ou copie o .vercel/project.json da cópia principal e rode de novo."
+    )
+
+
+def env_publicacao() -> dict[str, str]:
+    env = _env_sem_vazamento()
+    env["VERCEL_PROJECT_ID"] = PROJETO_ID
+    env["VERCEL_ORG_ID"] = TIME_ID
+    return env
+
+
 def carregar_ultimo_deploy(caminho: Path | None, cwd: Path) -> dict[str, Any] | None:
     if caminho is not None:
         dados = json.loads(caminho.read_text(encoding="utf-8-sig"))
@@ -531,7 +563,7 @@ def publicar_vercel(cwd: Path, head: str, agente: str) -> int:
         f"agente={agente}",
     ]
     print(f"Publicando HEAD {head} em produção, agente {agente}.")
-    proc = subprocess.run(cmd, cwd=str(cwd), check=False, env=_env_sem_vazamento())
+    proc = subprocess.run(cmd, cwd=str(cwd), check=False, env=env_publicacao())
     return proc.returncode
 
 
@@ -679,6 +711,11 @@ def rodar(argv: list[str]) -> int:
     cwd = (args.cwd or repo_raiz()).resolve()
     if args.gerar_checagem is not None:
         return gerar_checagem(args, cwd)
+
+    ligacao = checar_ligacao(cwd)
+    if ligacao:
+        print("RECUSA: " + ligacao)
+        return EXIT_USO
 
     mensagens: list[str] = []
     try:
@@ -894,6 +931,34 @@ def rodar_testes() -> int:
         print(f"[{'ok' if ok2 else 'FALHOU'}] com --sem-pc e deploy antigo, passaria (saiu {codigo2}, esperado {EXIT_OK})")
         if not ok2:
             falhas += 1
+
+    # Pasta ligada a outro projeto da Vercel: para antes de tudo, mesmo com --forcar.
+    for titulo, proj_id, esperado in (
+        ("recusa pasta ligada a outro projeto da Vercel, mesmo com --forcar", "prj_outro", EXIT_USO),
+        ("passa com a pasta ligada ao projeto pizzabronz", PROJETO_ID, EXIT_OK),
+    ):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / ".vercel").mkdir()
+            _escrever(
+                base / ".vercel" / "project.json",
+                json.dumps({"projectId": proj_id, "orgId": TIME_ID, "projectName": "x"}),
+            )
+            deploy = base / "deploy.json"
+            _escrever(deploy, json.dumps(deploy_antigo))
+            codigo = rodar(
+                ["--so-checar", "--sem-pc", "--ultimo-deploy", str(deploy), "--head", head,
+                 "--agente", "Grok", "--cwd", str(base), "--forcar", "--ok-bronza", "teste"]
+            )
+            ok = codigo == esperado
+            print(f"[{'ok' if ok else 'FALHOU'}] {titulo} (saiu {codigo}, esperado {esperado})")
+            if not ok:
+                falhas += 1
+    if env_publicacao().get("VERCEL_PROJECT_ID") != PROJETO_ID:
+        print("[FALHOU] a publicação não fixa o projeto pizzabronz")
+        falhas += 1
+    else:
+        print("[ok] a publicação fixa o projeto pizzabronz por variável de ambiente")
 
     if falhas:
         print(f"Testes com falha: {falhas}")
