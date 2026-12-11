@@ -8,7 +8,9 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 
 | O quê | Nome | Observação |
 |---|---|---|
-| Os dois modos do app | **Receita** e **Tempo** | Sempre ditos como modos: "modo Receita", "modo Tempo". O seletor do topo leva o rótulo "Modo". |
+| Os dois modos do app | **Receita** e **Tempo** | Sempre ditos como modos: "modo Receita", "modo Tempo". O seletor do topo leva o rótulo "Modo". No modo Tempo a primeira pergunta é "Quando sai a primeira pizza?"; a conta de quem já pôs o fermento se chama "Já misturei a massa" e fica dentro do modo Tempo. |
+| As duas colunas do computador | Você marca · O app calcula | Numeradas 1 e 2. |
+| Faixa da data no modo Tempo | Asse a primeira · Trocar data | |
 | Abas do celular | Receita · Cronograma · Ferramentas · Ajustes | A seção do cronograma se chama só "Cronograma". |
 | Painel de opções extras | Opções avançadas | No botão do topo, "Opções". |
 | Receita guardada na conta | Minhas receitas | "Salvar esta receita", "Receita salva.", "Nome da receita". "Massa" fica para a massa de verdade. |

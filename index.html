@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pizzabronz · calculadora de fermento para pizza</title>
-<meta name="description" content="Pizzabronz, calculadora de fermento para pizza em dois modos: Receita (fermento, pesos e água) e Tempo (quanto falta para a massa ficar pronta), com cronograma por leva.">
+<meta name="description" content="Pizzabronz, calculadora de fermento para pizza em dois modos: Receita (fermento, pesos e água) e Tempo (a hora da primeira pizza e o plano até lá), com cronograma por leva.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <script>
@@ -3315,6 +3315,49 @@ h1 { font-weight: 700; }
   .workbench { display: block; }
   .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-bottom: 1rem; }
 }
+
+/* Modo Tempo: a pergunta da data vem antes de tudo e depois fica presa no topo */
+.barra-data { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.9rem; background: var(--ink); color: var(--bg); border-radius: var(--radius); padding: 0.65rem 1rem; margin-bottom: 1rem; }
+.barra-data-rot { font-size: 0.9rem; }
+.barra-data strong { font-size: 1.25rem; }
+.barra-data button { margin-left: auto; min-height: 40px; padding: 0.35rem 0.8rem; border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.barra-data button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.link-inline { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.nota-ja-misturei { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.pergunta-data { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 1rem; background: color-mix(in srgb, var(--bg) 30%, transparent); }
+.pergunta-data[hidden] { display: none !important; }
+.pergunta-data-caixa { width: min(460px, 100%); background: var(--card); color: var(--ink); border-radius: 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22); padding: 1.75rem 1.75rem 1.4rem; text-align: center; }
+.pergunta-data-caixa h2 { margin: 0 0 0.4rem; font-size: 1.55rem; line-height: 1.15; }
+.pergunta-data-caixa > p { margin: 0 0 1.1rem; color: var(--ink-soft); }
+.pergunta-data-campos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 1rem; }
+.pergunta-data-campos label { display: flex; flex-direction: column; gap: 0.25rem; text-align: left; font-size: 0.85rem; color: var(--ink-soft); }
+.pergunta-data-campos input { min-height: 48px; padding: 0.5rem 0.7rem; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 1.2rem; }
+.pergunta-data-campos input:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 1px; }
+.pergunta-data-erro { margin: 0 0 0.8rem; color: var(--warn); font-size: 0.9rem; }
+.pergunta-data-ok { min-width: 10rem; min-height: 46px; justify-content: center; }
+.pergunta-data-sair { display: block; margin: 0.9rem auto 0; font-size: 0.9rem; min-height: 32px; }
+.page { transition: filter 0.25s ease, opacity 0.25s ease; }
+html.pedindo-data .page, html.pedindo-data .mobile-nav { filter: blur(6px); opacity: 0.5; pointer-events: none; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .page { transition: none; } }
+@media (max-width: 720px) { .barra-data { display: none !important; } }
+@media print { .barra-data, .pergunta-data, .nota-ja-misturei { display: none !important; } }
+
+/* Computador: o que você marca à esquerda, o que o app calcula à direita */
+.col-rotulo { display: none; }
+@media (min-width: 981px) {
+  .col-rotulo { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .col-rotulo-n { display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; font-size: 0.75rem; letter-spacing: 0; }
+  .col-rotulo-marca { color: var(--ink); }
+  .col-rotulo-marca .col-rotulo-n { background: var(--ink); color: var(--bg); }
+  .col-rotulo-calc { color: var(--accent); }
+  .col-rotulo-calc .col-rotulo-n { background: var(--accent); color: #fff; }
+  #card-essencial #campo-n .stepper, #card-essencial #campo-peso .stepper, #card-essencial #campo-idro .stepper { border: 2px solid var(--ink); min-height: 50px; }
+  #card-essencial #campo-n .stepper-val input, #card-essencial #campo-peso .stepper-val input, #card-essencial #campo-idro .stepper-val input { font-size: 1.35rem; font-weight: 700; }
+  #sec-direto, #sec-inverso, html[data-vista="tempo"] #sec-hora { background: var(--accent-soft); border-color: var(--accent-line); }
+  html[data-vista="tempo"] .col-rotulo-calc { order: -3; }
+  html[data-vista="tempo"] #sec-hora { order: -2; }
+  html[data-vista="tempo"] #nota-ja-misturei { order: -1; }
+}
 </style>
 </head>
 <body>
@@ -3343,8 +3386,12 @@ h1 { font-weight: 700; }
       </button>
       <div class="segmented seg-modos" role="radiogroup" aria-label="Dois modos do app: Receita e Tempo">
         <span class="seg-cap" aria-hidden="true">Modo</span>
-        <label title="Modo Receita: quanto fermento e quanto de cada ingrediente"><input type="radio" name="modo" value="direto" checked> Receita</label>
-        <label title="Modo Tempo: quanto falta para a massa ficar pronta"><input type="radio" name="modo" value="inverso"> Tempo</label>
+        <label title="Modo Receita: quanto fermento e quanto de cada ingrediente"><input type="radio" name="vista" value="receita" checked> Receita</label>
+        <label title="Modo Tempo: diga quando sai a primeira pizza e o app monta o resto"><input type="radio" name="vista" value="tempo"> Tempo</label>
+      </div>
+      <div hidden>
+        <input type="radio" name="modo" value="direto" checked aria-label="Cálculo pela receita">
+        <input type="radio" name="modo" value="inverso" aria-label="Já misturei a massa">
       </div>
     </div>
   </header>
@@ -3355,6 +3402,12 @@ h1 { font-weight: 700; }
 
   <section id="proximo-passo" class="proximo-passo" aria-live="polite" hidden></section>
 
+  <div id="barra-data" class="barra-data" hidden>
+    <span class="barra-data-rot">Asse a primeira</span>
+    <strong id="barra-data-txt"></strong>
+    <button type="button" id="btn-trocar-data">Trocar data</button>
+  </div>
+
   <section id="bento-stage" class="bento-stage" aria-label="Calculadora compacta"></section>
   <div id="inv-banner" class="inv-banner" hidden>
     <span>Modo <strong>Tempo</strong> ativo</span>
@@ -3363,6 +3416,7 @@ h1 { font-weight: 700; }
   <div class="workbench">
     <!-- COLUNA ESQUERDA: CONTROLES -->
     <aside class="col-inputs">
+      <p class="col-rotulo col-rotulo-marca"><span class="col-rotulo-n" aria-hidden="true">1</span>Você marca</p>
       <section class="card" id="card-essencial">
         <div class="card-head">
           <div class="card-title-group">
@@ -3479,7 +3533,7 @@ h1 { font-weight: 700; }
             <p class="field-help" id="help-decorridas" hidden></p>
             <span class="hint" id="hint-decorridas"></span>
           </div>
-          <div class="field">
+          <div class="field" id="campo-idro">
             <div class="field-head">
               <label class="field-label" for="idro">Hidratação</label>
               <button type="button" class="help-btn" data-help="idro" aria-label="Ajuda sobre hidratação" aria-expanded="false">?</button>
@@ -3707,6 +3761,7 @@ h1 { font-weight: 700; }
 
     <!-- COLUNA DIREITA: BANCADA DE RESULTADOS -->
     <main class="col-outputs">
+      <p class="col-rotulo col-rotulo-calc"><span class="col-rotulo-n" aria-hidden="true">2</span>O app calcula</p>
       <!-- RECEITA DIRETA -->
       <section class="card" id="sec-direto">
         <div class="card-head">
@@ -3727,8 +3782,8 @@ h1 { font-weight: 700; }
       <section class="card" id="sec-inverso" hidden>
         <div class="card-head">
           <div class="card-title-group">
-            <h2>Modo Tempo: quanto falta</h2>
-            <span class="card-sub">Tempo de fermentação calculado a partir do fermento já usado na massa.</span>
+            <h2>Já misturei a massa: quanto falta</h2>
+            <span class="card-sub">Tempo de fermentação calculado a partir do fermento já usado na massa. <button type="button" class="link-inline" id="btn-voltar-data">Ainda não misturei</button></span>
           </div>
           <button type="button" class="btn-prim" id="btn-copiar-inv">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -3792,6 +3847,7 @@ h1 { font-weight: 700; }
           <div id="out-hm"></div>
         </div>
       </details>
+      <p class="nota-ja-misturei" id="nota-ja-misturei" hidden>Já misturou a massa e quer saber quanto falta? <button type="button" class="link-inline" id="btn-ja-misturei">Já misturei a massa</button></p>
 
       <!-- CRONOGRAMA DE TRÁS PARA A FRENTE -->
       <details class="card acc-card" id="sec-cronograma" data-tab="agenda">
@@ -4138,10 +4194,10 @@ h1 { font-weight: 700; }
         <p class="eq">c = T − 0,9 · F</p>
         <p>Fração de fermento fresco sobre a farinha, com <em>i</em> a hidratação em %, <em>s</em> o sal e <em>g</em> a gordura em g por litro de água, <em>TA</em> a temperatura em °C:</p>
         <p class="eq">h = 2250 · (1 + s/200) · (1 + g/300) / ((4,2·i − 80 − 0,0305·i²) · TA<sup>2,5</sup> · c<sup>1,2</sup>)</p>
-        <p>Fermento fresco em gramas é a farinha vezes <em>h</em>. O modo Tempo resolve a mesma equação para <em>c</em>. Com a temperatura real da geladeira ligada nas opções avançadas, o 0,9 da primeira linha vira 1 menos o fator da geladeira, e nada mais muda.</p>
+        <p>Fermento fresco em gramas é a farinha vezes <em>h</em>. A conta do "Já misturei a massa", no modo Tempo, resolve a mesma equação para <em>c</em>. Com a temperatura real da geladeira ligada nas opções avançadas, o 0,9 da primeira linha vira 1 menos o fator da geladeira, e nada mais muda.</p>
         <ul class="notas">
           <li><strong>Bolas e peso:</strong> a massa total (número vezes peso) vira farinha, nos dois modos: <code>Farinha = 100000 · massa ÷ (i·(s+g) + 1000·(i+100))</code>.</li>
-          <li><strong>Modo Tempo:</strong> a farinha pode vir das bolas e do peso, pela mesma conta, ou ser informada. O tempo sai do fermento já usado sobre essa farinha.</li>
+          <li><strong>Já misturei a massa:</strong> a farinha pode vir das bolas e do peso, pela mesma conta, ou ser informada. O tempo sai do fermento já usado sobre essa farinha.</li>
           <li><strong>Fermento seco ativo e instantâneo:</strong> convenção deste app. Seco ativo = 40% e instantâneo = 1/3 do fresco.</li>
         </ul>
 
@@ -4843,6 +4899,7 @@ function selfTest() {
 
   function syncForm() {
     document.querySelector("input[name=modo][value=" + state.modo + "]").checked = true;
+    document.querySelector("input[name=vista][value=" + vistaAtual() + "]").checked = true;
     document.querySelector("input[name=tamanho][value=" + state.tamanho + "]").checked = true;
     document.querySelector("input[name=sgBase][value=" + state.sgBase + "]").checked = true;
     document.querySelector("input[name=sgUnid][value=" + state.sgUnid + "]").checked = true;
@@ -5752,7 +5809,7 @@ function selfTest() {
       if (r.lev > 1) {
         h += "<div class='sheet-inline-box'>" + sheetStepper("levas", "Número de levas", "×", 1, 20, "numeric") + "</div>";
       }
-      h += sheetSwitch("modoInverso", "Modo Tempo (quanto falta)", "Descobre quantas horas faltam pelo fermento já colocado.", state.modo === "inverso");
+      h += sheetSwitch("modoInverso", "Já misturei a massa (quanto falta)", "Descobre quantas horas faltam pelo fermento já colocado.", state.modo === "inverso");
       body.innerHTML = h;
     }
   }
@@ -6071,6 +6128,7 @@ function selfTest() {
     renderHoraMarcada(r);
     ultimoPlano = r.plano && r.plano.ok ? { p: r.plano, nF: r.nF, nDepois: r.nDepois } : null;
     renderProximoPasso();
+    renderVista();
     guardarMassa();
 
     // Temperatura da água (DDT)
@@ -6567,7 +6625,7 @@ function selfTest() {
     const MAX_BY_KEY = { n: 100, peso: 2000, farinhaTotal: 25000, farinhaInv: 25000, fermentoInv: 5000, decorridas: 96, depois: 48, ddt: 40, tFarinha: 45, atrito: 30 };
     document.querySelectorAll("input, select, textarea").forEach((el) => {
       if (el.closest("#painel-pessoal") || el.closest("#sec-mix") || el.closest("#sec-glossario") || el.closest("#bento-sheet-overlay") || el.closest("#sec-ajustes") || el.closest("#sec-hora")) return;
-      if (el.name === "sgBase" || el.name === "sgUnid") return;
+      if (el.name === "sgBase" || el.name === "sgUnid" || el.name === "vista" || el.closest("#pergunta-data")) return;
       el.addEventListener("input", () => {
         const k = el.dataset.key;
         if (k) {
@@ -6696,6 +6754,7 @@ function selfTest() {
     if ($("btn-voltar-direto")) {
       $("btn-voltar-direto").addEventListener("click", () => {
         state.modo = "direto";
+        vista = "receita";
         syncForm();
         render();
       });
@@ -7028,7 +7087,7 @@ function selfTest() {
         assadeira: state.assadeira, gelReal: state.gelReal, avancado: state.avancado,
         doisTamanhos: state.doisTamanhos, sobra2: state.sobra2 };
       CAMPOS_TEXTO.forEach((k) => { inputs[k] = state[k]; });
-      localStorage.setItem(CHAVE_MASSA, JSON.stringify({ v: 1, inputs, planoEscolhido }));
+      localStorage.setItem(CHAVE_MASSA, JSON.stringify({ v: 1, inputs, planoEscolhido, vista }));
     } catch (e) { /* sem armazenamento: o app segue sem guardar */ }
   }
   function recuperarMassa() {
@@ -7036,6 +7095,7 @@ function selfTest() {
     try { dados = JSON.parse(localStorage.getItem(CHAVE_MASSA) || "null"); } catch (e) { dados = null; }
     if (dados && dados.v === 1 && dados.inputs) {
       planoEscolhido = Boolean(dados.planoEscolhido);
+      if (dados.vista === "tempo") vista = "tempo";
       aplicarReceita(dados.inputs);
     }
     podeGuardar = true;
@@ -7257,6 +7317,134 @@ function selfTest() {
     });
   }
 
+  // Os dois modos da tela. Receita: a pessoa marca bolas, peso e hidratação e o app calcula.
+  // Tempo: a primeira pergunta é quando sai a primeira pizza; o resto vem depois.
+  // A conta de quem já misturou a massa (state.modo "inverso") faz parte do modo Tempo.
+  let vista = "receita";
+  let focoAntesDaPergunta = null;
+  function vistaAtual() { return state.modo === "inverso" ? "tempo" : vista; }
+  function pizzaMarcadaMs() {
+    const iso = brParaIso(state.dataPizza), hora = String(state.horaPizza || "");
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso), h = /^(\d{1,2}):(\d{2})/.exec(hora);
+    if (!m || !h) return NaN;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(h[1]), Number(h[2]));
+  }
+  function precisaPerguntarData() {
+    if (!planoEscolhido) return true;
+    const ms = pizzaMarcadaMs();
+    if (isNaN(ms)) return true;
+    return ms < agoraLocalMs() - 12 * 3600000;
+  }
+  function agoraLocalMs() {
+    const agora = new Date();
+    return Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate(), agora.getHours(), agora.getMinutes());
+  }
+  function renderVista() {
+    const v = vistaAtual();
+    document.documentElement.dataset.vista = v;
+    const radio = document.querySelector("input[name=vista][value=" + v + "]");
+    if (radio && !radio.checked) radio.checked = true;
+    const ms = pizzaMarcadaMs();
+    const mostraData = v === "tempo" && state.modo !== "inverso" && planoEscolhido && !isNaN(ms);
+    $("barra-data").hidden = !mostraData;
+    if (mostraData) $("barra-data-txt").textContent = fmtMoment(ms);
+    $("nota-ja-misturei").hidden = !(v === "tempo" && state.modo !== "inverso");
+  }
+  function abrirPerguntaData() {
+    focoAntesDaPergunta = document.activeElement;
+    const passou = isNaN(pizzaMarcadaMs()) || pizzaMarcadaMs() < agoraLocalMs();
+    if (passou) {
+      const amanha = new Date(Date.now() + 86400000);
+      $("pdData").value = amanha.getFullYear() + "-" + String(amanha.getMonth() + 1).padStart(2, "0") + "-" + String(amanha.getDate()).padStart(2, "0");
+    } else {
+      $("pdData").value = brParaIso(state.dataPizza) || "";
+    }
+    $("pdHora").value = state.horaPizza || "";
+    $("pergunta-data-erro").hidden = true;
+    $("pergunta-data").hidden = false;
+    document.documentElement.classList.add("pedindo-data");
+    document.querySelectorAll(".page, .mobile-nav").forEach((el) => el.setAttribute("inert", ""));
+    $("pdData").focus();
+  }
+  function fecharPerguntaData() {
+    $("pergunta-data").hidden = true;
+    document.documentElement.classList.remove("pedindo-data");
+    document.querySelectorAll(".page, .mobile-nav").forEach((el) => el.removeAttribute("inert"));
+    if (focoAntesDaPergunta && document.contains(focoAntesDaPergunta)) focoAntesDaPergunta.focus();
+  }
+  function abrirCartoesDoTempo() {
+    if ($("sec-hora")) $("sec-hora").open = true;
+    if ($("sec-cronograma")) $("sec-cronograma").open = true;
+  }
+  function irParaReceita() {
+    vista = "receita";
+    state.modo = "direto";
+    syncForm();
+    render();
+  }
+  function vistaBind() {
+    document.querySelectorAll("input[name=vista]").forEach((el) => {
+      el.addEventListener("change", () => {
+        if (!el.checked) return;
+        if (el.value === "receita") { irParaReceita(); return; }
+        vista = "tempo";
+        abrirCartoesDoTempo();
+        syncForm();
+        render();
+        if (precisaPerguntarData()) abrirPerguntaData();
+      });
+    });
+    $("pergunta-data-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = $("pdData").value, h = $("pdHora").value;
+      const erro = $("pergunta-data-erro");
+      if (!d || !h) { erro.textContent = "Falta um dado: preencha a data e a hora."; erro.hidden = false; (d ? $("pdHora") : $("pdData")).focus(); return; }
+      const [ay, am, ad] = d.split("-").map(Number), [hh, mm] = h.split(":").map(Number);
+      if (Date.UTC(ay, am - 1, ad, hh, mm) < agoraLocalMs()) { erro.textContent = "Essa hora já passou: escolha uma data e hora à frente."; erro.hidden = false; $("pdData").focus(); return; }
+      $("dataPizza").value = d;
+      $("horaPizza").value = h;
+      $("dataPizza").dispatchEvent(new Event("input", { bubbles: true }));
+      $("horaPizza").dispatchEvent(new Event("input", { bubbles: true }));
+      vista = "tempo";
+      state.modo = "direto";
+      abrirCartoesDoTempo();
+      focoAntesDaPergunta = $("btn-trocar-data");
+      syncForm();
+      render();
+      fecharPerguntaData();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
+    $("btn-so-receita").addEventListener("click", () => { fecharPerguntaData(); irParaReceita(); });
+    $("pergunta-data").addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); fecharPerguntaData(); irParaReceita(); return; }
+      if (e.key !== "Tab") return;
+      const foco = [...$("pergunta-data").querySelectorAll("input, button")];
+      const i = foco.indexOf(document.activeElement);
+      if (e.shiftKey && i === 0) { e.preventDefault(); foco[foco.length - 1].focus(); }
+      else if (!e.shiftKey && i === foco.length - 1) { e.preventDefault(); foco[0].focus(); }
+    });
+    $("btn-trocar-data").addEventListener("click", abrirPerguntaData);
+    $("btn-ja-misturei").addEventListener("click", () => {
+      vista = "tempo";
+      state.modo = "inverso";
+      syncForm();
+      render();
+      $("sec-inverso").scrollIntoView({ block: "start" });
+    });
+    $("btn-voltar-data").addEventListener("click", () => {
+      vista = "tempo";
+      state.modo = "direto";
+      abrirCartoesDoTempo();
+      syncForm();
+      render();
+    });
+    renderVista();
+    if (vistaAtual() === "tempo" && state.modo !== "inverso") {
+      abrirCartoesDoTempo();
+      if (window.innerWidth > 720 && precisaPerguntarData()) abrirPerguntaData();
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     loadPrefs();
     aplicarAparencia();
@@ -7270,6 +7458,7 @@ function selfTest() {
     renderGlossario();
     bind();
     hmBind();
+    vistaBind();
     iniciarAreaPessoal();
     const t = selfTest();
     const stEl = $("selftest");
@@ -7291,6 +7480,20 @@ function selfTest() {
     <div id="sheet-body" class="sheet-body"></div>
   </div>
 </div>
+<div id="pergunta-data" class="pergunta-data" role="dialog" aria-modal="true" aria-labelledby="pergunta-data-titulo" hidden>
+  <form class="pergunta-data-caixa" id="pergunta-data-form" novalidate>
+    <h2 id="pergunta-data-titulo">Quando sai a primeira pizza?</h2>
+    <p>A data e a hora em que a primeira bola vai ao forno. O resto o app monta a partir daqui.</p>
+    <div class="pergunta-data-campos">
+      <label><span>Data</span><input type="date" id="pdData" required></label>
+      <label><span>Hora</span><input type="time" id="pdHora" required></label>
+    </div>
+    <p class="pergunta-data-erro" id="pergunta-data-erro" role="alert" hidden>Falta um dado: preencha a data e a hora.</p>
+    <button type="submit" class="btn-prim pergunta-data-ok">Continuar</button>
+    <button type="button" class="link-inline pergunta-data-sair" id="btn-so-receita">Só quero a receita, sem data</button>
+  </form>
+</div>
+
 <nav class="mobile-nav" aria-label="Abas principais">
   <button type="button" class="mobile-nav-btn" data-tab="receita" aria-current="true">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 20h18L12 2z"/><circle cx="12" cy="13" r="1.5"/><circle cx="9.5" cy="16.5" r="1"/><circle cx="14.5" cy="16.5" r="1"/></svg>
