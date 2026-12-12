@@ -18,14 +18,15 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Bola de massa | Bolas | "Bolas (panetti)" só no rótulo principal; "panetto" e "panetti" só no glossário. |
 | Dois tamanhos de bola | Peso 1 · Peso 2 | "Bolas do peso 2", "Peso 2". |
 | Gordura | Gordura (azeite) | No cartão pequeno do celular, só "Gordura". "Sem gordura (0)" fica. |
-| Tipos de fermento | Fresco · Seco ativo · Instantâneo | Nunca "Seco" sozinho. A explicação da conversão pode dizer uma vez "biológico fresco" e "seco instantâneo". |
+| Tipos de fermento | Fresco · Seco ativo · Instantâneo | Nunca "Seco" sozinho. A explicação da conversão pode dizer uma vez "biológico fresco" e "seco instantâneo". A ajuda diz "O fermento seco de pacotinho do mercado é o Instantâneo." |
 | Farinha nos dois modos | Farinha total | "Farinha calculada" fica para o número que a conta devolve. |
 | Temperatura fora da geladeira | Ambiente, temperatura ambiente | Sem "sala" nem "TA" na tela; TA só como letra da equação. |
 | Horas que contam para o fermento | Tempo efetivo | "8h de tempo efetivo". O código continua chamando de `horasEfetivas`. "Horas equivalentes" só em citação de fonte. |
 | Tempo total | Tempo total | "Tempo total que você quer (opcional)" no modo Tempo. |
 | Geladeira pela temperatura real | Temperatura real da geladeira | Selo curto: "Geladeira real". "Modelo Q10 próprio". |
 | Depois da geladeira | Descanso final | |
-| Etapas do cronograma | Misture · Leve à geladeira · Tire e divida a frio · Divida e boleie · Asse a primeira | Iguais no cronograma e no resumo de copiar. "Divida e boleie" é a etapa sem geladeira. |
+| Etapas do cronograma | Misture · Leve à geladeira · Tire e divida a frio · Divida e boleie · Ligue o forno · Asse a primeira | Iguais no cronograma e no resumo de copiar. "Divida e boleie" é a etapa sem geladeira. "Ligue o forno" fica 1h antes da primeira pizza. Cada etapa traz embaixo o como fazer, tirado da ficha da massa do Bronza. |
+| Fermento abaixo de 1g | Menos de 1g de fermento | Aviso: "dissolva 1g em 100ml da água da receita e use Xml dessa mistura." |
 | Divisão da massa | Leva | |
 | O dia de fazer pizza | Dia de pizza | |
 | Folga para o que fica na tigela | Margem de sobra (+2%) | Selo: "+2% de margem". |
