@@ -17,11 +17,12 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Receitas de partida | Receitas prontas | "Da receita" na preferência de fermento. |
 | Bola de massa | Bolas | "Bolas (panetti)" só no rótulo principal; "panetto" e "panetti" só no glossário. |
 | Dois tamanhos de bola | Peso 1 · Peso 2 | "Bolas do peso 2", "Peso 2". |
-| Gordura | Gordura (azeite) | No cartão pequeno do celular, só "Gordura". "Sem gordura (0)" fica. |
+| Gordura | Gordura (azeite) | Igual em toda a página, também no cartão pequeno do celular (decidido em 12/12/2026, em vez de "Azeite"). "Sem gordura (0)" fica. |
+| Farinha com integral | Xg branca e Yg integral | No cartão da farinha, no resumo e na impressão: "502g branca e 26g integral". |
 | Tipos de fermento | Fresco · Seco ativo · Instantâneo | Nunca "Seco" sozinho. A explicação da conversão pode dizer uma vez "biológico fresco" e "seco instantâneo". A ajuda diz "O fermento seco de pacotinho do mercado é o Instantâneo." |
 | Farinha nos dois modos | Farinha total | "Farinha calculada" fica para o número que a conta devolve. |
 | Temperatura fora da geladeira | Ambiente, temperatura ambiente | Sem "sala" nem "TA" na tela; TA só como letra da equação. |
-| Horas que contam para o fermento | Tempo efetivo | "8h de tempo efetivo". O código continua chamando de `horasEfetivas`. "Horas equivalentes" só em citação de fonte. |
+| Horas que contam para o fermento | Tempo efetivo | "8h de tempo efetivo". O código continua chamando de `horasEfetivas`. "Horas equivalentes" só em citação de fonte. Desde 12/12/2026 aparece só nos detalhes da receita, nas ferramentas e na fórmula; sai do cronograma, dos cartões e do resumo. |
 | Tempo total | Tempo total | "Tempo total que você quer (opcional)" no modo Tempo. |
 | Geladeira pela temperatura real | Temperatura real da geladeira | Selo curto: "Geladeira real". "Modelo Q10 próprio". |
 | Depois da geladeira | Descanso final | |
@@ -34,6 +35,11 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Temperatura da água | Temperatura da água · Temperatura final da massa | DDT só no glossário e no nome de fonte citada. |
 | Descrição das paletas | A cor que está na tela | "Verde-sálvia sobre cinza claro", "Verde-folha sobre cinza claro", "Azul-aço sobre cinza claro". Muda junto se a cor mudar. |
 | Pizza com hora certa | Tenho hora marcada | Cartão da aba Cronograma. As três opções: No dia · De véspera · Longa; a sugerida leva o selo "indicada". |
+| Geladeira marcada na hora marcada | Horas de geladeira | Tanto faz · Sem geladeira · 24h · 48h · 72h. Ao lado, "Temperatura ambiente". A opção que não serve diz "Você marcou sem geladeira." ou "Não é a geladeira que você marcou." |
+| Plano escolhido na hora marcada | Em uso | Botão "Esta receita está em uso"; aviso "Em uso: Longa, começando ...". |
+| Receitas prontas | Em casa (4 pizzas) · Bronza padrão · Napolitana · Clássica | Cada uma com uma linha de descrição abaixo dos números. |
+| Folha para imprimir | Imprimir | Botão ao lado de "Copiar resumo"; a impressão sai só a receita, numa página. |
+| Relato de erro | Copiar relato · Copiar relato de problema | Sem link para o GitHub na tela; o selo "Conferência interna OK" só aparece quando a conferência falha. |
 | Limite de cada opção | Último horário para começar | |
 | Horas de mexer na massa | Mexer na massa das 7h às 23h | Guardado no aparelho, como a Hora livre. |
 | Horário fixo da pessoa | Hora livre | Botão "Na minha hora livre (20h)". |
@@ -43,6 +49,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 
 - **Avisos em uma frase só.** O que falta ou está fora, dois-pontos, o que fazer: "Falta um dado: preencha ...". Avisos que orientam o preparo (água fria ou quente, "Limite da fórmula", horários que não fecham) mudam só com o sim do Bronza.
 - **Nada abreviado.** Fica só unidade e sigla: g, ml, h, min, °C, %, W, Q10. Onde não cabe, palavra mais curta, não abreviação.
+- **Horas sem casas decimais.** "2h", "5h30", "45min"; nunca "2,00h" nem "2,0h". Número decimal sempre com vírgula, também dentro dos campos ("42,6").
 - **Unidade colada ao número.** "220g", "22°C", "8h", "30min", "50g/L". A unidade ao lado do campo editável é peça de formulário e fica separada.
 - **Sem "&".** Nome com conector perde o conector: "Aço", "Fórmula".
 - Fora deste guia: a fórmula, os números e o aviso "Conferência interna OK".
@@ -86,4 +93,7 @@ Complete os dados|Complete os campos|Informe os gramas|Peso inválido|Fora da fa
 \d (g|ml|h|min|°C)\b ⇒ unidade colada ao número [tela]
  & |&amp; ⇒ nome sem conector [tela]
 Papel quente|Folha fresca, creme|Farinha clara, grafite ⇒ a cor que está na tela
+\d+,\d+h\b ⇒ horas sem casas decimais (2h, 5h30) [tela]
+>Gordura< ⇒ Gordura (azeite)
+Reportar no GitHub ⇒ Copiar relato
 ```

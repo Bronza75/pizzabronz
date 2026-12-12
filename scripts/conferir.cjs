@@ -14,7 +14,7 @@ const errosJs = [];
 aba.on("pageerror", (e) => errosJs.push(e.message));
 await aba.goto(pagina);
 const el = aba.locator("#selftest");
-await el.waitFor();
+await el.waitFor({ state: "attached" }); // o selo fica escondido quando a conferência passa
 await aba.waitForFunction(() => document.getElementById("selftest").textContent.trim() !== "");
 const texto = (await el.textContent()).trim();
 await navegador.close();
