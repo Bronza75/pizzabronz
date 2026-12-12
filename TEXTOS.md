@@ -37,7 +37,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Pizza com hora certa | Tenho hora marcada | Cartão da aba Cronograma. As três opções: No dia · De véspera · Longa; a sugerida leva o selo "indicada". |
 | Geladeira marcada na hora marcada | Horas de geladeira | Tanto faz · Sem geladeira · 24h · 48h · 72h. Ao lado, "Temperatura ambiente". A opção que não serve diz "Você marcou sem geladeira." ou "Não é a geladeira que você marcou." |
 | Plano escolhido na hora marcada | Em uso | Botão "Esta receita está em uso"; aviso "Em uso: Longa, começando ...". |
-| Receitas prontas | Em casa (4 pizzas) · Bronza padrão · Napolitana · Clássica | Cada uma com uma linha de descrição abaixo dos números. |
+| Receitas prontas | Em casa (4 pizzas) · Bronza padrão · Napoletana · Clássica | Cada uma com uma linha de descrição abaixo dos números. |
 | Folha para imprimir | Imprimir | Botão ao lado de "Copiar resumo"; a impressão sai só a receita, numa página. |
 | Relato de erro | Copiar relato · Copiar relato de problema | Sem link para o GitHub na tela; o selo "Conferência interna OK" só aparece quando a conferência falha. |
 | Limite de cada opção | Último horário para começar | |
