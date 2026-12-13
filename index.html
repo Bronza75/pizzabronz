@@ -2259,6 +2259,43 @@ a:hover { color: var(--accent-hover); }
   font: 700 var(--fs-xs)/1 var(--sans);
   white-space: nowrap;
 }
+.chip-arred {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0.2rem 0.65rem 0.2rem 0.3rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: 600 var(--fs-xs)/1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip-arred-sw {
+  position: relative;
+  width: 26px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background 0.15s;
+}
+.chip-arred-sw::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: left 0.15s;
+}
+.chip-arred[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.chip-arred[aria-pressed="true"] .chip-arred-sw { background: var(--accent); }
+.chip-arred[aria-pressed="true"] .chip-arred-sw::after { left: 12px; }
+@media (prefers-reduced-motion: reduce) { .chip-arred-sw, .chip-arred-sw::after { transition: none; } }
 .bento-icon-btn {
   width: 40px;
   height: 40px;
@@ -2373,7 +2410,9 @@ a:hover { color: var(--accent-hover); }
   color: var(--hero-sub);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.5rem;
 }
 
 .bento-grid-top {
@@ -3332,7 +3371,7 @@ h1 { font-weight: 700; }
 }
 @media print {
   body { background: #fff; color: #111; }
-  body::before, .preset-bar, .col-inputs, .segmented, .theme-cycle-btn, .mobile-nav, #bento-stage, #inv-banner, #bento-sheet-overlay, #btn-bancada-topo, .btn-prim, .btn-ghost, .btn-danger, details.formula-card, #sec-resumo, #sec-mix, #sec-glossario, #btn-pessoal, #painel-pessoal { display: none !important; }
+  body::before, .preset-bar, .col-inputs, .segmented, .chip-arred, .theme-cycle-btn, .mobile-nav, #bento-stage, #inv-banner, #bento-sheet-overlay, #btn-bancada-topo, .btn-prim, .btn-ghost, .btn-danger, details.formula-card, #sec-resumo, #sec-mix, #sec-glossario, #btn-pessoal, #painel-pessoal { display: none !important; }
   .workbench { display: block; }
   .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-bottom: 1rem; }
 }
@@ -3812,6 +3851,7 @@ html.pedindo-data .page, html.pedindo-data .mobile-nav { filter: blur(6px); opac
             <span class="card-sub">Porcentagens do padeiro sobre a farinha e pesos prontos para a balança.</span>
           </div>
           <div class="card-head-acoes">
+          <button type="button" class="chip-arred" id="btn-arredondar-topo" data-arredondar="1" aria-pressed="false"><span class="chip-arred-sw" aria-hidden="true"></span>Arredondar</button>
           <button type="button" class="btn-ghost" id="btn-imprimir-topo" hidden>Imprimir</button>
           <button type="button" class="btn-prim" id="btn-copiar-topo">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -4624,6 +4664,7 @@ function selfTest() {
     fermentoPadrao: "preset",
     balanca: "0.01",
     wakeLock: false,
+    arredondar: false,
   };
   let wakeSentinel = null;
   let activeSheet = "";
@@ -4644,6 +4685,7 @@ function selfTest() {
       if (["preset", "fresco", "seco", "instantaneo"].indexOf(yp) >= 0) prefs.fermentoPadrao = yp;
       const bal = localStorage.getItem("pizzabronz.balanca");
       if (["0.01", "0.1", "1"].indexOf(bal) >= 0) prefs.balanca = bal;
+      prefs.arredondar = localStorage.getItem("pizzabronz.arredondar") === "1";
       const wl = localStorage.getItem("pizzabronz.wakeLock");
       if (wl === "1" || wl === "true") prefs.wakeLock = true;
     } catch (e) {}
@@ -4673,12 +4715,13 @@ function selfTest() {
       localStorage.setItem("pizzabronz.yeastPref", prefs.fermentoPadrao);
       localStorage.setItem("pizzabronz.balanca", prefs.balanca);
       localStorage.setItem("pizzabronz.wakeLock", prefs.wakeLock ? "1" : "0");
+      localStorage.setItem("pizzabronz.arredondar", prefs.arredondar ? "1" : "0");
     } catch (e) {}
   }
 
   function fmtPeso(v, kind) {
     if (kind === "farinha" || kind === "agua") return fmt(v, 0);
-    if (kind === "sal" || kind === "gord") return fmt(v, prefs.balanca === "1" ? 0 : 1);
+    if (kind === "sal" || kind === "gord") return fmt(v, prefs.balanca === "1" || prefs.arredondar ? 0 : 1);
     if (prefs.balanca === "0.01") return fmt(v, 2);
     if (prefs.balanca === "0.1") return fmt(v, 1);
     return fmt(v, v >= 1 ? 0 : 1);
@@ -5155,6 +5198,30 @@ function selfTest() {
 
     return { fe, nI, nS, nG, nT, nL, nN, nP, nN2, nP2, nFT, nTot, nF, nInt, nFarInv, nFerInv, nDec, nTg, nDepois, nDdt, nTF, nAt, lev, fator, nomeTipo, fGel, textoGel, direto, inverso, farinhaInvCalc, massaInv, real, plano, planoReal, agua, cronOk, totalFormula };
   }
+
+  // Botão Arredondar: só muda o que a tela, o resumo e a impressão mostram; a fórmula não muda.
+  // Farinha e água de 5 em 5g quando a leva tem 500g de farinha ou mais (abaixo, de 1 em 1g),
+  // sal e gordura em grama inteira, fermento como está. Arredonda a leva; o total é a leva vezes as levas.
+  function pesosDaTela(r) {
+    const d = r.direto;
+    if (!d) return null;
+    const fInt = r.nInt > 0 ? r.nInt / 100 : 0;
+    if (!prefs.arredondar) return Object.assign({}, d, { arred: false, intG: d.ing.farinha * fInt, hid: r.nI, bolaReal: null });
+    const lev = r.lev;
+    const passo = d.ing.farinha / lev >= 500 ? 5 : 1;
+    const rp = (x) => Math.round(x / passo) * passo;
+    const far = rp(d.ing.farinha / lev) * lev;
+    const agua = rp(d.ing.agua / lev) * lev;
+    const sal = Math.round(d.ing.sal / lev) * lev;
+    const gordura = Math.round(d.ing.gordura / lev) * lev;
+    const intG = fInt > 0 ? rp((d.ing.farinha * fInt) / lev) * lev : 0;
+    const massaExata = d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura;
+    const massa = far + agua + sal + gordura;
+    const bolaReal = state.tamanho === "panetti" && !state.doisTamanhos && massaExata > 0 ? (r.nP * (d.massa / d.massaBase) * massa) / massaExata : null;
+    return Object.assign({}, d, { arred: true, ing: { farinha: far, agua, sal, gordura }, intG, hid: (agua / far) * 100, bolaReal });
+  }
+  // Hidratação como a tela mostra: a marcada, ou a real depois de arredondar.
+  function fmtHid(p, r, casas) { return p.arred ? fmt(p.hid, 1) : fmt(r.nI, casas); }
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -5704,11 +5771,12 @@ function selfTest() {
         "</div>";
     }
 
-    const d = r.direto;
+    const d = pesosDaTela(r);
     const massaTotal = d ? (d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura) : NaN;
     const footParts = [];
     if (!isNaN(massaTotal)) footParts.push("Massa: " + fmt(massaTotal, 0) + "g");
-    footParts.push("Hidratação " + fmt(r.nI, 0) + "%");
+    footParts.push("Hidratação " + (d ? fmtHid(d, r, 0) : fmt(r.nI, 0)) + "%");
+    if (d && d.bolaReal !== null && Math.round(d.bolaReal) !== Math.round(r.nP)) footParts.push("bolas de " + fmt(d.bolaReal, 0) + "g");
     if (mult) footParts.push(r.lev + " levas");
     if (st.assadeira) footParts.push("Assadeira");
 
@@ -5725,7 +5793,9 @@ function selfTest() {
       "</button>" +
       "</div></div>" +
       heroBody +
-      "<div class='bento-hero-foot'><span>" + esc(footParts.join(" · ")) + "</span></div>" +
+      "<div class='bento-hero-foot'><span>" + esc(footParts.join(" · ")) + "</span>" +
+      "<button type='button' class='chip-arred' data-arredondar='1' aria-pressed='" + (prefs.arredondar ? "true" : "false") + "'><span class='chip-arred-sw' aria-hidden='true'></span>Arredondar</button>" +
+      "</div>" +
       "</div>";
 
     let gridHtml = "";
@@ -5733,7 +5803,7 @@ function selfTest() {
       gridHtml = "<div class='callout info'><strong>Falta um dado ou há um valor fora da faixa:</strong> toque num card ou em Opções para corrigir.</div>";
     } else {
       const fSub = r.nInt > 0
-        ? fmt(d.ing.farinha * (1 - r.nInt / 100), 0) + "g branca e " + fmt(d.ing.farinha * (r.nInt / 100), 0) + "g integral"
+        ? fmt(d.ing.farinha - d.intG, 0) + "g branca e " + fmt(d.intG, 0) + "g integral"
         : (mult ? "Farinha (" + fmtPeso(d.ing.farinha / r.lev, "farinha") + "g/leva)" : "Farinha");
       const aSub = mult ? "Água (" + fmtPeso(d.ing.agua / r.lev, "agua") + "ml/leva)" : "Água (" + fmtPeso(d.ing.agua, "agua") + "ml)";
       const yeastShort = st.tipo === "fresco" ? "Fresco" : (st.tipo === "seco" ? "Seco ativo" : "Instantâneo");
@@ -5747,7 +5817,7 @@ function selfTest() {
         "<div class='bento-tile-lbl'>" + esc(fSub) + "</div>" +
         "</button>" +
         "<button type='button' class='bento-tile tile-water' data-sheet='agua'>" +
-        "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-water'></span></span><span class='bento-tile-pill'>" + esc(fmt(r.nI, 0)) + "%</span></div>" +
+        "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-water'></span></span><span class='bento-tile-pill'>" + esc(fmtHid(d, r, 0)) + "%</span></div>" +
         "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.agua, "agua")) + "g</div>" +
         "<div class='bento-tile-lbl'>" + esc(aSub) + "</div>" +
         "</button>" +
@@ -6091,15 +6161,15 @@ function selfTest() {
       if (!r.direto) {
         outD.innerHTML = "<div class='callout info'><strong>Falta um campo válido:</strong> corrija o campo com aviso logo abaixo dele para ver o resultado.</div>";
       } else {
-        const d = r.direto;
+        const d = pesosDaTela(r);
         const cel = (v, dec, ml, kind) => (kind ? fmtPeso(v, kind) : fmt(v, dec)) + "g" + (ml ? " (" + fmtPeso(v, "agua") + "ml)" : "");
         const rows = [];
         rows.push({ name: "Farinha total", dot: "dot-flour", val: d.ing.farinha, dec: 0, ml: false, pct: "100%", cls: "" });
         if (r.nInt > 0) {
-          rows.push({ name: "↳ Branca (tipo 00 ou forte)", dot: "", val: d.ing.farinha * (1 - r.nInt / 100), dec: 0, ml: false, pct: fmt(100 - r.nInt, 1) + "%", cls: "row-sub" });
-          rows.push({ name: "↳ Integral", dot: "", val: d.ing.farinha * (r.nInt / 100), dec: 0, ml: false, pct: fmt(r.nInt, 1) + "%", cls: "row-sub" });
+          rows.push({ name: "↳ Branca (tipo 00 ou forte)", dot: "", val: d.ing.farinha - d.intG, dec: 0, ml: false, pct: fmt(100 - r.nInt, 1) + "%", cls: "row-sub" });
+          rows.push({ name: "↳ Integral", dot: "", val: d.intG, dec: 0, ml: false, pct: fmt(r.nInt, 1) + "%", cls: "row-sub" });
         }
-        rows.push({ name: "Água", dot: "dot-water", val: d.ing.agua, dec: 0, ml: true, pct: fmt(r.nI, 1) + "%", cls: "" });
+        rows.push({ name: "Água", dot: "dot-water", val: d.ing.agua, dec: 0, ml: true, pct: fmtHid(d, r, 1) + "%", cls: "" });
         rows.push({ name: "Sal", dot: "dot-salt", val: d.ing.sal, dec: 1, ml: false, pct: fmt((d.ing.sal / d.ing.farinha) * 100, 2) + "%", cls: "" });
         if (d.ing.gordura > 0) {
           rows.push({ name: "Gordura (azeite)", dot: "dot-oil", val: d.ing.gordura, dec: 1, ml: false, pct: fmt((d.ing.gordura / d.ing.farinha) * 100, 2) + "%", cls: "" });
@@ -6126,6 +6196,7 @@ function selfTest() {
           ["Tempo em ambiente / geladeira", fmtHoras(d.ambiente) + " em ambiente · " + fmtHoras(r.nF) + " geladeira"],
           ["Massa total (sem fermento)", fmt(d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura, 0) + "g"],
         ];
+        if (d.bolaReal !== null && Math.round(d.bolaReal) !== Math.round(r.nP)) itens.push(["Peso de cada bola", fmt(d.bolaReal, 0) + "g"]);
         if (mult) {
           itens.push(["Massa por leva", fmt((d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura) / r.lev, 0) + "g"]);
           if (st.tamanho === "panetti") itens.push(["Bolas por leva", fmtN(r.nN / r.lev)]);
@@ -6133,8 +6204,8 @@ function selfTest() {
         if (st.tipo !== "fresco") itens.push(["Fermento fresco equivalente", fmt(d.fresco, 2) + "g"]);
 
         farinhaReceitaAtual = Math.round(d.ing.farinha);
-        const fBranca = d.ing.farinha * (1 - r.nInt / 100);
-        const fInt = d.ing.farinha * (r.nInt / 100);
+        const fBranca = d.ing.farinha - d.intG;
+        const fInt = d.intG;
         const farSubs = [];
         if (r.nInt > 0) farSubs.push("Branca " + fmt(fBranca, 0) + "g · Integral " + fmt(fInt, 0) + "g (" + fmt(r.nInt, 0) + "%)");
         if (mult) farSubs.push("Por leva (" + r.lev + "×): " + fmt(d.ing.farinha / r.lev, 0) + "g");
@@ -6149,19 +6220,19 @@ function selfTest() {
           {
             cls: "", dot: "dot-water", lbl: "Água",
             val: fmtPeso(d.ing.agua, "agua") + "g",
-            sub: fmt(d.ing.agua, 0) + "ml · " + fmt(r.nI, 1) + "%" + (mult ? " · " + fmt(d.ing.agua / r.lev, 0) + "g/leva" : ""),
+            sub: fmt(d.ing.agua, 0) + "ml · " + fmtHid(d, r, 1) + "%" + (mult ? " · " + fmt(d.ing.agua / r.lev, 0) + "g/leva" : ""),
           },
           {
             cls: "", dot: "dot-salt", lbl: "Sal",
             val: fmtPeso(d.ing.sal, "sal") + "g",
-            sub: fmt((d.ing.sal / d.ing.farinha) * 100, 2) + "% da farinha" + (mult ? " · " + fmt(d.ing.sal / r.lev, 1) + "g/leva" : ""),
+            sub: fmt((d.ing.sal / d.ing.farinha) * 100, 2) + "% da farinha" + (mult ? " · " + fmtPeso(d.ing.sal / r.lev, "sal") + "g/leva" : ""),
           },
         ];
         if (d.ing.gordura > 0) {
           mini.push({
             cls: "", dot: "dot-oil", lbl: "Gordura (azeite)",
             val: fmtPeso(d.ing.gordura, "gord") + "g",
-            sub: fmt((d.ing.gordura / d.ing.farinha) * 100, 2) + "% da farinha" + (mult ? " · " + fmt(d.ing.gordura / r.lev, 1) + "g/leva" : ""),
+            sub: fmt((d.ing.gordura / d.ing.farinha) * 100, 2) + "% da farinha" + (mult ? " · " + fmtPeso(d.ing.gordura / r.lev, "gord") + "g/leva" : ""),
           });
         }
         mini.push({
@@ -6336,20 +6407,21 @@ function selfTest() {
     let resumo = "";
     let folha = null;
     if (st.modo === "direto" && r.direto) {
-      const d = r.direto;
+      const d = pesosDaTela(r);
       const titulo = st.tamanho === "panetti"
         ? "Pizza: " + st.n + " bolas de " + st.peso + "g" + (st.doisTamanhos ? " e " + st.n2 + " bolas de " + st.peso2 + "g" : "")
         : "Pizza: massa com " + fmtPeso(d.ing.farinha, "farinha") + "g de farinha";
       const ingr = [];
-      ingr.push(["Farinha", fmt(d.ing.farinha, 0) + "g" + (r.nInt > 0 ? " (" + fmt(d.ing.farinha * (1 - r.nInt / 100), 0) + "g branca e " + fmt(d.ing.farinha * (r.nInt / 100), 0) + "g integral)" : "")]);
+      ingr.push(["Farinha", fmt(d.ing.farinha, 0) + "g" + (r.nInt > 0 ? " (" + fmt(d.ing.farinha - d.intG, 0) + "g branca e " + fmt(d.intG, 0) + "g integral)" : "")]);
       ingr.push(["Água", fmt(d.ing.agua, 0) + "ml" + (r.agua !== null ? ", a " + fmt(r.agua, 0) + "°C" : "")]);
       ingr.push(["Sal", fmtPeso(d.ing.sal, "sal") + "g"]);
       if (d.ing.gordura > 0) ingr.push(["Gordura (azeite)", fmtPeso(d.ing.gordura, "gord") + "g"]);
       ingr.push([r.nomeTipo, fmtPeso(d.fermento, "fermento") + "g"]);
       const notas = [];
       if (d.fermento > 0 && d.fermento < 1) notas.push("Menos de 1g de fermento: dissolva 1g em 100ml da água da receita e use " + Math.max(1, Math.round(d.fermento * 100)) + "ml dessa mistura.");
-      if (mult) notas.push("Em " + r.lev + " levas, cada uma com " + fmt(d.ing.farinha / r.lev, 0) + "g de farinha, " + fmt(d.ing.agua / r.lev, 0) + "ml de água, " + fmt(d.ing.sal / r.lev, 1) + "g de sal e " + fmt(d.fermento / r.lev, 2) + "g de fermento" + (st.tamanho === "panetti" ? " (" + fmtN(r.nN / r.lev) + " bolas)" : "") + ".");
+      if (mult) notas.push("Em " + r.lev + " levas, cada uma com " + fmt(d.ing.farinha / r.lev, 0) + "g de farinha, " + fmt(d.ing.agua / r.lev, 0) + "ml de água, " + fmtPeso(d.ing.sal / r.lev, "sal") + "g de sal e " + fmt(d.fermento / r.lev, 2) + "g de fermento" + (st.tamanho === "panetti" ? " (" + fmtN(r.nN / r.lev) + " bolas)" : "") + ".");
       if (st.sobra2) notas.push("A receita já tem 2% a mais de massa, para o que fica na tigela.");
+      if (d.arred) notas.push("Pesos arredondados: hidratação real de " + fmt(d.hid, 1) + "%" + (d.bolaReal !== null && Math.round(d.bolaReal) !== Math.round(r.nP) ? " e bolas de " + fmt(d.bolaReal, 0) + "g" : "") + ".");
       const passos = [];
       if (r.plano && r.plano.ok) {
         const comData = r.plano.pizza >= agoraLocalMs();
@@ -6613,6 +6685,7 @@ function selfTest() {
     document.documentElement.classList.toggle("tem-folha", Boolean(f));
     $("btn-imprimir").hidden = !f;
     $("btn-imprimir-topo").hidden = !f;
+    $("btn-arredondar-topo").setAttribute("aria-pressed", prefs.arredondar ? "true" : "false");
     if (!f) { el.innerHTML = ""; return; }
     let h = "<h1>" + esc(f.titulo) + "</h1><p class='folha-sub'>" + esc(f.sub) + "</p>" +
       "<h2>Ingredientes</h2><table class='folha-ingr'>" +
@@ -6976,8 +7049,16 @@ function selfTest() {
       if (mq.addEventListener) mq.addEventListener("change", () => { if (prefs.mode === "auto") aplicarAparencia(); });
     }
 
-    // Delegação global para Auto temp
+    // Delegação global para Auto temp e para o botão Arredondar (cartão do celular e cabeçalho da receita)
     document.addEventListener("click", (e) => {
+      const arredBtn = e.target.closest("[data-arredondar]");
+      if (arredBtn) {
+        e.stopPropagation();
+        prefs.arredondar = !prefs.arredondar;
+        aplicarAparencia();
+        render();
+        return;
+      }
       const autoBtn = e.target.closest("[data-auto-temp]");
       if (autoBtn) {
         e.stopPropagation();
