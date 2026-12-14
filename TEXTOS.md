@@ -27,7 +27,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Geladeira pela temperatura real | Temperatura real da geladeira | Selo curto: "Geladeira real". "Modelo Q10 próprio". |
 | Depois da geladeira | Descanso final | |
 | Etapas do cronograma | Misture · Leve à geladeira · Tire e divida a frio · Divida e boleie · Ligue o forno · Asse a primeira | Iguais no cronograma e no resumo de copiar. "Divida e boleie" é a etapa sem geladeira. "Ligue o forno" fica 1h antes da primeira pizza. Cada etapa traz embaixo o como fazer, tirado da ficha da massa do Bronza. |
-| Fermento abaixo de 1g | Menos de 1g de fermento | Aviso: "dissolva 1g em 100ml da água da receita e use Xml dessa mistura." |
+| Fermento abaixo de 1g | Menos de 1g de fermento | Aviso: "dissolva 1g em 100ml da água da receita, use Xml dessa mistura e complete com água até somar os Yml da receita." (14/12/2026, com o sim do Bronza.) |
 | Divisão da massa | Leva | |
 | O dia de fazer pizza | Dia de pizza | |
 | Folga para o que fica na tigela | Margem de sobra (+2%) | Selo: "+2% de margem". |
@@ -37,13 +37,17 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Pizza com hora certa | Tenho hora marcada | Cartão da aba Cronograma. As três opções: No dia · De véspera · Longa; a sugerida leva o selo "indicada". |
 | Geladeira marcada na hora marcada | Horas de geladeira | Tanto faz · Sem geladeira · 24h · 48h · 72h. Ao lado, "Temperatura ambiente". A opção que não serve diz "Você marcou sem geladeira." ou "Não é a geladeira que você marcou." |
 | Plano escolhido na hora marcada | Em uso | Botão "Esta receita está em uso"; aviso "Em uso: Longa, começando ...". |
-| Receitas prontas | Em casa (4 pizzas) · Bronza padrão · Napoletana · Clássica | Cada uma com uma linha de descrição abaixo dos números. |
+| Receitas prontas | Em casa (4 pizzas) · Bronza padrão · Napoletana · Clássica | Cada uma com uma linha de descrição abaixo dos números. Os números dizem de quê: "63% de água", "8h no total", "sal 50g/L". |
 | Pesos redondos para a balança | Arredondar | Botão de liga e desliga no cartão da receita, começa desligado. Ligado, o resumo e a impressão dizem "Pesos arredondados: hidratação real de X%" (e "bolas de Yg" quando o peso muda). Decidido em 12/12/2026. |
 | Folha para imprimir | Imprimir | Botão ao lado de "Copiar resumo"; a impressão sai só a receita, numa página. |
 | Relato de erro | Copiar relato · Copiar relato de problema | Sem link para o GitHub na tela; o selo "Conferência interna OK" só aparece quando a conferência falha. |
-| Limite de cada opção | Último horário para começar | |
+| Limite de cada opção | Último horário para começar | Nota neutra, sem cor de alerta: "...; depois dele, esta opção não cabe mais." (14/12/2026.) |
 | Horas de mexer na massa | Mexer na massa das 7h às 23h | Guardado no aparelho, como a Hora livre. |
 | Horário fixo da pessoa | Hora livre | Botão "Na minha hora livre (20h)". |
+| Hora da primeira pizza no celular | Asse a primeira: hoje, 13h | No cartão de cima do celular, igual à etapa (14/12/2026; antes "Forno: hoje, 13:00"). |
+| Regra da geladeira | A geladeira conta 10% do tempo | A mesma frase em toda a página, também no "Limite da fórmula" e no glossário (14/12/2026). |
+| Temperatura automática | Automático | Botão ao lado da temperatura ambiente (antes "Auto"). |
+| Dia da semana | Por extenso | "segunda 14/12, 10h" nos cartões de Tenho hora marcada, como no cronograma. |
 | Página | "Pizzabronz · calculadora de fermento para pizza" | Subtítulo: "Fermento, pesos, água e horários da sua massa." |
 
 ## Como escrever
@@ -97,4 +101,10 @@ Papel quente|Folha fresca, creme|Farinha clara, grafite ⇒ a cor que está na t
 \d+,\d+h\b ⇒ horas sem casas decimais (2h, 5h30) [tela]
 >Gordura< ⇒ Gordura (azeite)
 Reportar no GitHub ⇒ Copiar relato
+\bblend\b ⇒ mistura
+\bex\.|\bvs\. ⇒ por extenso
+tempo após a geladeira ⇒ Descanso final
+é nosso ⇒ próprio
+>Auto< ⇒ Automático
+\b(dom|seg|ter|qua|qui|sex|sáb) \d{2}/ ⇒ dia da semana por extenso [tela]
 ```
