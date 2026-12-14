@@ -6,7 +6,7 @@ Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o
 
 ## O que há aqui
 
-O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js` e `vercel.json` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
+O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js`, `vercel.json` e as duas peças do registro de visitas, `visita.js` e `api/visita.js` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
 
 Para achar código, busque pelo nome; os números de linha mudam a cada mudança:
 
@@ -18,6 +18,10 @@ Para achar código, busque pelo nome; os números de linha mudam a cada mudança
 | Autoconferência | `function selfTest` e o texto "Conferência interna OK" |
 | Aviso de limite | "Limite da fórmula" |
 | Área pessoal | `SUPABASE_JS`, `configPessoal`, `obterCliente`, `carregarReceitas` |
+
+## Registro de visitas
+
+Cada abertura da página avisa `api/visita.js` (pelo `visita.js` da raiz), que grava uma linha em `brztt.visitas`, a tabela de visitas da casa no banco Bronzatto, com o site `pizzabronz.com`. O painel é um só, em `brztt.com/visitas`; o plano mora no repositório brztt-site (`.scratch/visitas/plano.md`, Issue 558 de lá). Vai a página, o site de onde a pessoa veio, o país, o tipo de aparelho e a campanha do link; não vai endereço de rede, nome nem nada da área pessoal. A função é a única peça com servidor do app e precisa de três variáveis na Vercel, criadas pelo Bronza: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `PIZZABRONZ_SEGREDO`. Faltando uma, responde e não grava. `PIZZABRONZ_VISITAS` com `desligado` para tudo. Só `pizzabronz.com` conta: `pizzabronz.vercel.app`, prévia e arquivo aberto do disco ficam fora. Testes: `node --test scripts/visita-teste.cjs`.
 
 ## Como conferir uma mudança
 
@@ -33,7 +37,8 @@ Para achar código, busque pelo nome; os números de linha mudam a cada mudança
 | Quatro pizzas | 4 × 250 g, 60%, sal 50 g/L, 20 °C, 8 h | farinha 613,5; água 368,1; sal 18,4; fresco 1,28; seco 0,51; instantâneo 0,43 |
 | Com geladeira | igual ao anterior, 18 °C, 24 h totais, 18 h na geladeira (regra de 10%) | fresco 1,72 |
 
-5. Se mexeu em `scripts/publicar.py`: `python3 -X utf8 scripts/publicar.py --testar`. Não publica nada.
+5. Se mexeu em `visita.js` ou `api/visita.js`: `node --test scripts/visita-teste.cjs`.
+6. Se mexeu em `scripts/publicar.py`: `python3 -X utf8 scripts/publicar.py --testar`. Não publica nada.
 
 A área pessoal não se testa na nuvem: precisa da biblioteca do Supabase em `cdn.jsdelivr.net` (versão fixa 2.120.0), que a rede da nuvem hoje bloqueia, e de um usuário criado à mão no projeto Bronzatto. Mudança nela se diz no PR como não testada.
 
@@ -54,6 +59,7 @@ A área pessoal não se testa na nuvem: precisa da biblioteca do Supabase em `cd
 - Texto que orienta o preparo ou a temperatura: alertas de água e de DDT, o aviso "Limite da fórmula", qualquer texto novo do tipo. O app não tem alerta de segurança alimentar; alerta novo desse tipo também é decisão dele.
 - Mudar ou tirar caso de conferência do `selfTest()`.
 - Área pessoal: tabela, políticas de acesso, `supabase-config.js`, cadastro, Auth (que é compartilhado com o site Bronzatto).
+- Registro de visitas: o que se grava, as variáveis da Vercel e ligar ou desligar.
 - Merge na `main`, publicação, domínio (`pizzabronz.com`, `pizzabronz.vercel.app`), configuração da Vercel.
 
 ## Texto e dados
