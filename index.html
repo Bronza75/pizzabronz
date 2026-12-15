@@ -2128,14 +2128,26 @@ a:hover { color: var(--accent-hover); }
   margin-top: 1.4rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.page-footer-linha {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.25rem;
-  font-size: var(--fs-sm);
-  color: var(--muted);
 }
+.page-footer-rot {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.page-footer-pol a { color: var(--muted); text-decoration: none; margin-right: 1rem; }
+.page-footer-pol a:hover { color: var(--accent); }
+.page-footer-marca { text-align: center; margin: 1.25rem 0 0; }
 
 .selftest-badge {
   display: inline-flex;
@@ -4324,12 +4336,18 @@ html.pedindo-data .page, html.pedindo-data .mobile-nav { filter: blur(6px); opac
   </div>
 
   <footer class="page-footer">
-    <span>Pizzabronz · a calculadora funciona sem conta</span>
-    <span class="reportar">
-      Achou algo errado?
-      <button type="button" id="btn-reportar-copiar" class="link-btn">Copiar relato</button>
-    </span>
-    <span id="selftest" class="selftest-badge" hidden></span>
+    <div class="page-footer-linha">
+      <span>Pizzabronz · a calculadora funciona sem conta</span>
+      <span class="reportar">
+        Achou algo errado?
+        <button type="button" id="btn-reportar-copiar" class="link-btn">Copiar relato</button>
+      </span>
+      <span id="selftest" class="selftest-badge" hidden></span>
+    </div>
+    <!-- Pé comum dos sites (vault "20 - Dev/Padrões comuns", 15/12/2026): bloco Políticas e a linha da marca. -->
+    <p class="page-footer-rot">Políticas</p>
+    <nav class="page-footer-pol" aria-label="Políticas"><a href="/privacidade#cookies">Cookies</a><a href="/termos">Termos de uso</a><a href="/privacidade">Privacidade</a></nav>
+    <p class="page-footer-marca">© 2026 Pizzabronz. Todos os direitos reservados.</p>
   </footer>
 
 </div>

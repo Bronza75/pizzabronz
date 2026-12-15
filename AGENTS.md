@@ -6,7 +6,7 @@ Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o
 
 ## O que há aqui
 
-O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js`, `vercel.json` e as duas peças do registro de visitas, `visita.js` e `api/visita.js` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
+O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js`, `vercel.json`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
 
 Para achar código, busque pelo nome; os números de linha mudam a cada mudança:
 
@@ -81,3 +81,7 @@ A sessão da nuvem não lê nada disto. Se a tarefa depende de algum item, pare 
 - O Registro dos assistentes, no vault do Obsidian, também lido pelo script.
 - O repositório `brztt-site` e a fila de migrations do banco compartilhado, se não estiverem ligados à sessão.
 - A conta da Vercel e o painel do Supabase.
+
+## Pé, Termos e Privacidade (15/12/2026)
+
+`/termos` e `/privacidade` são `termos.html` e `privacidade.html`, HTML estático com o texto aprovado pelo Bronza (o `cleanUrls` do `vercel.json` tira o `.html`). O pé do `index.html` ganhou, abaixo da linha que já existia, o bloco Políticas (Cookies, que leva a `/privacidade#cookies`, Termos de uso e Privacidade) e a linha "© 2026 Pizzabronz. Todos os direitos reservados."; as duas páginas repetem o mesmo pé. Padrão comum aos sites do Bronza (vault, `20 - Dev/Padrões comuns`); mudar aqui é mudar lá antes. Mudou o que o app guarda (tabela, serviço novo): versão nova da Privacidade, com a data.
