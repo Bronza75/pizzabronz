@@ -10,8 +10,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 |---|---|---|
 | Os dois modos do app | **Receita** e **Tempo** | Sempre ditos como modos: "modo Receita", "modo Tempo". O seletor do topo leva o rótulo "Modo". No modo Tempo a primeira pergunta é "Quando sai a primeira pizza?"; a conta de quem já pôs o fermento se chama "Já misturei a massa" e fica dentro do modo Tempo. |
 | As duas colunas do computador | Você marca · O app calcula | Numeradas 1 e 2. |
-| Faixa da data no modo Tempo | Asse a primeira · Trocar data | |
-| Abas do celular | Receita · Cronograma · Ferramentas · Ajustes | A seção do cronograma se chama só "Cronograma". |
+| Abas do celular | Receita · Cronograma · Ferramentas · Ajustes | A aba Cronograma abre no bloco Quando. |
 | Painel de opções extras | Opções avançadas | No botão do topo, "Opções". |
 | Receita guardada na conta | Minhas receitas | "Salvar esta receita", "Receita salva.", "Nome da receita". "Massa" fica para a massa de verdade. |
 | Receitas de partida | Receitas prontas | "Da receita" na preferência de fermento. |
@@ -34,7 +33,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Pizza em assadeira | Assadeira (teglia) | "Teglia" só no glossário. |
 | Temperatura da água | Temperatura da água · Temperatura final da massa | DDT só no glossário e no nome de fonte citada. |
 | Descrição das paletas | A cor que está na tela | "Verde-sálvia sobre cinza claro", "Verde-folha sobre cinza claro", "Azul-aço sobre cinza claro". Muda junto se a cor mudar. |
-| Pizza com hora certa | Tenho hora marcada | Cartão da aba Cronograma. As três opções: No dia · De véspera · Longa; a sugerida leva o selo "indicada". |
+| Data e etapas da pizza | Quando | Bloco da aba Cronograma (16/12/2026, primeiro passo da versão enxuta). Junta o que era "Tenho hora marcada", o cartão Cronograma e a faixa da data: a data e a hora da primeira pizza aparecem uma vez, depois as três opções No dia · De véspera · Longa (a sugerida leva o selo "indicada") e uma lista de etapas só. Fechado, o subtítulo diz "Misture ... para assar ...". A lista da opção que ainda não está em uso se chama "Etapas desta opção". |
 | Geladeira marcada na hora marcada | Horas de geladeira | Tanto faz · Sem geladeira · 24h · 48h · 72h. Ao lado, "Temperatura ambiente". A opção que não serve diz "Você marcou sem geladeira." ou "Não é a geladeira que você marcou." |
 | Plano escolhido na hora marcada | Em uso | Botão "Esta receita está em uso"; aviso "Em uso: Longa, começando ...". |
 | Receitas prontas | Em casa (4 pizzas) · Bronza padrão · Napoletana · Clássica | Cada uma com uma linha de descrição abaixo dos números. Os números dizem de quê: "63% de água", "8h no total", "sal 50g/L". |
@@ -47,7 +46,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Hora da primeira pizza no celular | Asse a primeira: hoje, 13h | No cartão de cima do celular, igual à etapa (14/12/2026; antes "Forno: hoje, 13:00"). |
 | Regra da geladeira | A geladeira conta 10% do tempo | A mesma frase em toda a página, também no "Limite da fórmula" e no glossário (14/12/2026). |
 | Temperatura automática | Automático | Botão ao lado da temperatura ambiente (antes "Auto"). |
-| Dia da semana | Por extenso | "segunda 14/12, 10h" nos cartões de Tenho hora marcada, como no cronograma. |
+| Dia da semana | Por extenso | "segunda 14/12, 10h" nas opções do bloco Quando, como nas etapas. |
 | Página | "Pizzabronz · calculadora de fermento para pizza" | Subtítulo: "Fermento, pesos, água e horários da sua massa." |
 
 ## Como escrever
@@ -107,4 +106,6 @@ tempo após a geladeira ⇒ Descanso final
 é nosso ⇒ próprio
 >Auto< ⇒ Automático
 \b(dom|seg|ter|qua|qui|sex|sáb) \d{2}/ ⇒ dia da semana por extenso [tela]
+Tenho hora marcada ⇒ Quando
+Trocar data ⇒ campos de data no bloco Quando
 ```

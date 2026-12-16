@@ -73,11 +73,11 @@ function achados(texto, onde, regra) {
   await largo.evaluate(() => {
     const d = new Date(Date.now() + 2 * 86400000);
     const iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    const campo = document.getElementById("hmData");
+    const campo = document.getElementById("dataPizza");
     campo.value = iso;
     campo.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  await coletar(largo, "computador, Tenho hora marcada");
+  await coletar(largo, "computador, Quando");
 
   const celular = await navegador.newPage({ viewport: { width: 390, height: 900 } });
   await celular.goto(pagina);
