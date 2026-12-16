@@ -3448,6 +3448,11 @@ html[data-versao="enxuta"] details.formula-card,
 html[data-versao="enxuta"] #btn-reset,
 html[data-versao="enxuta"] .mobile-nav-btn[data-tab="ferramentas"],
 html[data-versao="completa"] .ver-todos { display: none !important; }
+html[data-versao="completa"] .so-enxuta,
+html[data-versao="enxuta"] #card-essencial > .card-head > .segmented { display: none !important; }
+#tipo-na-receita:empty { display: none; }
+#tipo-na-receita { margin: 0.2rem 0 0.4rem; }
+#tipo-na-receita #campo-tipo { margin-bottom: 0.6rem !important; }
 #avancado-ingredientes:empty { display: none; }
 #avancado-ingredientes { margin-bottom: 0.9rem; }
 #avancado-ingredientes #grupo-ingredientes > .divider:first-child { display: none; }
@@ -3765,7 +3770,8 @@ html[data-versao="completa"] .ver-todos { display: none !important; }
 
         <hr class="divider">
 
-        <div class="field" style="margin-bottom: 0.9rem;">
+        <span id="lugar-tipo" hidden></span>
+        <div class="field" id="campo-tipo" style="margin-bottom: 0.9rem;">
           <div class="field-head">
             <span class="field-label" id="lbl-tipo-fermento">Tipo de fermento</span>
             <button type="button" class="help-btn" data-help="tipo" aria-label="Ajuda sobre tipo de fermento" aria-expanded="false">?</button>
@@ -3790,6 +3796,16 @@ html[data-versao="completa"] .ver-todos { display: none !important; }
 
         <div id="bloco-avancado" class="adv-body" hidden>
           <div id="avancado-ingredientes"></div>
+          <label class="switch-row so-enxuta">
+            <span class="switch-text">
+              <span class="switch-title">Partir da farinha</span>
+              <span class="switch-desc">Você marca a farinha total e o app divide em bolas.</span>
+            </span>
+            <span class="switch-control">
+              <input type="checkbox" id="partirFarinha">
+              <span class="switch-track"></span>
+            </span>
+          </label>
           <label class="switch-row">
             <span class="switch-text">
               <span class="switch-title">Dois tamanhos de bola</span>
@@ -3872,6 +3888,7 @@ html[data-versao="completa"] .ver-todos { display: none !important; }
           </button>
           </div>
         </div>
+        <div id="tipo-na-receita"></div>
         <div class="kpi-strip" id="painel-direto" hidden></div>
         <div id="out-direto"></div>
       </section>
@@ -4740,6 +4757,15 @@ function selfTest() {
       }
     }
     if (!completa && document.documentElement.dataset.mobileTab === "ferramentas") setMobileTab("receita");
+  }
+
+  // Na versão enxuta, no modo Receita, o tipo de fermento fica na Receita calculada, onde está o peso.
+  function posicionarTipo() {
+    const campo = $("campo-tipo"), dest = $("tipo-na-receita");
+    if (!campo || !dest) return;
+    const naReceita = !prefs.versaoCompleta && state.modo === "direto";
+    if (naReceita && campo.parentNode !== dest) dest.append(campo);
+    else if (!naReceita && campo.parentNode === dest) $("lugar-tipo").after(campo);
   }
 
   function lembrarFermento(tipo) {
@@ -6109,6 +6135,8 @@ function selfTest() {
     $("sec-direto").hidden = st.modo !== "direto";
     $("sec-inverso").hidden = st.modo !== "inverso";
     document.documentElement.dataset.modo = st.modo;
+    posicionarTipo();
+    if ($("partirFarinha")) $("partirFarinha").checked = st.tamanho === "farinha";
     if ($("inv-banner")) $("inv-banner").hidden = st.modo !== "inverso";
     $("campo-n").hidden = st.tamanho !== "panetti";
     $("campo-peso").hidden = st.tamanho !== "panetti";
@@ -6923,7 +6951,7 @@ function selfTest() {
   function bind() {
     const MAX_BY_KEY = { n: 100, peso: 2000, farinhaTotal: 25000, farinhaInv: 25000, fermentoInv: 5000, decorridas: 96, depois: 48, ddt: 40, tFarinha: 45, atrito: 30 };
     document.querySelectorAll("input, select, textarea").forEach((el) => {
-      if (el.closest("#painel-pessoal") || el.closest("#sec-mix") || el.closest("#sec-glossario") || el.closest("#bento-sheet-overlay") || el.closest("#sec-ajustes") || (el.closest("#sec-hora") && !el.closest("#quando-campos"))) return;
+      if (el.closest("#painel-pessoal") || el.closest("#sec-mix") || el.closest("#sec-glossario") || el.closest("#bento-sheet-overlay") || el.closest("#sec-ajustes") || el.id === "partirFarinha" || (el.closest("#sec-hora") && !el.closest("#quando-campos"))) return;
       if (el.name === "sgBase" || el.name === "sgUnid" || el.name === "vista" || el.closest("#pergunta-data")) return;
       el.addEventListener("input", () => {
         const k = el.dataset.key;
@@ -7068,6 +7096,12 @@ function selfTest() {
         prefs.versaoCompleta = $("pref-completa").checked;
         aplicarAparencia();
         render();
+      });
+    }
+    if ($("partirFarinha")) {
+      $("partirFarinha").addEventListener("change", () => {
+        const rad = document.querySelector("input[name=tamanho][value=" + ($("partirFarinha").checked ? "farinha" : "panetti") + "]");
+        if (rad) { rad.checked = true; rad.dispatchEvent(new Event("change", { bubbles: true })); }
       });
     }
     $("btn-ver-todos").addEventListener("click", () => {
