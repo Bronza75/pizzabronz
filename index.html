@@ -4762,7 +4762,7 @@ function selfTest() {
   // Na versão enxuta, no modo Receita, o tipo de fermento fica na Receita calculada, onde está o peso.
   function posicionarTipo() {
     const campo = $("campo-tipo"), dest = $("tipo-na-receita");
-    if (!campo || !dest) return;
+    if (!campo || !dest || camposEmprestados.has(campo)) return;
     const naReceita = !prefs.versaoCompleta && state.modo === "direto";
     if (naReceita && campo.parentNode !== dest) dest.append(campo);
     else if (!naReceita && campo.parentNode === dest) $("lugar-tipo").after(campo);
@@ -5933,16 +5933,32 @@ function selfTest() {
     el.innerHTML = heroHtml + gridHtml + fermHtml;
   }
 
-  function sheetStepper(id, label, unit, min, max, inputMode) {
-    const valStr = $(id) ? $(id).value : String(state[id] || "");
-    return "<div class='field'>" +
-      "<div class='field-head'><label class='field-label' for='sh-" + id + "'>" + esc(label) + "</label></div>" +
-      "<div class='stepper'>" +
-      "<button type='button' class='step-btn' data-sheet-step='" + id + "' data-dir='-1' aria-label='Diminuir " + esc(label) + "'>−</button>" +
-      "<span class='stepper-val'><input id='sh-" + id + "' data-sheet-input='" + id + "' inputmode='" + (inputMode || "decimal") + "' value='" + esc(valStr) + "' style='width:" + Math.max(3.4, valStr.length + 0.8).toFixed(1) + "ch'><span class='unit'>" + esc(unit) + "</span></span>" +
-      "<button type='button' class='step-btn' data-sheet-step='" + id + "' data-dir='1' aria-label='Aumentar " + esc(label) + "'>+</button>" +
-      "</div></div>";
+  // As folhas do celular usam os mesmos campos do computador: o campo sai do lugar dele,
+  // entra na folha e volta quando a folha fecha ou é redesenhada. Assim cada campo existe uma vez só.
+  const camposEmprestados = new Map();
+  function campoDe(id) {
+    const inp = $(id);
+    const f = inp ? inp.closest(".field") : null;
+    if (f && !f.id) f.id = "campo-" + id;
+    return f ? f.id : "";
   }
+  function emprestarCampos(body) {
+    body.querySelectorAll("[data-campo]").forEach((ph) => {
+      const node = $(ph.dataset.campo);
+      if (!node) { ph.remove(); return; }
+      if (!camposEmprestados.has(node)) {
+        const casa = document.createComment("lugar do campo");
+        node.before(casa);
+        camposEmprestados.set(node, casa);
+      }
+      ph.replaceWith(node);
+    });
+  }
+  function devolverCampos() {
+    camposEmprestados.forEach((casa, node) => { casa.replaceWith(node); });
+    camposEmprestados.clear();
+  }
+  const campoNaFolha = (id) => "<div data-campo='" + campoDe(id) + "'></div>";
 
   function sheetSwitch(id, title, desc, checked) {
     return "<label class='switch-row'>" +
@@ -5957,6 +5973,20 @@ function selfTest() {
     if (!ov || ov.hidden || !body || !activeSheet) return;
     const r = ultimoRender || calcular();
     const titleEl = $("sheet-title");
+    // Redesenha a folha só quando ela muda, para não tirar o campo de baixo do dedo de quem está tocando.
+    // Botão marcado ou não, só troca a marca; o resto da folha fica onde está.
+    const montarFolha = (h) => {
+      const chave = activeSheet + "|" + h.replace(/aria-pressed='(true|false)'/g, "");
+      if (body.dataset.html === chave) {
+        const marcas = (h.match(/aria-pressed='(true|false)'/g) || []).map((m) => m.indexOf("true") >= 0 ? "true" : "false");
+        body.querySelectorAll(".sheet-chip, .sheet-preset-btn").forEach((el, i) => { if (marcas[i]) el.setAttribute("aria-pressed", marcas[i]); });
+        return;
+      }
+      devolverCampos();
+      body.innerHTML = h;
+      body.dataset.html = chave;
+      emprestarCampos(body);
+    };
     const subEl = $("sheet-sub");
     const chips = (key, opts, curNum) => "<div class='sheet-chips'>" + opts.map((v) =>
       "<button type='button' class='sheet-chip' data-sheet-chip='" + key + "' data-val='" + v + "' aria-pressed='" + (Math.abs(curNum - v) < 1e-6 ? "true" : "false") + "'>" + fmt(v, v % 1 ? 1 : 0) + (key === "peso" || key === "peso2" ? "g" : "%") + "</button>"
@@ -5965,32 +5995,26 @@ function selfTest() {
     if (activeSheet === "estilos") {
       titleEl.textContent = "Receitas prontas";
       subEl.textContent = "Escolha uma receita de partida ou restaure os padrões.";
-      body.innerHTML = "<div class='sheet-preset-list'>" +
+      return montarFolha("<div class='sheet-preset-list'>" +
         Object.keys(PRESETS).map((k) => {
           const p = PRESETS[k];
           return "<button type='button' class='sheet-preset-btn' data-sheet-preset='" + k + "' aria-pressed='" + (state.preset === k ? "true" : "false") + "'>" +
             "<span class='preset-title'><span class='preset-dot'></span>" + esc(p.titulo) + "</span>" +
             "<span class='preset-meta'>" + esc(p.meta) + "</span>" +
             "<span class='preset-desc'>" + esc(p.desc) + "</span></button>";
-        }).join("") + "</div>";
-      return;
+        }).join("") + "</div>");
     }
 
     if (activeSheet === "peso") {
       titleEl.textContent = state.doisTamanhos ? "Bolas e pesos (Peso 1 e Peso 2)" : "Bolas e peso por bola";
       subEl.textContent = "Defina a quantidade e o peso de cada bola.";
-      let h = "<div class='fields-flow'>" +
-        sheetStepper("n", state.doisTamanhos ? "Bolas do peso 1" : "Número de bolas", "bolas", 1, 100, "numeric") +
-        sheetStepper("peso", state.doisTamanhos ? "Peso 1" : "Peso por bola", "g", 50, 2000, "decimal") +
-        "</div>" + chips("peso", [180, 220, 250, 260, 280], r.nP);
+      let h = "<div class='fields-flow'>" + campoNaFolha("n") + campoNaFolha("peso") + "</div>" +
+        chips("peso", [180, 220, 250, 260, 280], r.nP);
       if (state.doisTamanhos) {
-        h += "<div class='sheet-inline-box'>" +
-          sheetStepper("n2", "Bolas do peso 2", "bolas", 1, 100, "numeric") +
-          sheetStepper("peso2", "Peso 2", "g", 50, 2000, "decimal") +
-          "</div>" + chips("peso2", [150, 180, 200, 250], r.nP2);
+        h += "<div class='fields-flow'>" + campoNaFolha("n2") + campoNaFolha("peso2") + "</div>" +
+          chips("peso2", [150, 180, 200, 250], r.nP2);
       }
-      body.innerHTML = h;
-      return;
+      return montarFolha(h);
     }
 
     if (activeSheet === "farinha") {
@@ -6000,40 +6024,31 @@ function selfTest() {
         "<button type='button' class='sheet-chip' data-sheet-tam='panetti' aria-pressed='" + (state.tamanho === "panetti" ? "true" : "false") + "'>Por bolas</button>" +
         "<button type='button' class='sheet-chip' data-sheet-tam='farinha' aria-pressed='" + (state.tamanho === "farinha" ? "true" : "false") + "'>Por farinha</button>" +
         "</div>";
-      if (state.tamanho === "farinha") {
-        h += sheetStepper("farinhaTotal", "Farinha total", "g", 100, 25000, "decimal");
-      }
-      h += sheetStepper("integral", "Farinha integral", "%", 0, 100, "decimal") +
-        chips("integral", [0, 5, 10, 20], r.nInt);
-      body.innerHTML = h;
-      return;
+      if (state.tamanho === "farinha") h += campoNaFolha("farinhaTotal");
+      h += campoNaFolha("integral") + chips("integral", [0, 5, 10, 20], r.nInt);
+      return montarFolha(h);
     }
 
     if (activeSheet === "agua") {
       titleEl.textContent = "Hidratação (água)";
       subEl.textContent = "Porcentagem de água em relação à farinha total.";
-      body.innerHTML = sheetStepper("idro", "Hidratação", "%", 50, 100, "decimal") +
-        chips("idro", [60, 63, 65, 70, 75], r.nI);
-      return;
+      return montarFolha(campoNaFolha("idro") + chips("idro", [60, 63, 65, 70, 75], r.nI));
     }
 
     if (activeSheet === "sal" || activeSheet === "azeite") {
       const isSal = activeSheet === "sal";
       titleEl.textContent = isSal ? "Sal" : "Gordura (azeite)";
       subEl.textContent = "Alterne entre g/L (ou g/kg) e porcentagem sobre água ou farinha.";
-      const u = sgMeta(isSal ? "sal" : "gord", state.sgBase, state.sgUnid, r.nI).unit;
       let h = "<div class='sheet-chips'>" +
         "<button type='button' class='sheet-chip' data-sheet-sgbase='agua' aria-pressed='" + (state.sgBase === "agua" ? "true" : "false") + "'>Base: Água</button>" +
         "<button type='button' class='sheet-chip' data-sheet-sgbase='farinha' aria-pressed='" + (state.sgBase === "farinha" ? "true" : "false") + "'>Base: Farinha</button>" +
         "<button type='button' class='sheet-chip' data-sheet-sgunid='g' aria-pressed='" + (state.sgUnid === "g" ? "true" : "false") + "'>" + (state.sgBase === "agua" ? "g/L" : "g/kg") + "</button>" +
         "<button type='button' class='sheet-chip' data-sheet-sgunid='pct' aria-pressed='" + (state.sgUnid === "pct" ? "true" : "false") + "'>%</button>" +
-        "</div>" +
-        sheetStepper(isSal ? "sal" : "gord", isSal ? "Sal" : "Gordura (azeite)", u, 0, 150, "decimal");
+        "</div>" + campoNaFolha(isSal ? "sal" : "gord");
       if (!isSal) {
         h += "<div class='sheet-chips'><button type='button' class='sheet-chip' data-sheet-chip='gord' data-val='0' aria-pressed='" + (r.nG === 0 ? "true" : "false") + "'>Sem gordura (0)</button></div>";
       }
-      body.innerHTML = h;
-      return;
+      return montarFolha(h);
     }
 
     if (activeSheet === "fermento") {
@@ -6048,52 +6063,31 @@ function selfTest() {
           "<span>Instantâneo: <strong>" + esc(fmtPeso(d.fresco / 3, "fermento")) + "g</strong></span>" +
           "</div>";
       }
-      body.innerHTML = "<div class='sheet-chips'>" +
-        [["fresco", "Fresco"], ["seco", "Seco ativo"], ["instantaneo", "Instantâneo"]].map((it) =>
-          "<button type='button' class='sheet-chip' data-sheet-tipo='" + it[0] + "' aria-pressed='" + (state.tipo === it[0] ? "true" : "false") + "'>" + it[1] + "</button>"
-        ).join("") + "</div>" + eqInfo;
-      return;
+      return montarFolha("<div data-campo='campo-tipo'></div>" + eqInfo);
     }
 
     if (activeSheet === "fermentacao") {
       titleEl.textContent = "Fermentação e temperatura";
       subEl.textContent = "Ajuste o tempo total, o tempo de geladeira e a temperatura ambiente.";
-      let h = "<div class='fields-flow'>" +
-        sheetStepper("total", "Tempo total", "h", 3, 96, "decimal") +
-        sheetStepper("frigo", "Geladeira", "h", 0, 95, "decimal") +
-        sheetStepper("temp", "Temperatura ambiente", "°C", 15, 35, "decimal") +
-        "</div>" +
-        "<div class='sheet-chips'><button type='button' class='sheet-chip' data-auto-temp='1'>Buscar temperatura</button></div>";
+      let h = "<div class='fields-flow'>" + campoNaFolha("total") + campoNaFolha("frigo") + campoNaFolha("temp") + "</div>";
       if (autoTempMsg) h += "<p class='status-note'>" + esc(autoTempMsg) + "</p>";
-      if (state.gelReal) {
-        h += "<div class='sheet-inline-box'>" + sheetStepper("tGel", "Temperatura da geladeira", "°C", 0, 12, "decimal") + "</div>";
-      }
-      body.innerHTML = h;
-      return;
+      if (state.gelReal) h += campoNaFolha("tGel");
+      return montarFolha(h);
     }
 
     if (activeSheet === "bancada") {
       titleEl.textContent = "Opções avançadas";
       subEl.textContent = "Ligue só o que vai usar nesta massa.";
       let h = sheetSwitch("doisTamanhos", "Dois tamanhos de bola", "Calcula bolas de dois pesos na mesma massa.", state.doisTamanhos);
-      if (state.doisTamanhos) {
-        h += "<div class='sheet-inline-box'>" +
-          sheetStepper("n2", "Bolas do peso 2", "bolas", 1, 100, "numeric") +
-          sheetStepper("peso2", "Peso 2", "g", 50, 2000, "decimal") +
-          "</div>";
-      }
+      if (state.doisTamanhos) h += "<div class='fields-flow'>" + campoNaFolha("n2") + campoNaFolha("peso2") + "</div>";
       h += sheetSwitch("sobra2", "Margem de sobra (+2%)", "Soma 2% para o que fica na tigela e na bancada.", state.sobra2);
       h += sheetSwitch("assadeira", "Assadeira (teglia)", "Em assadeira, a temperatura efetiva cai 25%.", state.assadeira);
       h += sheetSwitch("gelReal", "Temperatura real da geladeira", "Usa o modelo Q10 no lugar da regra fixa de 10%.", state.gelReal);
-      if (state.gelReal) {
-        h += "<div class='sheet-inline-box'>" + sheetStepper("tGel", "Temperatura da geladeira", "°C", 0, 12, "decimal") + "</div>";
-      }
+      if (state.gelReal) h += campoNaFolha("tGel");
       h += sheetSwitch("dividirLevas", "Dividir em levas", "Parte os pesos em levas iguais para a masseira.", r.lev > 1);
-      if (r.lev > 1) {
-        h += "<div class='sheet-inline-box'>" + sheetStepper("levas", "Número de levas", "×", 1, 20, "numeric") + "</div>";
-      }
+      if (r.lev > 1) h += campoNaFolha("levas");
       h += sheetSwitch("modoInverso", "Já misturei a massa (quanto falta)", "Descobre quantas horas faltam pelo fermento já colocado.", state.modo === "inverso");
-      body.innerHTML = h;
+      return montarFolha(h);
     }
   }
 
@@ -6113,6 +6107,8 @@ function selfTest() {
     if (!ov) return;
     ov.hidden = true;
     activeSheet = "";
+    devolverCampos();
+    $("sheet-body").dataset.html = "";
     document.body.style.overflow = "";
   }
 
@@ -7183,8 +7179,6 @@ function selfTest() {
     $("sheet-body").addEventListener("click", (e) => {
       const preB = e.target.closest("[data-sheet-preset]");
       if (preB) { aplicar(preB.dataset.sheetPreset); closeSheet(); return; }
-      const stB = e.target.closest("[data-sheet-step]");
-      if (stB) { stepField(stB.dataset.sheetStep, Number(stB.dataset.dir)); return; }
       const chipB = e.target.closest("[data-sheet-chip]");
       if (chipB) {
         const k = chipB.dataset.sheetChip;
@@ -7213,12 +7207,6 @@ function selfTest() {
         if (rad) { rad.checked = true; trocarUnidadeSg(); }
         return;
       }
-      const tpB = e.target.closest("[data-sheet-tipo]");
-      if (tpB) {
-        state.tipo = tpB.dataset.sheetTipo;
-        lembrarFermento(state.tipo);
-        syncForm(); render(); return;
-      }
     });
     $("sheet-body").addEventListener("change", (e) => {
       const tog = e.target.closest("[data-sheet-toggle]");
@@ -7237,26 +7225,6 @@ function selfTest() {
         if (state.modo === "inverso") closeSheet();
       }
     });
-    $("sheet-body").addEventListener("input", (e) => {
-      const inp = e.target.closest("[data-sheet-input]");
-      if (!inp) return;
-      const k = inp.dataset.sheetInput;
-      if ($(k)) {
-        $(k).value = inp.value;
-        touched.add(k);
-        inp.style.width = Math.max(3.4, (inp.value || "").length + 0.8).toFixed(1) + "ch";
-        readForm();
-        const r = calcular();
-        render();
-        // Restaura valor sendo digitado caso renderSheetBody tenha sido chamado
-        const afterInp = $("sh-" + k);
-        if (afterInp && document.activeElement !== afterInp) {
-          afterInp.value = inp.value;
-          afterInp.focus();
-        }
-      }
-    });
-
     ["eq-tipo", "eq-peso"].forEach((id) => {
       $(id).addEventListener("input", () => { state.eqManual = true; render(); });
       $(id).addEventListener("change", () => { state.eqManual = true; render(); });
