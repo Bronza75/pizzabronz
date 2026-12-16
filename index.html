@@ -1556,7 +1556,7 @@ th.num, td.num {
   line-height: 1.45;
 }
 
-/* Tenho hora marcada */
+/* Quando: opções da hora marcada */
 .hm-topo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
 .hm-topo .field-label { display: block; margin-bottom: 0.3rem; }
 .hm-topo input { width: 100%; box-sizing: border-box; }
@@ -2858,7 +2858,7 @@ a:hover { color: var(--accent-hover); }
   #card-fermentacao { order: 3; }
   #sec-real { order: 4; }
   #sec-gel { order: 5; }
-  #sec-cronograma { order: 6; }
+  #sec-hora { order: 6; }
   #sec-ddt { order: 7; }
   #sec-equivalencia { order: 8; }
   .hero-metrics {
@@ -2924,7 +2924,6 @@ a:hover { color: var(--accent-hover); }
     font: 600 var(--fs-sm)/1.25 var(--sans);
   }
 
-  html[data-mobile-tab="receita"] #sec-cronograma,
   html[data-mobile-tab="receita"] #sec-ddt,
   html[data-mobile-tab="receita"] #sec-equivalencia,
   html[data-mobile-tab="receita"] #sec-mix,
@@ -2962,7 +2961,7 @@ a:hover { color: var(--accent-hover); }
   html[data-mobile-tab="ferramentas"] #sec-real,
   html[data-mobile-tab="ferramentas"] #sec-janelas,
   html[data-mobile-tab="ferramentas"] #sec-gel,
-  html[data-mobile-tab="ferramentas"] #sec-cronograma,
+  html[data-mobile-tab="ferramentas"] #sec-hora,
   html[data-mobile-tab="ferramentas"] #sec-ddt,
   html[data-mobile-tab="ferramentas"] #sec-equivalencia,
   html[data-mobile-tab="ferramentas"] #sec-resumo,
@@ -2980,7 +2979,7 @@ a:hover { color: var(--accent-hover); }
   html[data-mobile-tab="ajustes"] #sec-real,
   html[data-mobile-tab="ajustes"] #sec-janelas,
   html[data-mobile-tab="ajustes"] #sec-gel,
-  html[data-mobile-tab="ajustes"] #sec-cronograma,
+  html[data-mobile-tab="ajustes"] #sec-hora,
   html[data-mobile-tab="ajustes"] #sec-ddt,
   html[data-mobile-tab="ajustes"] #sec-equivalencia,
   html[data-mobile-tab="ajustes"] #sec-mix,
@@ -3377,12 +3376,7 @@ h1 { font-weight: 700; }
   .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-bottom: 1rem; }
 }
 
-/* Modo Tempo: a pergunta da data vem antes de tudo e depois fica presa no topo */
-.barra-data { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.9rem; background: var(--ink); color: var(--bg); border-radius: var(--radius); padding: 0.65rem 1rem; margin-bottom: 1rem; }
-.barra-data-rot { font-size: 0.9rem; }
-.barra-data strong { font-size: 1.25rem; }
-.barra-data button { margin-left: auto; min-height: 40px; padding: 0.35rem 0.8rem; border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.barra-data button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* Modo Tempo: a pergunta da data vem antes de tudo; depois a data fica no bloco Quando */
 .link-inline { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .nota-ja-misturei { margin: 0; font-size: 0.9rem; color: var(--muted); }
 .pergunta-data { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 1rem; background: color-mix(in srgb, var(--bg) 30%, transparent); }
@@ -3400,8 +3394,7 @@ h1 { font-weight: 700; }
 .page { transition: filter 0.25s ease, opacity 0.25s ease; }
 html.pedindo-data .page, html.pedindo-data .mobile-nav { filter: blur(6px); opacity: 0.5; pointer-events: none; user-select: none; }
 @media (prefers-reduced-motion: reduce) { .page { transition: none; } }
-@media (max-width: 720px) { .barra-data { display: none !important; } }
-@media print { .barra-data, .pergunta-data, .nota-ja-misturei { display: none !important; } }
+@media print { .pergunta-data, .nota-ja-misturei { display: none !important; } }
 
 /* Folha de impressão: com receita válida, imprimir sai só ela, numa página */
 .card-head-acoes { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
@@ -3483,12 +3476,6 @@ html.pedindo-data .page, html.pedindo-data .mobile-nav { filter: blur(6px); opac
   </nav>
 
   <section id="proximo-passo" class="proximo-passo" aria-live="polite" hidden></section>
-
-  <div id="barra-data" class="barra-data" hidden>
-    <span class="barra-data-rot">Asse a primeira</span>
-    <strong id="barra-data-txt"></strong>
-    <button type="button" id="btn-trocar-data">Trocar data</button>
-  </div>
 
   <section id="bento-stage" class="bento-stage" aria-label="Calculadora compacta"></section>
   <div id="inv-banner" class="inv-banner" hidden>
@@ -3911,61 +3898,13 @@ html.pedindo-data .page, html.pedindo-data .mobile-nav { filter: blur(6px); opac
       <details class="card acc-card" id="sec-hora" data-tab="agenda">
         <summary class="acc-summary">
           <div class="card-title-group">
-            <h2>Tenho hora marcada</h2>
-            <span class="card-sub">Diga quando sai a primeira pizza: o app propõe três jeitos de chegar lá e monta a receita.</span>
+            <h2>Quando</h2>
+            <span class="card-sub" id="quando-sub">Diga quando sai a primeira pizza: o app propõe três jeitos de chegar lá e monta as etapas.</span>
           </div>
           <svg class="adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </summary>
         <div class="acc-body">
-          <div class="hm-topo">
-            <div><label class="field-label" for="hmData">Data da 1ª pizza</label><span class="input-wrap"><input type="date" id="hmData"></span></div>
-            <div><label class="field-label" for="hmHora">Hora da 1ª pizza</label><span class="input-wrap"><input type="time" id="hmHora"></span></div>
-          </div>
-          <div class="hm-perguntas">
-            <div>
-              <span class="field-label" id="hm-gel-rot">Horas de geladeira</span>
-              <div class="hm-gel" role="group" aria-labelledby="hm-gel-rot">
-                <button type="button" data-hm-gel="" aria-pressed="true">Tanto faz</button>
-                <button type="button" data-hm-gel="0" aria-pressed="false">Sem geladeira</button>
-                <button type="button" data-hm-gel="24" aria-pressed="false">24h</button>
-                <button type="button" data-hm-gel="48" aria-pressed="false">48h</button>
-                <button type="button" data-hm-gel="72" aria-pressed="false">72h</button>
-              </div>
-            </div>
-            <div>
-              <label class="field-label" for="hmTemp">Temperatura ambiente</label>
-              <div class="stepper hm-temp">
-                <button type="button" class="step-btn" id="hmTempMenos" aria-label="Diminuir temperatura ambiente">−</button>
-                <span class="stepper-val"><input id="hmTemp" inputmode="decimal"><span class="unit">°C</span></span>
-                <button type="button" class="step-btn" id="hmTempMais" aria-label="Aumentar temperatura ambiente">+</button>
-              </div>
-            </div>
-          </div>
-          <div class="hm-janela">
-            <span id="hm-janela-txt"></span>
-            <button type="button" class="hm-link" id="hm-alterar" aria-expanded="false" aria-controls="hm-cfg">Alterar</button>
-          </div>
-          <div class="hm-cfg" id="hm-cfg" hidden>
-            <label>Mexer na massa a partir de<select id="hm-ini"></select></label>
-            <label>até<select id="hm-fim"></select></label>
-            <label>Hora livre<select id="hm-livre"></select></label>
-          </div>
-          <div id="out-hm"></div>
-        </div>
-      </details>
-      <p class="nota-ja-misturei" id="nota-ja-misturei" hidden>Já misturou a massa e quer saber quanto falta? <button type="button" class="link-inline" id="btn-ja-misturei">Já misturei a massa</button></p>
-
-      <!-- CRONOGRAMA DE TRÁS PARA A FRENTE -->
-      <details class="card acc-card" id="sec-cronograma" data-tab="agenda">
-        <summary class="acc-summary">
-          <div class="card-title-group">
-            <h2>Cronograma</h2>
-            <span class="card-sub">Parte da hora da primeira pizza e volta até a mistura, usando o total e a geladeira da fórmula.</span>
-          </div>
-          <svg class="adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="acc-body">
-          <div class="fields-flow">
+          <div class="fields-flow" id="quando-campos">
             <div class="field">
               <div class="field-head">
                 <label class="field-label" for="dataPizza">Data da 1ª pizza</label>
@@ -3998,6 +3937,36 @@ html.pedindo-data .page, html.pedindo-data .mobile-nav { filter: blur(6px); opac
               <span class="hint" id="hint-depois"></span>
             </div>
           </div>
+          <div class="hm-perguntas">
+            <div>
+              <span class="field-label" id="hm-gel-rot">Horas de geladeira</span>
+              <div class="hm-gel" role="group" aria-labelledby="hm-gel-rot">
+                <button type="button" data-hm-gel="" aria-pressed="true">Tanto faz</button>
+                <button type="button" data-hm-gel="0" aria-pressed="false">Sem geladeira</button>
+                <button type="button" data-hm-gel="24" aria-pressed="false">24h</button>
+                <button type="button" data-hm-gel="48" aria-pressed="false">48h</button>
+                <button type="button" data-hm-gel="72" aria-pressed="false">72h</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="hmTemp">Temperatura ambiente</label>
+              <div class="stepper hm-temp">
+                <button type="button" class="step-btn" id="hmTempMenos" aria-label="Diminuir temperatura ambiente">−</button>
+                <span class="stepper-val"><input id="hmTemp" inputmode="decimal"><span class="unit">°C</span></span>
+                <button type="button" class="step-btn" id="hmTempMais" aria-label="Aumentar temperatura ambiente">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="hm-janela">
+            <span id="hm-janela-txt"></span>
+            <button type="button" class="hm-link" id="hm-alterar" aria-expanded="false" aria-controls="hm-cfg">Alterar</button>
+          </div>
+          <div class="hm-cfg" id="hm-cfg" hidden>
+            <label>Mexer na massa a partir de<select id="hm-ini"></select></label>
+            <label>até<select id="hm-fim"></select></label>
+            <label>Hora livre<select id="hm-livre"></select></label>
+          </div>
+          <div id="out-hm"></div>
           <div id="out-cron"></div>
           <ul class="notas">
             <li>Total = ambiente antes + geladeira + descanso final. No tempo efetivo, a geladeira conta 10% do tempo, ou o fator real quando ele está ligado nas opções avançadas.</li>
@@ -4005,6 +3974,7 @@ html.pedindo-data .page, html.pedindo-data .mobile-nav { filter: blur(6px); opac
           </ul>
         </div>
       </details>
+      <p class="nota-ja-misturei" id="nota-ja-misturei" hidden>Já misturou a massa e quer saber quanto falta? <button type="button" class="link-inline" id="btn-ja-misturei">Já misturei a massa</button></p>
 
       <!-- TEMPERATURA DA ÁGUA (DDT) -->
       <details class="card acc-card" id="sec-ddt" data-tab="agenda">
@@ -4485,7 +4455,7 @@ function planejar(totalH, geladeiraH, depoisH, pizzaMs, f) {
   const mix = entra - min(rpre);
   return { ok: true, erro: "", rpre, total: totalH, efetivas, mix, entra, sai, pizza: pizzaMs };
 }
-/* Tenho hora marcada: três jeitos de começar para uma hora de pizza já marcada.
+/* Quando (hora marcada): três jeitos de começar para uma hora de pizza já marcada.
    Horas em ms de calendário (Date.UTC), como o cronograma. Só escolhe horários: a fórmula não muda. */
 const HM_H = 3600000;
 const HM_ANTES = 2; // horas fora antes da geladeira
@@ -4810,8 +4780,7 @@ function selfTest() {
     });
     if (chosen === "agenda") {
       if ($("sec-hora")) $("sec-hora").open = true;
-      if ($("sec-cronograma")) $("sec-cronograma").open = true;
-      if ($("sec-ddt")) $("sec-ddt").open = true;
+        if ($("sec-ddt")) $("sec-ddt").open = true;
     } else if (chosen === "ferramentas") {
       if ($("sec-mix")) $("sec-mix").open = true;
     } else if (chosen === "ajustes" && $("sec-ajustes")) {
@@ -5269,7 +5238,7 @@ function selfTest() {
     return bar;
   }
 
-  /* Tenho hora marcada: estado da tela, preferências no aparelho e previsão do tempo. */
+  /* Quando (hora marcada): estado da tela, preferências no aparelho e previsão do tempo. */
   const hm = { sel: null, inicios: {}, chavePizza: null, prev: null, prevMsg: "", aplicado: "" };
   const hmCfg = (() => {
     const base = { ini: 7, fim: 23, livre: null, gel: null, usado: null };
@@ -5358,11 +5327,11 @@ function selfTest() {
     return { pizza, lista, indicada, jan, usado };
   }
 
+  // Devolve true quando mostrou as etapas da opção escolhida, que ainda não é a receita em uso:
+  // aí a lista da receita calculada fica de fora, para o bloco Quando ter uma lista de etapas só.
   function renderHoraMarcada(r) {
     const el = $("out-hm");
-    if (!el) return;
-    if (document.activeElement !== $("hmData")) $("hmData").value = brParaIso(state.dataPizza);
-    if (document.activeElement !== $("hmHora")) $("hmHora").value = state.horaPizza;
+    if (!el) return false;
     $("hm-janela-txt").innerHTML = "Mexer na massa das <strong>" + hmCfg.ini + "h às " + hmCfg.fim + "h</strong> · Hora livre: <strong>" +
       (hmCfg.livre === null ? "não definida" : hmCfg.livre + "h") + "</strong>";
     const d = hmOpcoes(r);
@@ -5371,10 +5340,11 @@ function selfTest() {
       b.setAttribute("aria-pressed", v === hmCfg.gel ? "true" : "false");
     });
     if (document.activeElement !== $("hmTemp")) $("hmTemp").value = vg(state.temp);
-    if (!d) { el.innerHTML = "<p class='hm-nota' style='margin-top:0.85rem'>Informe a data, a hora e o descanso final para ver as opções.</p>"; return; }
+    if (!d) { el.dataset.html = ""; el.innerHTML = "<p class='hm-nota' style='margin-top:0.85rem'>Informe a data, a hora e o descanso final para ver as opções.</p>"; return false; }
     if (!d.indicada) {
+      el.dataset.html = "";
       el.innerHTML = "<div class='callout warn'><strong>Não cabe mais nenhuma opção:</strong> para essa hora de pizza" + (hmCfg.gel === null ? "" : " e essa geladeira") + ", a mistura teria de começar antes de agora ou fora do horário de mexer na massa.</div>";
-      return;
+      return false;
     }
     const gramas = (g) => g === null ? "–" : fmt(g, 2) + "g";
     let h = "<div class='hm-tiles'>";
@@ -5434,7 +5404,10 @@ function selfTest() {
       "<button type='button' class='hm-kpi' data-hm='temp'><b>" + esc(fmtN(o.temp)) + "°C</b><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura ambiente (toque para mudar)") + "</span></button></div>";
     const fGel = state.gelReal && !r.fe.tGel ? fatorGeladeira(r.nTg, o.temp) : null;
     const plano = planejar(o.total, o.geladeira, r.nDepois, d.pizza, fGel);
-    if (plano.ok) h += linhasPlano(plano, o.geladeira, r.nDepois);
+    // Mesmo tempo total e mesma geladeira da receita: as etapas são as da receita, que vêm logo abaixo.
+    const mesmaReceita = emUso || (!isNaN(r.nTot) && Math.abs(o.total - r.nTot) < 0.25 && Math.abs(o.geladeira - (isNaN(r.nF) ? 0 : r.nF)) < 0.25);
+    const etapasProprias = plano.ok && !mesmaReceita;
+    if (etapasProprias) h += "<p class='timeline-heading'>Etapas desta opção</p>" + linhasPlano(plano, o.geladeira, r.nDepois);
     h += emUso ? "<button type='button' class='btn-prim' data-hm='usar' disabled>Esta receita está em uso</button>" : "<button type='button' class='btn-prim' data-hm='usar'>Usar esta receita</button>";
     if (hm.aplicado) h += "<p class='hm-nota' role='status'>" + esc(hm.aplicado) + "</p>";
     h += "<button type='button' class='btn-ghost' data-hm='prev'>" + (hm.prev ? "Atualizar a previsão do tempo" : "Usar a previsão do tempo") + "</button>";
@@ -5442,7 +5415,10 @@ function selfTest() {
     h += "<p class='hm-fonte'>" + (hm.prev ? "Previsão: Open-Meteo.com (CC BY 4.0), média das horas em que a massa fica fora da geladeira." :
       "Sem a previsão, vale a temperatura ambiente marcada acima.") + "</p>";
     h += "</div>";
-    el.innerHTML = h;
+    // Só troca o HTML quando ele muda: um render vindo do blur de um campo não pode
+    // substituir o botão que a pessoa está clicando, senão o clique se perde.
+    if (el.dataset.html !== h) { el.innerHTML = h; el.dataset.html = h; }
+    return etapasProprias;
   }
 
   function hmBuscarPrevisao() {
@@ -5543,8 +5519,6 @@ function selfTest() {
       const v = parseNum($("hmTemp").value);
       if (!isNaN(v) && v >= 15 && v <= 35) { $("temp").value = $("hmTemp").value; render(); }
     });
-    $("hmData").addEventListener("input", () => { if ($("hmData").value) { $("dataPizza").value = $("hmData").value; render(); } });
-    $("hmHora").addEventListener("input", () => { if ($("hmHora").value) { $("horaPizza").value = $("hmHora").value; render(); } });
     $("out-hm").addEventListener("click", (e) => {
       const b = e.target.closest("[data-hm]");
       if (!b || b.disabled) return;
@@ -6328,7 +6302,8 @@ function selfTest() {
       $("out-real").innerHTML = html;
     } else secReal.hidden = true;
 
-    // Cronograma
+    // Quando: as opções da hora marcada e, abaixo, uma lista de etapas só
+    const etapasDaOpcao = renderHoraMarcada(r);
     let cron = "";
     if (r.cronOk && r.totalFormula === null) {
       cron += "<div class='callout info'><strong>Falta a receita:</strong> complete os campos da massa para ver os horários.</div>";
@@ -6341,7 +6316,7 @@ function selfTest() {
         ? "<div class='callout warn'>O dia de pizza já passou: escolha outra data ou hora acima.</div>"
         : "<div class='callout warn'>A mistura estava marcada para " + esc(fmtMoment(r.plano.mix)) + ": se ainda não misturou, mude a data ou a hora da pizza.</div>";
     }
-    if (r.plano && r.plano.ok) {
+    if (r.plano && r.plano.ok && !etapasDaOpcao) {
       cron += "<p class='timeline-heading'>" + (st.modo === "inverso" ? "Pela fórmula, com o fermento informado" : "Pela receita calculada") + "</p>" + linhasPlano(r.plano, r.nF, r.nDepois) +
         "<div class='lembretes'><button type='button' class='btn-ghost' data-lembretes='1'>Lembretes na agenda</button>" +
         "<span class='hint'>Baixa um arquivo com dois avisos: " + esc(r.nF > 0 ? "tirar da geladeira" : "dividir") + " e assar.</span></div>";
@@ -6352,8 +6327,10 @@ function selfTest() {
     if (r.planoReal && r.planoReal.ok) {
       cron += "<p class='timeline-heading'>Cronograma real, com o tempo total informado</p>" + linhasPlano(r.planoReal, r.nF, r.nDepois);
     }
-    $("out-cron").innerHTML = cron;
-    renderHoraMarcada(r);
+    if ($("out-cron").dataset.html !== cron) { $("out-cron").innerHTML = cron; $("out-cron").dataset.html = cron; }
+    $("quando-sub").textContent = r.plano && r.plano.ok && st.modo !== "inverso"
+      ? "Misture " + fmtMomentPlain(r.plano.mix) + " para assar " + fmtMomentPlain(r.plano.pizza) + "."
+      : "Diga quando sai a primeira pizza: o app propõe três jeitos de chegar lá e monta as etapas.";
     ultimoPlano = r.plano && r.plano.ok ? { p: r.plano, nF: r.nF, nDepois: r.nDepois } : null;
     renderProximoPasso();
     renderVista();
@@ -6890,7 +6867,7 @@ function selfTest() {
   function bind() {
     const MAX_BY_KEY = { n: 100, peso: 2000, farinhaTotal: 25000, farinhaInv: 25000, fermentoInv: 5000, decorridas: 96, depois: 48, ddt: 40, tFarinha: 45, atrito: 30 };
     document.querySelectorAll("input, select, textarea").forEach((el) => {
-      if (el.closest("#painel-pessoal") || el.closest("#sec-mix") || el.closest("#sec-glossario") || el.closest("#bento-sheet-overlay") || el.closest("#sec-ajustes") || el.closest("#sec-hora")) return;
+      if (el.closest("#painel-pessoal") || el.closest("#sec-mix") || el.closest("#sec-glossario") || el.closest("#bento-sheet-overlay") || el.closest("#sec-ajustes") || (el.closest("#sec-hora") && !el.closest("#quando-campos"))) return;
       if (el.name === "sgBase" || el.name === "sgUnid" || el.name === "vista" || el.closest("#pergunta-data")) return;
       el.addEventListener("input", () => {
         const k = el.dataset.key;
@@ -6951,7 +6928,7 @@ function selfTest() {
       render();
     });
 
-    document.querySelectorAll("#card-essencial .stepper .step-btn, #card-fermentacao .stepper .step-btn, #sec-cronograma .stepper .step-btn, #sec-ddt .stepper .step-btn, #sec-equivalencia .stepper .step-btn").forEach((btn) => {
+    document.querySelectorAll("#card-essencial .stepper .step-btn, #card-fermentacao .stepper .step-btn, #quando-campos .stepper .step-btn, #sec-ddt .stepper .step-btn, #sec-equivalencia .stepper .step-btn").forEach((btn) => {
       const id = btn.closest(".stepper").dataset.stepFor;
       const dir = Number(btn.dataset.dir);
       let delayTimer = null;
@@ -7103,7 +7080,7 @@ function selfTest() {
     $("proximo-passo").addEventListener("click", (e) => {
       if (!e.target.closest("[data-pp-agenda]")) return;
       setMobileTab("agenda");
-      const sec = $("sec-cronograma");
+      const sec = $("sec-hora");
       if (sec) { sec.open = true; sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
 
@@ -7639,10 +7616,6 @@ function selfTest() {
     document.documentElement.dataset.vista = v;
     const radio = document.querySelector("input[name=vista][value=" + v + "]");
     if (radio && !radio.checked) radio.checked = true;
-    const ms = pizzaMarcadaMs();
-    const mostraData = v === "tempo" && state.modo !== "inverso" && planoEscolhido && !isNaN(ms);
-    $("barra-data").hidden = !mostraData;
-    if (mostraData) $("barra-data-txt").textContent = fmtMoment(ms);
     $("nota-ja-misturei").hidden = !(v === "tempo" && state.modo !== "inverso");
   }
   function abrirPerguntaData() {
@@ -7669,7 +7642,6 @@ function selfTest() {
   }
   function abrirCartoesDoTempo() {
     if ($("sec-hora")) $("sec-hora").open = true;
-    if ($("sec-cronograma")) $("sec-cronograma").open = true;
   }
   function irParaReceita() {
     vista = "receita";
@@ -7703,7 +7675,7 @@ function selfTest() {
       vista = "tempo";
       state.modo = "direto";
       abrirCartoesDoTempo();
-      focoAntesDaPergunta = $("btn-trocar-data");
+      focoAntesDaPergunta = $("sec-hora").querySelector("summary");
       syncForm();
       render();
       fecharPerguntaData();
@@ -7718,7 +7690,6 @@ function selfTest() {
       if (e.shiftKey && i === 0) { e.preventDefault(); foco[foco.length - 1].focus(); }
       else if (!e.shiftKey && i === foco.length - 1) { e.preventDefault(); foco[0].focus(); }
     });
-    $("btn-trocar-data").addEventListener("click", abrirPerguntaData);
     $("btn-ja-misturei").addEventListener("click", () => {
       vista = "tempo";
       state.modo = "inverso";
