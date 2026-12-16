@@ -11,9 +11,9 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Os dois modos do app | **Receita** e **Tempo** | Sempre ditos como modos: "modo Receita", "modo Tempo". O seletor do topo leva o rótulo "Modo". No modo Tempo a primeira pergunta é "Quando sai a primeira pizza?"; a conta de quem já pôs o fermento se chama "Já misturei a massa" e fica dentro do modo Tempo. |
 | As duas colunas do computador | Você marca · O app calcula | Numeradas 1 e 2. |
 | Abas do celular | Receita · Cronograma · Ferramentas · Ajustes | A aba Cronograma abre no bloco Quando. |
-| Painel de opções extras | Opções avançadas | No botão do topo, "Opções". |
+| Painel de opções extras | Opções avançadas | Botão no fim de Fermentação e fórmula e folha do celular. Na versão enxuta guarda também sal, gordura, farinha integral e levas. O botão "Opções" do topo saiu em 16/12/2026. |
 | Receita guardada na conta | Minhas receitas | "Salvar esta receita", "Receita salva.", "Nome da receita". "Massa" fica para a massa de verdade. |
-| Receitas de partida | Receitas prontas | "Da receita" na preferência de fermento. |
+| Receitas de partida | Receitas prontas | O tipo de fermento escolhido fica lembrado no aparelho e vale ao tocar numa receita pronta (16/12/2026; antes, preferência em Ajustes). |
 | Bola de massa | Bolas | "Bolas (panetti)" só no rótulo principal; "panetto" e "panetti" só no glossário. |
 | Dois tamanhos de bola | Peso 1 · Peso 2 | "Bolas do peso 2", "Peso 2". |
 | Gordura | Gordura (azeite) | Igual em toda a página, também no cartão pequeno do celular (decidido em 12/12/2026, em vez de "Azeite"). "Sem gordura (0)" fica. |
@@ -45,7 +45,10 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Horário fixo da pessoa | Hora livre | Botão "Na minha hora livre (20h)". |
 | Hora da primeira pizza no celular | Asse a primeira: hoje, 13h | No cartão de cima do celular, igual à etapa (14/12/2026; antes "Forno: hoje, 13:00"). |
 | Regra da geladeira | A geladeira conta 10% do tempo | A mesma frase em toda a página, também no "Limite da fórmula" e no glossário (14/12/2026). |
-| Temperatura automática | Automático | Botão ao lado da temperatura ambiente (antes "Auto"). |
+| Buscar a temperatura | Buscar temperatura | Botão ao lado da temperatura ambiente, no cartão do celular e no bloco Quando (16/12/2026; junta "Automático" e "Usar a previsão do tempo"). Põe no campo a temperatura de agora; com a pizza nos próximos 16 dias, as opções do Quando usam a previsão das horas da massa. |
+| Versão da tela | Versão completa | Chave em Ajustes, grupo Tela, desligada de saída: desligada, a tela é a enxuta. No pé da tela enxuta, "Ver todos os cartões" liga a mesma chave (16/12/2026). |
+| Grupos de Ajustes | Tela · Balança · Aparência · Conta e ajuda | "Precisão da balança" em Balança; "Claro ou escuro" e "Cores" em Aparência; "Entrou como ..." e "Sair" em Conta e ajuda. |
+| Botão de Ajustes no computador | Ajustes | No cabeçalho, ao lado de Minhas receitas; substitui os botões Claro e Opções (16/12/2026). |
 | Dia da semana | Por extenso | "segunda 14/12, 10h" nas opções do bloco Quando, como nas etapas. |
 | Página | "Pizzabronz · calculadora de fermento para pizza" | Subtítulo: "Fermento, pesos, água e horários da sua massa." |
 
@@ -104,8 +107,10 @@ Reportar no GitHub ⇒ Copiar relato
 \bex\.|\bvs\. ⇒ por extenso
 tempo após a geladeira ⇒ Descanso final
 é nosso ⇒ próprio
->Auto< ⇒ Automático
+>Auto< ⇒ Buscar temperatura
 \b(dom|seg|ter|qua|qui|sex|sáb) \d{2}/ ⇒ dia da semana por extenso [tela]
 Tenho hora marcada ⇒ Quando
 Trocar data ⇒ campos de data no bloco Quando
+Usar a previsão do tempo|Atualizar a previsão do tempo|Usar temperatura local automática ⇒ Buscar temperatura
+Fermento ao escolher receita pronta ⇒ tipo de fermento lembrado no aparelho
 ```
