@@ -6,7 +6,7 @@ Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o
 
 ## O que há aqui
 
-O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js`, `vercel.json`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
+O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js`, `vercel.json`, `robots.txt`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
 
 Para achar código, busque pelo nome; os números de linha mudam a cada mudança:
 
@@ -41,6 +41,10 @@ Cada abertura da página avisa `api/visita.js` (pelo `visita.js` da raiz), que g
 6. Se mexeu em `scripts/publicar.py`: `python3 -X utf8 scripts/publicar.py --testar`. Não publica nada.
 
 A área pessoal não se testa na nuvem: precisa da biblioteca do Supabase em `cdn.jsdelivr.net` (versão fixa 2.120.0), que a rede da nuvem hoje bloqueia, e de um usuário criado à mão no projeto Bronzatto. Mudança nela se diz no PR como não testada.
+
+## Robôs de IA (15/12/2026)
+
+O `robots.txt` barra os robôs de treino de IA (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) e deixa os buscadores entrarem; leva `Content-Usage: train-ai=n`, que o `vercel.json` repete como cabeçalho em toda resposta. Padrão comum aos sites do Bronza (vault, `20 - Dev/Padrões comuns`); mudar aqui é mudar lá antes.
 
 ## Como entregar
 
