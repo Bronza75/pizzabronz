@@ -1,5 +1,5 @@
 # O que nunca sobe para pizzabronz.com.
-# O site é index.html, favicon.svg, supabase-config.js, vercel.json, robots.txt e o registro de visitas.
+# O site é index.html, visita.js, api/visita.js, termos.html, privacidade.html, robots.txt, favicon.svg, supabase-config.js e vercel.json.
 /README.md
 /TEXTOS.md
 /scripts
