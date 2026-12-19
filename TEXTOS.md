@@ -49,7 +49,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Buscar a temperatura | Buscar temperatura | Botão ao lado da temperatura ambiente, no cartão do celular e no bloco Quando (16/12/2026; junta "Automático" e "Usar a previsão do tempo"). Põe no campo a temperatura de agora; com a pizza nos próximos 16 dias, as opções do Quando usam a previsão das horas da massa. |
 | Versão da tela | Versão completa | Chave em Ajustes, grupo Tela, desligada de saída: desligada, a tela é a enxuta. No pé da tela enxuta, "Ver todos os cartões" liga a mesma chave (16/12/2026). |
 | Grupos de Ajustes | Tela · Balança · Aparência · Conta e ajuda | "Precisão da balança" em Balança; "Claro ou escuro" e "Cores" em Aparência; "Entrou como ..." e "Sair" em Conta e ajuda. |
-| Paleta do Café Sospeso | Verde-oliva | Em Ajustes → Aparência → Cores, com “Café Sospeso” como descrição. |
+| Paletas | Petróleo · Verde · Azul · Verde-oliva | Em Ajustes → Aparência → Cores, com amostras e o nome de cada paleta. Verde-oliva é a padrão. |
 | Massa pela farinha | Partir da farinha | Chave em Opções avançadas na versão enxuta, no lugar do seletor Bolas · Farinha do topo de Sua massa (16/12/2026). Na versão completa o seletor continua. |
 | Botão de Ajustes no computador | Ajustes | No cabeçalho, ao lado de Minhas receitas; substitui os botões Claro e Opções (16/12/2026). |
 | Dia da semana | Por extenso | "segunda 14/12, 10h" nas opções do bloco Quando, como nas etapas. |

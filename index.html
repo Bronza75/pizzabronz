@@ -86,7 +86,7 @@
 
   /* amostras do seletor: destaque claro, destaque escuro, neutro */
   --pal-forno-a: #1f6f5c; --pal-forno-b: #5fc3a7; --pal-forno-c: #9a9da1;
-  --pal-manjericao-a: #3b7a2a; --pal-manjericao-b: #95d47a; --pal-manjericao-c: #9a9da1;
+  --pal-manjericao-a: #16713A; --pal-manjericao-b: #7BE29D; --pal-manjericao-c: #E1F5E6;
   --pal-bancada-a: #1556e8; --pal-bancada-b: #6d9ffe; --pal-bancada-c: #9a9da1;
   --pal-verde-oliva-a: #3E4E4A; --pal-verde-oliva-b: #794327; --pal-verde-oliva-c: #EDBF80;
 
@@ -194,8 +194,26 @@ html[data-resolved-mode="dark"] {
 /* Cores de cada paleta */
 html[data-palette="forno"][data-resolved-mode="light"] { --accent: #1f6f5c; --btn-prim-ink: #ffffff; }
 html[data-palette="forno"][data-resolved-mode="dark"] { --accent: #5fc3a7; --btn-prim-ink: #08231b; }
-html[data-palette="manjericao"][data-resolved-mode="light"] { --accent: #3b7a2a; --btn-prim-ink: #ffffff; }
-html[data-palette="manjericao"][data-resolved-mode="dark"] { --accent: #95d47a; --btn-prim-ink: #14270b; }
+html[data-palette="manjericao"][data-resolved-mode="light"] {
+  --bg: var(--pal-manjericao-c);
+  --card: #F7FFF8;
+  --pop: var(--card);
+  --inset: #EAF8ED;
+  --field-bg: var(--card);
+  --ink: #152D1D;
+  --accent: var(--pal-manjericao-a);
+  --btn-prim-ink: #FFFFFF;
+}
+html[data-palette="manjericao"][data-resolved-mode="dark"] {
+  --bg: #0D2116;
+  --card: #152D1F;
+  --pop: #203E2C;
+  --inset: #1A3525;
+  --field-bg: var(--inset);
+  --ink: #EFFAF0;
+  --accent: var(--pal-manjericao-b);
+  --btn-prim-ink: #0D2116;
+}
 html[data-palette="bancada"][data-resolved-mode="light"] { --accent: #1556e8; --btn-prim-ink: #ffffff; }
 html[data-palette="bancada"][data-resolved-mode="dark"] { --accent: #6d9ffe; --btn-prim-ink: #08152e; }
 html[data-palette="verde-oliva"][data-resolved-mode="light"] {
@@ -2813,10 +2831,6 @@ a:hover { color: var(--accent-hover); }
   font: 700 var(--fs-sm)/1.2 var(--sans);
   color: var(--ink);
 }
-.pal-desc {
-  font: 400 var(--fs-xs)/1.3 var(--sans);
-  color: var(--muted);
-}
 .ajustes-actions {
   display: flex;
   flex-wrap: wrap;
@@ -4393,23 +4407,19 @@ html[data-palette="verde-oliva"] .topbar {
           <div class="pal-grid" role="group" aria-label="Paleta de cores">
             <button type="button" class="pal-card" data-pal="forno" aria-pressed="false">
               <span class="pal-dots" aria-hidden="true"><span class="pal-dot pd-a"></span><span class="pal-dot pd-b"></span><span class="pal-dot pd-c"></span></span>
-              <span class="pal-title">Forno a Lenha</span>
-              <span class="pal-desc">Verde-sálvia sobre cinza claro</span>
+              <span class="pal-title">Petróleo</span>
             </button>
             <button type="button" class="pal-card" data-pal="manjericao" aria-pressed="false">
               <span class="pal-dots" aria-hidden="true"><span class="pal-dot pd-a"></span><span class="pal-dot pd-b"></span><span class="pal-dot pd-c"></span></span>
-              <span class="pal-title">Manjericão</span>
-              <span class="pal-desc">Verde-folha sobre cinza claro</span>
+              <span class="pal-title">Verde</span>
             </button>
             <button type="button" class="pal-card" data-pal="bancada" aria-pressed="false">
               <span class="pal-dots" aria-hidden="true"><span class="pal-dot pd-a"></span><span class="pal-dot pd-b"></span><span class="pal-dot pd-c"></span></span>
-              <span class="pal-title">Aço</span>
-              <span class="pal-desc">Azul-aço sobre cinza claro</span>
+              <span class="pal-title">Azul</span>
             </button>
             <button type="button" class="pal-card" data-pal="verde-oliva" aria-pressed="false">
               <span class="pal-dots" aria-hidden="true"><span class="pal-dot pd-a"></span><span class="pal-dot pd-b"></span><span class="pal-dot pd-c"></span></span>
               <span class="pal-title">Verde-oliva</span>
-              <span class="pal-desc">Café Sospeso</span>
             </button>
           </div>
           </details>
