@@ -10,7 +10,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 |---|---|---|
 | Os dois modos do app | **Receita** e **Tempo** | Sempre ditos como modos: "modo Receita", "modo Tempo". O seletor do topo leva o rótulo "Modo". No modo Tempo a primeira pergunta é "Quando sai a primeira pizza?"; a conta de quem já pôs o fermento se chama "Já misturei a massa" e fica dentro do modo Tempo. |
 | As duas colunas do computador | Você marca · O app calcula | Numeradas 1 e 2. |
-| Abas do celular | Receita · Cronograma · Ferramentas · Ajustes | A aba Cronograma abre no bloco Quando. |
+| Navegação principal | Menu · Receita · Cronograma · Ferramentas · Ajustes · Minhas receitas | Barra recolhível no computador e gaveta no celular. Cronograma abre no bloco Quando. |
 | Painel de opções extras | Opções avançadas | Botão no fim de Fermentação e fórmula e folha do celular. Na versão enxuta guarda também sal, gordura, farinha integral e levas. O botão "Opções" do topo saiu em 16/12/2026. |
 | Receita guardada na conta | Minhas receitas | "Salvar esta receita", "Receita salva.", "Nome da receita". "Massa" fica para a massa de verdade. |
 | Receitas de partida | Receitas prontas | O tipo de fermento escolhido fica lembrado no aparelho e vale ao tocar numa receita pronta (16/12/2026; antes, preferência em Ajustes). |
@@ -37,7 +37,8 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Geladeira marcada na hora marcada | Horas de geladeira | Tanto faz · Sem geladeira · 24h · 48h · 72h. Ao lado, "Temperatura ambiente". A opção que não serve diz "Você marcou sem geladeira." ou "Não é a geladeira que você marcou." |
 | Plano escolhido na hora marcada | Em uso | Botão "Esta receita está em uso"; aviso "Em uso: Longa, começando ...". |
 | Receitas prontas | Em casa (4 pizzas) · Bronza padrão · Napoletana · Clássica | Cada uma com uma linha de descrição abaixo dos números. Os números dizem de quê: "63% de água", "8h no total", "sal 50g/L". |
-| Pesos redondos para a balança | Arredondar | Botão de liga e desliga no cartão da receita, começa desligado. Ligado, o resumo e a impressão dizem "Pesos arredondados: hidratação real de X%" (e "bolas de Yg" quando o peso muda). Decidido em 12/12/2026. |
+| Receita calculada | Farinha · Água · Sal · Gordura (azeite) · Fermento fresco, Fermento seco ativo ou Fermento instantâneo | O cartão mostra os pesos nessa ordem, com o nome completo do fermento selecionado. |
+| Pesos redondos para a balança | Arredondar | Botão de liga e desliga abaixo dos ingredientes, começa desligado. Ligado, o resumo e a impressão dizem "Pesos arredondados: hidratação real de X%" (e "bolas de Yg" quando o peso muda). Decidido em 12/12/2026. |
 | Folha para imprimir | Imprimir | Botão ao lado de "Copiar resumo"; a impressão sai só a receita, numa página. |
 | Relato de erro | Copiar relato · Copiar relato de problema | Sem link para o GitHub na tela; o selo "Conferência interna OK" só aparece quando a conferência falha. |
 | Limite de cada opção | Último horário para começar | Nota neutra, sem cor de alerta: "...; depois dele, esta opção não cabe mais." (14/12/2026.) |
@@ -48,6 +49,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Buscar a temperatura | Buscar temperatura | Botão ao lado da temperatura ambiente, no cartão do celular e no bloco Quando (16/12/2026; junta "Automático" e "Usar a previsão do tempo"). Põe no campo a temperatura de agora; com a pizza nos próximos 16 dias, as opções do Quando usam a previsão das horas da massa. |
 | Versão da tela | Versão completa | Chave em Ajustes, grupo Tela, desligada de saída: desligada, a tela é a enxuta. No pé da tela enxuta, "Ver todos os cartões" liga a mesma chave (16/12/2026). |
 | Grupos de Ajustes | Tela · Balança · Aparência · Conta e ajuda | "Precisão da balança" em Balança; "Claro ou escuro" e "Cores" em Aparência; "Entrou como ..." e "Sair" em Conta e ajuda. |
+| Paleta do Café Sospeso | Verde-oliva | Em Ajustes → Aparência → Cores, com “Café Sospeso” como descrição. |
 | Massa pela farinha | Partir da farinha | Chave em Opções avançadas na versão enxuta, no lugar do seletor Bolas · Farinha do topo de Sua massa (16/12/2026). Na versão completa o seletor continua. |
 | Botão de Ajustes no computador | Ajustes | No cabeçalho, ao lado de Minhas receitas; substitui os botões Claro e Opções (16/12/2026). |
 | Dia da semana | Por extenso | "segunda 14/12, 10h" nas opções do bloco Quando, como nas etapas. |

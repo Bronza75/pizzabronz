@@ -18,7 +18,7 @@
       else if (oldT === "bento") { m = "light"; p = "manjericao"; }
     }
     if (m !== "auto" && m !== "light" && m !== "dark") m = "auto";
-    if (p !== "forno" && p !== "manjericao" && p !== "bancada") p = "forno";
+    if (p !== "forno" && p !== "manjericao" && p !== "bancada" && p !== "verde-oliva") p = "verde-oliva";
     var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     var resolved = m === "auto" ? (prefersDark ? "dark" : "light") : m;
     document.documentElement.dataset.mode = m;
@@ -27,7 +27,7 @@
   } catch (e) {
     document.documentElement.dataset.mode = "auto";
     document.documentElement.dataset.resolvedMode = "light";
-    document.documentElement.dataset.palette = "forno";
+    document.documentElement.dataset.palette = "verde-oliva";
   }
 })();
 </script>
@@ -44,7 +44,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
-  /* Visual do Caixa v2 (estilo Visor): neutros do molde dos Caixas + visor.css. As três paletas dividem os neutros e mudam só o destaque. */
+  /* Visual do Caixa v2 (estilo Visor): neutros do molde dos Caixas + visor.css. */
   color-scheme: light;
   --bg: #f3f4f6;
   --bg-subtle: rgba(23, 24, 26, 0.06);
@@ -88,6 +88,7 @@
   --pal-forno-a: #1f6f5c; --pal-forno-b: #5fc3a7; --pal-forno-c: #9a9da1;
   --pal-manjericao-a: #3b7a2a; --pal-manjericao-b: #95d47a; --pal-manjericao-c: #9a9da1;
   --pal-bancada-a: #1556e8; --pal-bancada-b: #6d9ffe; --pal-bancada-c: #9a9da1;
+  --pal-verde-oliva-a: #3E4E4A; --pal-verde-oliva-b: #794327; --pal-verde-oliva-c: #EDBF80;
 
   --cold: #2f5f86;
   --cold-soft: color-mix(in srgb, var(--cold) 9%, var(--card));
@@ -190,13 +191,35 @@ html[data-resolved-mode="dark"] {
   --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 16px 40px -8px rgba(0, 0, 0, 0.7);
 }
 
-/* Destaque de cada paleta; os neutros são os mesmos nas três. */
+/* Cores de cada paleta */
 html[data-palette="forno"][data-resolved-mode="light"] { --accent: #1f6f5c; --btn-prim-ink: #ffffff; }
 html[data-palette="forno"][data-resolved-mode="dark"] { --accent: #5fc3a7; --btn-prim-ink: #08231b; }
 html[data-palette="manjericao"][data-resolved-mode="light"] { --accent: #3b7a2a; --btn-prim-ink: #ffffff; }
 html[data-palette="manjericao"][data-resolved-mode="dark"] { --accent: #95d47a; --btn-prim-ink: #14270b; }
 html[data-palette="bancada"][data-resolved-mode="light"] { --accent: #1556e8; --btn-prim-ink: #ffffff; }
 html[data-palette="bancada"][data-resolved-mode="dark"] { --accent: #6d9ffe; --btn-prim-ink: #08152e; }
+html[data-palette="verde-oliva"][data-resolved-mode="light"] {
+  --bg: #EDECE6;
+  --card: #FBFAF5;
+  --pop: var(--card);
+  --inset: #F4F3ED;
+  --field-bg: var(--card);
+  --ink: #202C26;
+  --accent: var(--pal-verde-oliva-a);
+  --btn-prim-ink: #FAF5E9;
+  --dot-flour: var(--pal-verde-oliva-b);
+}
+html[data-palette="verde-oliva"][data-resolved-mode="dark"] {
+  --bg: #202C26;
+  --card: #2F3B35;
+  --pop: #3E4E4A;
+  --inset: #24312C;
+  --field-bg: var(--inset);
+  --ink: #FAF5E9;
+  --accent: #AFC4B1;
+  --btn-prim-ink: #202C26;
+  --dot-flour: var(--pal-verde-oliva-c);
+}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 
@@ -1974,11 +1997,6 @@ details.acc-card .acc-body {
   line-height: 1.45;
 }
 
-/* Mobile bottom quick-nav */
-.mobile-nav {
-  display: none;
-}
-
 /* Lower Full-Width Reference Area */
 .lower-stack {
   display: flex;
@@ -2747,7 +2765,7 @@ a:hover { color: var(--accent-hover); }
 .ajustes-group:last-child { margin-bottom: 0; }
 .pal-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
 }
 .pal-card {
@@ -2788,6 +2806,9 @@ a:hover { color: var(--accent-hover); }
 .pal-card[data-pal="bancada"] .pd-a { background: var(--pal-bancada-a); }
 .pal-card[data-pal="bancada"] .pd-b { background: var(--pal-bancada-b); }
 .pal-card[data-pal="bancada"] .pd-c { background: var(--pal-bancada-c); }
+.pal-card[data-pal="verde-oliva"] .pd-a { background: var(--pal-verde-oliva-a); }
+.pal-card[data-pal="verde-oliva"] .pd-b { background: var(--pal-verde-oliva-b); }
+.pal-card[data-pal="verde-oliva"] .pd-c { background: var(--pal-verde-oliva-c); }
 .pal-title {
   font: 700 var(--fs-sm)/1.2 var(--sans);
   color: var(--ink);
@@ -2826,7 +2847,7 @@ a:hover { color: var(--accent-hover); }
 
 /* Responsive */
 @media (max-width: 980px) {
-  .page { padding: 0.9rem 0.9rem 5.25rem; }
+  .page { padding: 0.9rem 0.9rem 2rem; }
   .topbar {
     gap: 0.55rem 0.75rem;
     padding-bottom: 0.7rem;
@@ -2885,7 +2906,7 @@ a:hover { color: var(--accent-hover); }
     padding: 0.5rem 0.5rem;
     font-size: var(--fs-sm);
   }
-  html[data-mobile-tab="receita"] .page { padding: 0.45rem 0.75rem 5.1rem; }
+  html[data-mobile-tab="receita"] .page { padding: 0.45rem 0.75rem 2rem; }
   html[data-mobile-tab="receita"] .topbar {
     align-items: center;
     padding-bottom: 0.4rem;
@@ -2905,8 +2926,6 @@ a:hover { color: var(--accent-hover); }
   html[data-mobile-tab="receita"] .theme-cycle-btn { min-height: 40px; padding: 0.35rem 0.65rem; font-size: var(--fs-xs); }
   html[data-mobile-tab="receita"] #btn-pessoal { min-height: 40px; padding: 0.25rem 0.45rem; font-size: var(--fs-xs); }
   html[data-mobile-tab="receita"] .workbench { gap: 0.55rem; }
-  #btn-ajustes-topo { display: none; }
-  html[data-versao="enxuta"] .mobile-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   html[data-mobile-tab="receita"][data-modo="direto"] #bento-stage {
     display: flex;
@@ -2945,6 +2964,7 @@ a:hover { color: var(--accent-hover); }
   html[data-mobile-tab="receita"] #sec-resumo,
   html[data-mobile-tab="receita"] details.formula-card,
   html[data-mobile-tab="receita"] #sec-ajustes { display: none !important; }
+}
 
   html[data-mobile-tab="agenda"] .preset-bar,
   html[data-mobile-tab="agenda"] .top-actions .segmented,
@@ -3000,45 +3020,6 @@ a:hover { color: var(--accent-hover); }
   html[data-mobile-tab="ajustes"] #sec-tabela,
   html[data-mobile-tab="ajustes"] #sec-resumo,
   html[data-mobile-tab="ajustes"] details.formula-card { display: none !important; }
-  .mobile-nav {
-    position: fixed;
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    z-index: 30;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.25rem;
-    padding: 0.3rem;
-    background: var(--card);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-  }
-  .mobile-nav-btn {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font: 600 var(--fs-xs)/1.15 var(--sans);
-    min-height: 44px;
-    padding: 0.38rem 0.25rem;
-    border-radius: calc(var(--radius) - 5px);
-    cursor: pointer;
-    text-align: center;
-    white-space: nowrap;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.18rem;
-  }
-  .mobile-nav-btn[aria-current="true"] {
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 700;
-  }
-}
-
 @media (max-width: 640px) {
   .recipe-table thead {
     position: absolute;
@@ -3386,7 +3367,7 @@ h1 { font-weight: 700; }
 }
 @media print {
   body { background: #fff; color: #111; }
-  body::before, .preset-bar, .col-inputs, .segmented, .chip-arred, .theme-cycle-btn, .mobile-nav, #bento-stage, #inv-banner, #bento-sheet-overlay, #btn-ajustes-topo, .ver-todos, .btn-prim, .btn-ghost, .btn-danger, details.formula-card, #sec-resumo, #sec-mix, #sec-glossario, #btn-pessoal, #painel-pessoal { display: none !important; }
+  body::before, .preset-bar, .col-inputs, .segmented, .chip-arred, .theme-cycle-btn, #bento-stage, #inv-banner, #bento-sheet-overlay, .ver-todos, .btn-prim, .btn-ghost, .btn-danger, details.formula-card, #sec-resumo, #sec-mix, #sec-glossario, #btn-pessoal, #painel-pessoal { display: none !important; }
   .workbench { display: block; }
   .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-bottom: 1rem; }
 }
@@ -3407,7 +3388,7 @@ h1 { font-weight: 700; }
 .pergunta-data-ok { min-width: 10rem; min-height: 46px; justify-content: center; }
 .pergunta-data-sair { display: block; margin: 0.9rem auto 0; font-size: 0.9rem; min-height: 32px; }
 .page { transition: filter 0.25s ease, opacity 0.25s ease; }
-html.pedindo-data .page, html.pedindo-data .mobile-nav { filter: blur(6px); opacity: 0.5; pointer-events: none; user-select: none; }
+html.pedindo-data .page, html.pedindo-data .side-rail { filter: blur(6px); opacity: 0.5; pointer-events: none; user-select: none; }
 @media (prefers-reduced-motion: reduce) { .page { transition: none; } }
 @media print { .pergunta-data, .nota-ja-misturei { display: none !important; } }
 
@@ -3458,7 +3439,7 @@ html[data-versao="enxuta"] #sec-tabela,
 html[data-versao="enxuta"] #sec-resumo,
 html[data-versao="enxuta"] details.formula-card,
 html[data-versao="enxuta"] #btn-reset,
-html[data-versao="enxuta"] .mobile-nav-btn[data-tab="ferramentas"],
+html[data-versao="enxuta"] .area-nav-btn[data-tab="ferramentas"],
 html[data-versao="completa"] .ver-todos { display: none !important; }
 html[data-versao="completa"] .so-enxuta,
 html[data-versao="enxuta"] #card-essencial > .card-head > .segmented { display: none !important; }
@@ -3474,6 +3455,129 @@ html[data-versao="enxuta"] #card-essencial > .card-head > .segmented { display: 
 .ajustes-cores { margin-top: 0.75rem; }
 .ajustes-cores > summary { cursor: pointer; font-size: var(--fs-sm); font-weight: 600; padding: 0.35rem 0; }
 .ajustes-cores > .pal-grid { margin-top: 0.5rem; }
+
+.receita-pesos {
+  display: grid;
+  gap: 0.55rem;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  background: var(--card);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+}
+.receita-pesos h2 { margin: 0; font-size: var(--fs-lg); }
+.receita-pesos .res-grid { margin-bottom: 0; }
+.receita-pesos .chip-arred { justify-self: start; }
+#detalhes-receita:not(:empty) { margin-top: 0.75rem; }
+
+.side-rail, #btn-menu, .menu-drawer:not([open]) { display: none; }
+.area-nav { display: grid; gap: 0.25rem; }
+.area-nav-btn, .area-nav-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font: 600 var(--fs-sm)/1.2 var(--sans);
+  cursor: pointer;
+}
+.area-nav-btn svg, .area-nav-toggle svg { flex: none; }
+.area-nav-btn:hover, .area-nav-toggle:hover { background: var(--tint-2); }
+.area-nav-btn[aria-current="true"] {
+  background: var(--pal-verde-oliva-a);
+  color: #FAF5E9;
+  font-weight: 700;
+}
+.menu-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(18rem, 88vw);
+  height: 100%;
+  max-height: none;
+  padding: 0.75rem;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+.menu-drawer::backdrop { background: rgba(0, 0, 0, 0.45); }
+.menu-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+html:has(.menu-drawer[open]) { overflow: hidden; }
+html[data-mobile-tab="agenda"] .workbench { display: block; }
+html[data-mobile-tab="agenda"] .col-inputs,
+html:is([data-mobile-tab="ferramentas"], [data-mobile-tab="ajustes"]) .workbench { display: none; }
+@media (max-width: 720px) {
+  #btn-menu { display: inline-flex; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: var(--bg);
+  }
+}
+@media (min-width: 721px) {
+  html { --rail-width: 11.5rem; }
+  html[data-rail-collapsed] { --rail-width: 3.5rem; }
+  body { padding-inline-start: var(--rail-width); }
+  .side-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: fixed;
+    inset: 3px auto 0 0;
+    z-index: 20;
+    width: var(--rail-width);
+    padding: 0.55rem;
+    overflow-y: auto;
+    background: var(--card);
+    border-inline-end: 1px solid var(--line);
+  }
+  html[data-rail-collapsed] .side-rail :is(.area-nav-btn, .area-nav-toggle) { padding-inline: 0; justify-content: center; }
+  html[data-rail-collapsed] .side-rail :is(.area-nav-btn, .area-nav-toggle) span { display: none; }
+  html[data-mobile-tab="receita"] :is(.lower-stack, #sec-ddt, #sec-equivalencia) { display: none; }
+  html[data-mobile-tab="receita"]:not([data-vista="tempo"]) #sec-hora { display: none; }
+  html[data-mobile-tab="agenda"] .lower-stack > :not(#sec-resumo) { display: none; }
+  html[data-mobile-tab="agenda"][data-versao="enxuta"] .lower-stack { display: none; }
+}
+@media (min-width: 981px) {
+  .workbench { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .col-inputs { min-width: 0; }
+}
+@media print {
+  body { padding-inline-start: 0; }
+  .side-rail, #btn-menu, .menu-drawer { display: none !important; }
+}
+
+html[data-palette="verde-oliva"][data-resolved-mode="light"] :is(.card h2, .sheet-head h2, .pessoal-head h2, .formula-summary-title) {
+  color: #2F3B35;
+}
+html[data-palette="verde-oliva"] :is(.res-val, .hero-metric .v, .bento-tile-val, .bento-dual-val, .ddt-result:not(.state-warn) .ddt-temp) {
+  color: var(--accent);
+}
+html[data-palette="verde-oliva"] :is(.segmented label:has(input:checked), [data-auto-temp]) {
+  background: var(--pal-verde-oliva-a);
+  color: #FAF5E9;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+html[data-palette="verde-oliva"] [data-auto-temp]:hover { filter: brightness(0.9); }
+html[data-palette="verde-oliva"] [data-auto-temp]:disabled { opacity: 0.6; cursor: progress; }
+html[data-palette="verde-oliva"] .topbar {
+  --ink: #FAF5E9;
+  --muted: #FAF5E9;
+  --accent: var(--pal-verde-oliva-c);
+  --pop: #24312C;
+  --inset: #24312C;
+  --bg-subtle: rgba(250, 245, 233, 0.1);
+  --line: rgba(250, 245, 233, 0.24);
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--pal-verde-oliva-a) linear-gradient(110deg, #4D5B5A 0%, #3E4E4A 24%, #2F3B35 68%, #24312C 100%);
+}
 </style>
 </head>
 <body>
@@ -3483,14 +3587,13 @@ html[data-versao="enxuta"] #card-essencial > .card-head > .segmented { display: 
     <div>
       <div class="brand-eyebrow">Pizzabronz · calculadora de fermento para pizza</div>
       <div class="brand-row">
+        <button type="button" class="area-nav-toggle" id="btn-menu" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="menu-drawer" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
         <h1>Pizzabronz</h1>
         <button type="button" class="btn-link-subtle" id="btn-pessoal">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span>Minhas receitas</span>
-        </button>
-        <button type="button" class="btn-link-subtle" id="btn-ajustes-topo">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.82 1 1.48 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>Ajustes</span>
         </button>
       </div>
       <p class="lead">Fermento, pesos, água e horários da sua massa.</p>
@@ -3889,10 +3992,8 @@ html[data-versao="enxuta"] #card-essencial > .card-head > .segmented { display: 
         <div class="card-head">
           <div class="card-title-group">
             <h2>Receita calculada</h2>
-            <span class="card-sub">Porcentagens do padeiro sobre a farinha e pesos prontos para a balança.</span>
           </div>
           <div class="card-head-acoes">
-          <button type="button" class="chip-arred" id="btn-arredondar-topo" data-arredondar="1" aria-pressed="false"><span class="chip-arred-sw" aria-hidden="true"></span>Arredondar</button>
           <button type="button" class="btn-ghost" id="btn-imprimir-topo" hidden>Imprimir</button>
           <button type="button" class="btn-ghost" id="btn-copiar-topo">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -3900,9 +4001,13 @@ html[data-versao="enxuta"] #card-essencial > .card-head > .segmented { display: 
           </button>
           </div>
         </div>
-        <div id="tipo-na-receita"></div>
         <div class="kpi-strip" id="painel-direto" hidden></div>
-        <div id="out-direto"></div>
+        <div class="receita-pesos">
+          <div id="out-direto"></div>
+          <button type="button" class="chip-arred" id="btn-arredondar-receita" data-arredondar="1" aria-pressed="false"><span class="chip-arred-sw" aria-hidden="true"></span>Arredondar</button>
+        </div>
+        <div id="tipo-na-receita"></div>
+        <div id="detalhes-receita"></div>
       </section>
 
       <!-- MODO INVERSO -->
@@ -4301,6 +4406,11 @@ html[data-versao="enxuta"] #card-essencial > .card-head > .segmented { display: 
               <span class="pal-title">Aço</span>
               <span class="pal-desc">Azul-aço sobre cinza claro</span>
             </button>
+            <button type="button" class="pal-card" data-pal="verde-oliva" aria-pressed="false">
+              <span class="pal-dots" aria-hidden="true"><span class="pal-dot pd-a"></span><span class="pal-dot pd-b"></span><span class="pal-dot pd-c"></span></span>
+              <span class="pal-title">Verde-oliva</span>
+              <span class="pal-desc">Café Sospeso</span>
+            </button>
           </div>
           </details>
         </div>
@@ -4696,11 +4806,11 @@ function selfTest() {
 (function () {
   const $ = (id) => document.getElementById(id);
   const touched = new Set();
-  const PALETTES = ["forno", "manjericao", "bancada"];
+  const PALETTES = ["forno", "manjericao", "bancada", "verde-oliva"];
   const MODES = ["auto", "light", "dark"];
   const prefs = {
     mode: "auto",
-    palette: "forno",
+    palette: "verde-oliva",
     fermentoPadrao: "preset",
     versaoCompleta: false,
     balanca: "0.01",
@@ -4774,7 +4884,7 @@ function selfTest() {
         dest.append(ing, lev);
       }
     }
-    if (!completa && document.documentElement.dataset.mobileTab === "ferramentas") setMobileTab("receita");
+    if (!completa && document.documentElement.dataset.mobileTab === "ferramentas") selecionarArea("receita");
   }
 
   // Na versão enxuta, no modo Receita, o tipo de fermento fica na Receita calculada, onde está o peso.
@@ -4790,18 +4900,6 @@ function selfTest() {
     if (["fresco", "seco", "instantaneo"].indexOf(tipo) < 0) return;
     prefs.fermentoPadrao = tipo;
     try { localStorage.setItem("pizzabronz.yeastPref", tipo); } catch (e) {}
-  }
-
-  function abrirAjustes() {
-    if (window.matchMedia && window.matchMedia("(max-width: 720px)").matches) {
-      setMobileTab("ajustes");
-      window.scrollTo(0, 0);
-      return;
-    }
-    const sec = $("sec-ajustes");
-    if (!sec) return;
-    sec.open = true;
-    sec.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function fmtPeso(v, kind) {
@@ -4890,15 +4988,15 @@ function selfTest() {
     }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
   }
 
-  function setMobileTab(tab) {
+  function selecionarArea(tab) {
     const chosen = ["receita", "agenda", "ferramentas", "ajustes"].indexOf(tab) >= 0 ? tab : "receita";
     document.documentElement.dataset.mobileTab = chosen;
-    document.querySelectorAll(".mobile-nav-btn").forEach((btn) => {
+    document.querySelectorAll(".area-nav-btn[data-tab]").forEach((btn) => {
       btn.setAttribute("aria-current", btn.dataset.tab === chosen ? "true" : "false");
     });
     if (chosen === "agenda") {
       if ($("sec-hora")) $("sec-hora").open = true;
-        if ($("sec-ddt")) $("sec-ddt").open = true;
+      if ($("sec-ddt")) $("sec-ddt").open = true;
     } else if (chosen === "ferramentas") {
       if ($("sec-mix")) $("sec-mix").open = true;
     } else if (chosen === "ajustes" && $("sec-ajustes")) {
@@ -5569,7 +5667,7 @@ function selfTest() {
     render();
     hm.aplicado = "Receita ajustada: " + hmHorasTxt(o.total) + (o.op.gel ? ", " + hmHorasTxt(o.geladeira) + " na geladeira" : ", sem geladeira") + ", " + fmtN(o.temp) + "°C.";
     render();
-    setMobileTab("receita");
+    selecionarArea("receita");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -5879,9 +5977,7 @@ function selfTest() {
       "</button>" +
       "</div></div>" +
       heroBody +
-      "<div class='bento-hero-foot'><span>" + esc(footParts.join(" · ")) + "</span>" +
-      "<button type='button' class='chip-arred' data-arredondar='1' aria-pressed='" + (prefs.arredondar ? "true" : "false") + "'><span class='chip-arred-sw' aria-hidden='true'></span>Arredondar</button>" +
-      "</div>" +
+      "<div class='bento-hero-foot'><span>" + esc(footParts.join(" · ")) + "</span></div>" +
       "</div>";
 
     let gridHtml = "";
@@ -5892,11 +5988,12 @@ function selfTest() {
         ? fmt(d.ing.farinha - d.intG, 0) + "g branca e " + fmt(d.intG, 0) + "g integral"
         : (mult ? "Farinha (" + fmtPeso(d.ing.farinha / r.lev, "farinha") + "g/leva)" : "Farinha");
       const aSub = mult ? "Água (" + fmtPeso(d.ing.agua / r.lev, "agua") + "ml/leva)" : "Água (" + fmtPeso(d.ing.agua, "agua") + "ml)";
-      const yeastShort = st.tipo === "fresco" ? "Fresco" : (st.tipo === "seco" ? "Seco ativo" : "Instantâneo");
       const salPct = fmt((d.ing.sal / d.ing.farinha) * 100, 1) + "%";
       const oilPct = fmt((d.ing.gordura / d.ing.farinha) * 100, 1) + "%";
 
-      gridHtml = "<div class='bento-grid-top' id='bento-grid'>" +
+      gridHtml = "<section class='receita-pesos' aria-labelledby='receita-celular-titulo'>" +
+        "<h2 id='receita-celular-titulo'>Receita calculada</h2>" +
+        "<div class='bento-grid-top' id='bento-grid'>" +
         "<button type='button' class='bento-tile tile-flour' data-sheet='farinha'>" +
         "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-flour'></span></span><span class='bento-tile-pill'>" + (r.nInt > 0 ? esc(fmt(r.nInt, 0) + "% integral") : "100%") + "</span></div>" +
         "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.farinha, "farinha")) + "g</div>" +
@@ -5914,17 +6011,19 @@ function selfTest() {
         "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.sal, "sal")) + "g</div>" +
         "<div class='bento-tile-lbl'>Sal</div>" +
         "</button>" +
-        "<button type='button' class='bento-tile tile-yeast' data-sheet='fermento'>" +
-        "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-yeast'></span></span><span class='bento-tile-pill'>" + esc(yeastShort) + "</span></div>" +
-        "<div class='bento-tile-val'>" + esc(fmtPeso(d.fermento, "fermento")) + "g</div>" +
-        "<div class='bento-tile-lbl'>Fermento</div>" +
-        "</button>" +
         "<button type='button' class='bento-tile tile-oil' data-sheet='azeite'>" +
         "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-oil'></span></span><span class='bento-tile-pill'>" + esc(oilPct) + "</span></div>" +
         "<div class='bento-tile-val'>" + esc(fmtPeso(d.ing.gordura, "gord")) + "g</div>" +
         "<div class='bento-tile-lbl'>Gordura (azeite)</div>" +
         "</button>" +
-        "</div>" + avisoFermento(d.fermento, d.ing.agua);
+        "<button type='button' class='bento-tile tile-yeast' data-sheet='fermento'>" +
+        "<div class='bento-tile-head'><span class='bento-tile-dot'><span class='ing-dot dot-yeast'></span></span></div>" +
+        "<div class='bento-tile-val'>" + esc(fmtPeso(d.fermento, "fermento")) + "g</div>" +
+        "<div class='bento-tile-lbl'>" + esc(r.nomeTipo) + "</div>" +
+        "</button>" +
+        "</div>" +
+        "<button type='button' class='chip-arred' id='btn-arredondar-celular' data-arredondar='1' aria-pressed='" + (prefs.arredondar ? "true" : "false") + "'><span class='chip-arred-sw' aria-hidden='true'></span>Arredondar</button>" +
+        "</section>" + avisoFermento(d.fermento, d.ing.agua);
     }
 
     const ambH = !isNaN(r.nTot) && !isNaN(r.nF) ? Math.max(0, r.nTot - r.nF) : NaN;
@@ -6219,7 +6318,7 @@ function selfTest() {
     ativosEl.hidden = st.avancado || chips.length === 0;
     ativosEl.innerHTML = chips.map((c) => "<span class='chip" + (c.cold ? " cold" : "") + "'>" + esc(c.text) + "</span>").join("");
 
-    // Painel KPIs (porcentagens do padeiro - modo inverso)
+    // Painel de porcentagens do padeiro
     $("painel-direto").hidden = true;
     const baseInv = st.modo === "inverso" && r.inverso ? { ing: ingredientes(r.farinhaInvCalc, r.nI, r.nS, r.nG), ferm: r.nFerInv } : null;
     renderKpis("painel-inverso", baseInv, r, mult);
@@ -6242,9 +6341,11 @@ function selfTest() {
 
     // Direto
     const outD = $("out-direto");
+    const detalhesReceita = $("detalhes-receita");
     if (st.modo === "direto") {
       if (!r.direto) {
         outD.innerHTML = "<div class='callout info'><strong>Falta um campo válido:</strong> corrija o campo com aviso logo abaixo dele para ver o resultado.</div>";
+        detalhesReceita.replaceChildren();
       } else {
         const d = pesosDaTela(r);
         const cel = (v, dec, ml, kind) => (kind ? fmtPeso(v, kind) : fmt(v, dec)) + "g" + (ml ? " (" + fmtPeso(v, "agua") + "ml)" : "");
@@ -6295,7 +6396,7 @@ function selfTest() {
         if (r.nInt > 0) farSubs.push("Branca " + fmt(fBranca, 0) + "g · Integral " + fmt(fInt, 0) + "g (" + fmt(r.nInt, 0) + "%)");
         if (mult) farSubs.push("Por leva (" + r.lev + "×): " + fmt(d.ing.farinha / r.lev, 0) + "g");
 
-        let cardsHtml = "<div class='res-hero-card'>" +
+        const farinhaHtml = "<div class='res-hero-card'>" +
           "<div class='res-kicker'><span class='ing-dot dot-flour'></span><span>Farinha" + (mult ? " total" : "") + "</span></div>" +
           "<div class='res-val'>" + esc(fmtPeso(d.ing.farinha, "farinha")) + "g</div>" +
           (farSubs.length ? "<div class='res-sub'>" + esc(farSubs.join(" · ")) + "</div>" : "") +
@@ -6312,35 +6413,32 @@ function selfTest() {
             val: fmtPeso(d.ing.sal, "sal") + "g",
             sub: fmt((d.ing.sal / d.ing.farinha) * 100, 2) + "% da farinha" + (mult ? " · " + fmtPeso(d.ing.sal / r.lev, "sal") + "g/leva" : ""),
           },
-        ];
-        if (d.ing.gordura > 0) {
-          mini.push({
+          {
             cls: "", dot: "dot-oil", lbl: "Gordura (azeite)",
             val: fmtPeso(d.ing.gordura, "gord") + "g",
             sub: fmt((d.ing.gordura / d.ing.farinha) * 100, 2) + "% da farinha" + (mult ? " · " + fmtPeso(d.ing.gordura / r.lev, "gord") + "g/leva" : ""),
-          });
-        }
-        mini.push({
-          cls: " yeast", dot: "dot-yeast", lbl: r.nomeTipo.replace("Fermento ", ""),
-          val: fmtPeso(d.fermento, "fermento") + "g",
-          sub: fmt((d.fermento / d.ing.farinha) * 100, 3) + "% da farinha" + (mult ? " · " + fmt(d.fermento / r.lev, 2) + "g/leva" : ""),
-        });
+          },
+          {
+            cls: " yeast", dot: "dot-yeast", lbl: r.nomeTipo,
+            val: fmtPeso(d.fermento, "fermento") + "g",
+            sub: fmt((d.fermento / d.ing.farinha) * 100, 3) + "% da farinha" + (mult ? " · " + fmt(d.fermento / r.lev, 2) + "g/leva" : ""),
+          },
+        ];
 
-        const avisoF = avisoFermento(d.fermento, d.ing.agua);
-        cardsHtml += "<div class='res-grid'>" + mini.map((m) =>
+        outD.innerHTML = farinhaHtml + "<div class='res-grid'>" + mini.map((m) =>
           "<div class='res-card" + m.cls + "'>" +
           "<div class='res-kicker'><span class='ing-dot " + m.dot + "'></span><span>" + esc(m.lbl) + "</span></div>" +
           "<div class='res-val'>" + esc(m.val) + "</div>" +
           "<div class='res-sub'>" + esc(m.sub) + "</div>" +
           "</div>"
-        ).join("") + "</div>" + avisoF;
+        ).join("") + "</div>";
 
         const massaTot = d.ing.farinha + d.ing.agua + d.ing.sal + d.ing.gordura;
-        cardsHtml += "<details class='recipe-details'><summary><span>Tabela completa, por leva e detalhes (massa " + esc(fmt(massaTot, 0)) + "g)</span>" +
+        detalhesReceita.innerHTML = avisoFermento(d.fermento, d.ing.agua) +
+          "<details class='recipe-details'><summary><span>Tabela completa, por leva e detalhes (massa " + esc(fmt(massaTot, 0)) + "g)</span>" +
           "<svg class='adv-chevron' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='6 9 12 15 18 9'/></svg></summary>" +
           tbl + specGrid(itens) + "</details>";
 
-        outD.innerHTML = cardsHtml;
       }
     }
 
@@ -6435,7 +6533,7 @@ function selfTest() {
     if (mixSegue) sincronizarMix();
     guardarMassa();
 
-    // Temperatura da água (DDT)
+    // Temperatura ideal da água
     let ag = "";
     if (r.agua !== null) {
       const warnWater = r.agua < 4 || r.agua > 38;
@@ -6489,7 +6587,6 @@ function selfTest() {
       }).join("") + "</div>";
     }
 
-    // Barra mobile mantém aba ativa via setMobileTab()
 
     // Resumo para copiar
     let resumo = "";
@@ -6773,7 +6870,8 @@ function selfTest() {
     document.documentElement.classList.toggle("tem-folha", Boolean(f));
     $("btn-imprimir").hidden = !f;
     $("btn-imprimir-topo").hidden = !f;
-    $("btn-arredondar-topo").setAttribute("aria-pressed", prefs.arredondar ? "true" : "false");
+    $("btn-arredondar-receita").setAttribute("aria-pressed", prefs.arredondar ? "true" : "false");
+    $("btn-arredondar-receita").hidden = !f;
     if (!f) { el.innerHTML = ""; return; }
     let h = "<h1>" + esc(f.titulo) + "</h1><p class='folha-sub'>" + esc(f.sub) + "</p>" +
       "<h2>Ingredientes</h2><table class='folha-ingr'>" +
@@ -7079,7 +7177,6 @@ function selfTest() {
     // Na aba Ajustes: o mesmo relato do rodapé.
     $("btn-reportar-ajustes").addEventListener("click", () => copiarRelato($("btn-reportar-ajustes")));
 
-    $("btn-ajustes-topo").addEventListener("click", abrirAjustes);
     if ($("btn-voltar-direto")) {
       $("btn-voltar-direto").addEventListener("click", () => {
         state.modo = "direto";
@@ -7141,7 +7238,7 @@ function selfTest() {
       if (mq.addEventListener) mq.addEventListener("change", () => { if (prefs.mode === "auto") aplicarAparencia(); });
     }
 
-    // Delegação global para Auto temp e para o botão Arredondar (cartão do celular e cabeçalho da receita)
+    // Os controles da receita no celular são recriados a cada renderização.
     document.addEventListener("click", (e) => {
       const arredBtn = e.target.closest("[data-arredondar]");
       if (arredBtn) {
@@ -7149,6 +7246,7 @@ function selfTest() {
         prefs.arredondar = !prefs.arredondar;
         aplicarAparencia();
         render();
+        if (!arredBtn.isConnected) $(arredBtn.id)?.focus({ preventScroll: true });
         return;
       }
       const autoBtn = e.target.closest("[data-auto-temp]");
@@ -7170,7 +7268,7 @@ function selfTest() {
       const copyB = e.target.closest("#btn-bento-copiar");
       if (copyB) { copiarResumo(copyB); return; }
       const goAg = e.target.closest("[data-go-agenda]");
-      if (goAg) { setMobileTab("agenda"); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      if (goAg) { selecionarArea("agenda"); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
       const shTrigger = e.target.closest("[data-sheet]");
       if (shTrigger) openSheet(shTrigger.dataset.sheet);
     });
@@ -7181,7 +7279,7 @@ function selfTest() {
     });
     $("proximo-passo").addEventListener("click", (e) => {
       if (!e.target.closest("[data-pp-agenda]")) return;
-      setMobileTab("agenda");
+      selecionarArea("agenda");
       const sec = $("sec-hora");
       if (sec) { sec.open = true; sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
@@ -7320,12 +7418,53 @@ function selfTest() {
       });
     });
 
-    // Abas mobile
-    document.querySelectorAll(".mobile-nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setMobileTab(btn.dataset.tab);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+    configurarMenu();
+  }
+
+  function configurarMenu() {
+    const raiz = document.documentElement;
+    const lateral = $("side-rail");
+    const gaveta = $("menu-drawer");
+    const menu = $("area-nav");
+    const abrir = $("btn-menu");
+    const recolher = $("rail-toggle");
+    const telaEstreita = window.matchMedia("(max-width: 720px)");
+
+    function ajustarMenu() {
+      if (gaveta.open) gaveta.close();
+      (telaEstreita.matches ? gaveta : lateral).append(menu);
+    }
+    ajustarMenu();
+    telaEstreita.addEventListener("change", ajustarMenu);
+
+    recolher.addEventListener("click", () => {
+      const recolhido = raiz.toggleAttribute("data-rail-collapsed");
+      const rotulo = recolhido ? "Expandir menu" : "Recolher menu";
+      recolher.setAttribute("aria-expanded", String(!recolhido));
+      recolher.setAttribute("aria-label", rotulo);
+      recolher.title = rotulo;
+    });
+    abrir.addEventListener("click", () => {
+      gaveta.showModal();
+      abrir.setAttribute("aria-expanded", "true");
+    });
+    $("menu-fechar").addEventListener("click", () => gaveta.close());
+    gaveta.addEventListener("close", () => abrir.setAttribute("aria-expanded", "false"));
+    gaveta.addEventListener("click", (event) => {
+      if (event.target !== gaveta) return;
+      const bordas = gaveta.getBoundingClientRect();
+      if (event.clientX >= bordas.right) gaveta.close();
+    });
+    menu.addEventListener("click", (event) => {
+      const botao = event.target.closest(".area-nav-btn");
+      if (!botao) return;
+      if (gaveta.open) gaveta.close();
+      if (botao.dataset.tab) {
+        selecionarArea(botao.dataset.tab);
+        window.scrollTo(0, 0);
+      } else {
+        $("btn-pessoal").click();
+      }
     });
   }
 
@@ -7716,13 +7855,13 @@ function selfTest() {
     $("pergunta-data-erro").hidden = true;
     $("pergunta-data").hidden = false;
     document.documentElement.classList.add("pedindo-data");
-    document.querySelectorAll(".page, .mobile-nav").forEach((el) => el.setAttribute("inert", ""));
+    document.querySelectorAll(".page, .side-rail").forEach((el) => el.setAttribute("inert", ""));
     $("pdData").focus();
   }
   function fecharPerguntaData() {
     $("pergunta-data").hidden = true;
     document.documentElement.classList.remove("pedindo-data");
-    document.querySelectorAll(".page, .mobile-nav").forEach((el) => el.removeAttribute("inert"));
+    document.querySelectorAll(".page, .side-rail").forEach((el) => el.removeAttribute("inert"));
     if (focoAntesDaPergunta && document.contains(focoAntesDaPergunta)) focoAntesDaPergunta.focus();
   }
   function abrirCartoesDoTempo() {
@@ -7800,7 +7939,7 @@ function selfTest() {
     loadPrefs();
     aplicarAparencia();
     atualizarWakeLock();
-    setMobileTab("receita");
+    selecionarArea("receita");
     buildPresets();
     aplicar("casa");
     recuperarMassa();
@@ -7845,23 +7984,43 @@ function selfTest() {
   </form>
 </div>
 
-<nav class="mobile-nav" aria-label="Abas principais">
-  <button type="button" class="mobile-nav-btn" data-tab="receita" aria-current="true">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 20h18L12 2z"/><circle cx="12" cy="13" r="1.5"/><circle cx="9.5" cy="16.5" r="1"/><circle cx="14.5" cy="16.5" r="1"/></svg>
-    <span>Receita</span>
+<dialog class="menu-drawer" id="menu-drawer" aria-labelledby="menu-titulo">
+  <div class="menu-drawer-head">
+    <strong id="menu-titulo">Menu</strong>
+    <button type="button" class="area-nav-toggle" id="menu-fechar" aria-label="Fechar menu" autofocus>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</dialog>
+<aside class="side-rail" id="side-rail">
+  <button type="button" class="area-nav-toggle" id="rail-toggle" aria-controls="area-nav" aria-expanded="true" aria-label="Recolher menu" title="Recolher menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu</span>
   </button>
-  <button type="button" class="mobile-nav-btn" data-tab="agenda" aria-current="false">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-    <span>Cronograma</span>
-  </button>
-  <button type="button" class="mobile-nav-btn" data-tab="ferramentas" aria-current="false">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="13" x2="12" y2="13"/><line x1="15" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/><line x1="15" y1="17" x2="16" y2="17"/></svg>
-    <span>Ferramentas</span>
-  </button>
-  <button type="button" class="mobile-nav-btn" data-tab="ajustes" aria-current="false">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.82 1 1.48 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    <span>Ajustes</span>
-  </button>
-</nav>
+  <nav class="area-nav" id="area-nav" aria-label="Navegação principal">
+    <button type="button" class="area-nav-btn" data-tab="receita" aria-label="Receita" title="Receita" aria-current="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 20h18L12 2z"/><circle cx="12" cy="13" r="1.5"/><circle cx="9.5" cy="16.5" r="1"/><circle cx="14.5" cy="16.5" r="1"/></svg>
+      <span>Receita</span>
+    </button>
+    <button type="button" class="area-nav-btn" data-tab="agenda" aria-label="Cronograma" title="Cronograma" aria-current="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+      <span>Cronograma</span>
+    </button>
+    <button type="button" class="area-nav-btn" data-tab="ferramentas" aria-label="Ferramentas" title="Ferramentas" aria-current="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="13" x2="12" y2="13"/><line x1="15" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/><line x1="15" y1="17" x2="16" y2="17"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-5 1v4"/></svg>
+      <span>Ferramentas</span>
+    </button>
+    <button type="button" class="area-nav-btn" data-tab="ajustes" aria-label="Ajustes" title="Ajustes" aria-current="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.82 1 1.48 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg>
+      <span>Ajustes</span>
+    </button>
+    <button type="button" class="area-nav-btn" aria-label="Minhas receitas" title="Minhas receitas">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2zM5 17a2 2 0 0 1 2-2h12M9 8h6"/></svg>
+      <span>Minhas receitas</span>
+    </button>
+  </nav>
+</aside>
 </body>
 </html>
