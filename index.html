@@ -4431,7 +4431,7 @@ html[data-palette="verde-oliva"] .topbar {
           <div class="ajustes-actions">
             <button type="button" class="btn-ghost" id="btn-ajustes-pessoal">Minhas receitas</button>
             <button type="button" class="btn-ghost" id="btn-ajustes-sair" hidden>Sair</button>
-            <button type="button" class="btn-ghost" id="btn-reportar-ajustes">Copiar relato de problema</button>
+            <button type="button" class="btn-ghost" id="btn-reportar-ajustes" data-aviso>Avisar um problema</button>
           </div>
         </div>
       </div>
@@ -4479,8 +4479,7 @@ html[data-palette="verde-oliva"] .topbar {
     <div class="page-footer-linha">
       <span>Pizzabronz · a calculadora funciona sem conta</span>
       <span class="reportar">
-        Achou algo errado?
-        <button type="button" id="btn-reportar-copiar" class="link-btn">Copiar relato</button>
+        <button type="button" id="btn-reportar" class="link-btn" data-aviso>Achou algo errado?</button>
       </span>
       <span id="selftest" class="selftest-badge" hidden></span>
     </div>
@@ -4551,6 +4550,7 @@ html[data-palette="verde-oliva"] .topbar {
 </div>
 
 <script src="visita.js" defer></script>
+<script src="aviso.js" defer></script>
 <script src="supabase-config.js"></script>
 <script>
 /* Motor da fórmula própria de fermentação, com Q10 e DDT. Os números não mudam. */
@@ -6915,7 +6915,7 @@ function selfTest() {
     }, 1500);
   }
 
-  // Reportar problema: monta o relato com entradas, resultado e ambiente.
+  // Avisar um problema: junta as entradas e o resultado para a janela comum.
   // Não lê nada da área pessoal (e-mail, nome e notas das massas) nem das
   // ferramentas à parte (equivalência, misturador, glossário, ajustes).
   const ROTULO_MODO = { direto: "Receita", inverso: "Tempo" };
@@ -6956,20 +6956,22 @@ function selfTest() {
     return $("resumo").value || "(a página não mostrou resultado)";
   }
 
-  function montarRelato(limiteResultado) {
+  // O que vai no aviso de problema (janela comum dos sites, aviso.js): o modo, a receita, cada campo ativo
+  // com o valor e a unidade, os avisos nos campos e o começo do resultado mostrado. Chaves curtas, como o
+  // aviso aceita; o rótulo de cada campo vai junto do valor.
+  function dadosDoAviso() {
     const inputs = lerInputsAtuais();
     const receita = PRESETS[state.preset] ? PRESETS[state.preset].titulo : "personalizada";
-    const modo = ROTULO_MODO[inputs.modo] || inputs.modo;
-    const titulo = "Problema: " + modo + ", receita " + receita;
-
-    const campos = [
-      "- Modo: " + modo,
-      "- Receita pronta: " + receita,
-      "- Tamanho por: " + (inputs.tamanho === "farinha" ? "Farinha" : "Bolas"),
-      "- Opções avançadas abertas: " + (inputs.avancado ? "sim" : "não"),
-    ];
+    const d = {
+      modo: ROTULO_MODO[inputs.modo] || inputs.modo,
+      receita: receita,
+      tamanhoPor: inputs.tamanho === "farinha" ? "Farinha" : "Bolas",
+      opcoesAvancadas: !!inputs.avancado,
+    };
     document.querySelectorAll("input, select").forEach((el) => {
       if (el.type === "radio" || el.closest(REPORT_FORA) || !campoAtivo(el)) return;
+      const chave = "c" + String(el.id || "").replace(/[^a-zA-Z0-9]/g, "").slice(0, 28);
+      if (chave === "c") return;
       let v;
       if (el.type === "checkbox") v = el.checked ? "sim" : "não";
       else if (el.tagName === "SELECT") v = el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : el.value;
@@ -6977,76 +6979,22 @@ function selfTest() {
         const unit = el.parentElement.querySelector(".unit");
         v = el.value ? el.value + (unit ? " " + unit.textContent : "") : "(vazio)";
       }
-      campos.push("- " + rotuloCampo(el) + ": " + v);
+      d[chave] = rotuloCampo(el) + ": " + v;
     });
-
     const avisos = [];
     document.querySelectorAll(".hint.erro").forEach((h) => {
       const t = h.textContent.trim();
-      if (t && !h.closest(REPORT_FORA) && campoAtivo(h)) avisos.push("- " + rotuloCampo(h) + ": " + t);
+      if (t && !h.closest(REPORT_FORA) && campoAtivo(h)) avisos.push(rotuloCampo(h) + ": " + t);
     });
-
-    let resultado = resultadoMostrado();
-    if (limiteResultado && resultado.length > limiteResultado) {
-      resultado = resultado.slice(0, limiteResultado) + "\n[… cortado para caber no link; o texto inteiro sai em Copiar relato]";
-    }
-
-    const agora = new Date();
-    const off = -agora.getTimezoneOffset();
-    const fuso = "UTC" + (off >= 0 ? "+" : "-") + String(Math.floor(Math.abs(off) / 60)).padStart(2, "0") + ":" + String(Math.abs(off) % 60).padStart(2, "0");
-    const dpr = window.devicePixelRatio || 1;
-
-    const corpo = [
-      "## O que aconteceu",
-      "Descreva aqui o que você esperava ver e o que apareceu.",
-      "",
-      "## Entradas da calculadora",
-      campos.join("\n"),
-      "",
-      "## Avisos nos campos",
-      avisos.length ? avisos.join("\n") : "Nenhum.",
-      "",
-      "## Resultado mostrado",
-      "```",
-      resultado,
-      "```",
-      "",
-      "## Ambiente",
-      "- Janela: " + window.innerWidth + " × " + window.innerHeight + " px",
-      "- Tela do aparelho: " + screen.width + " × " + screen.height + " px, densidade " + dpr,
-      "- Navegador: " + navigator.userAgent,
-      "- Página: " + location.origin + location.pathname,
-      "- Relato gerado em: " + agora.toLocaleString("pt-BR") + " (" + fuso + ")",
-      "",
-      "## Dados para reproduzir",
-      "```json",
-      JSON.stringify(inputs),
-      "```",
-    ].join("\n");
-
-    return { titulo, corpo };
+    if (avisos.length) d.avisosNosCampos = avisos.join(" · ");
+    d.resultado = resultadoMostrado().replace(/\s+/g, " ").trim();
+    return d;
   }
-
-  async function copiarRelato(btn) {
-    const r = montarRelato(0);
-    const t = r.titulo + "\n\n" + r.corpo;
-    try {
-      await navigator.clipboard.writeText(t);
-    } catch (e) {
-      const ta = document.createElement("textarea");
-      ta.value = t;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "absolute";
-      ta.style.left = "-9999px";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    }
-    const rotulo = btn.textContent;
-    btn.textContent = "Relato copiado";
-    setTimeout(() => { btn.textContent = rotulo; }, 1500);
-  }
+  window.brzAvisoMais = dadosDoAviso;
+  window.brzAvisoTela = () => {
+    const receita = PRESETS[state.preset] ? PRESETS[state.preset].titulo : "personalizada";
+    return "Calculadora, modo " + (ROTULO_MODO[state.modo] || state.modo) + ", receita " + receita;
+  };
 
   function buildPresets() {
     const bar = $("preset-bar");
@@ -7183,9 +7131,6 @@ function selfTest() {
       $(id).addEventListener("click", () => copiarResumo($(id)));
     });
 
-    $("btn-reportar-copiar").addEventListener("click", () => copiarRelato($("btn-reportar-copiar")));
-    // Na aba Ajustes: o mesmo relato do rodapé.
-    $("btn-reportar-ajustes").addEventListener("click", () => copiarRelato($("btn-reportar-ajustes")));
 
     if ($("btn-voltar-direto")) {
       $("btn-voltar-direto").addEventListener("click", () => {
