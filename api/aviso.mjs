@@ -1,5 +1,5 @@
 // Avisar um problema (padrão comum dos sites, 21/12/2026; vault "20 - Dev/Padrões comuns/Sites - avisar um problema").
-// O "Achou algo errado?" do pé e o "Avisar um problema" dos ajustes abrem a janela de aviso.js (raiz), que manda aqui
+// O "Avisar um problema" do pé e o "Avisar um problema" dos ajustes abrem a janela de aviso.js (raiz), que manda aqui
 // o texto, a tela, o aparelho, os últimos erros e as entradas e o resultado da calculadora (window.brzAvisoMais no
 // index.html). Nada da área pessoal vai junto. A regra inteira mora em _aviso-lib.mjs (a mesma em todos os sites; o
 // "_" deixa o arquivo fora das funções da Vercel): grava em brztt.avisos com site = pizzabronz.com (as variáveis do
