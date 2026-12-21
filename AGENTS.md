@@ -6,7 +6,7 @@ Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o
 
 ## O que há aqui
 
-O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js`, `vercel.json`, `robots.txt`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
+O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js`, `vercel.json`, `robots.txt`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, as três do aviso de problema, `aviso.js`, `api/aviso.mjs` e `api/_aviso-lib.mjs`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
 
 Para achar código, busque pelo nome; os números de linha mudam a cada mudança:
 
@@ -23,6 +23,10 @@ Para achar código, busque pelo nome; os números de linha mudam a cada mudança
 
 Cada abertura da página avisa `api/visita.js` (pelo `visita.js` da raiz), que grava uma linha em `brztt.visitas`, a tabela de visitas da casa no banco Bronzatto, com o site `pizzabronz.com`. O painel é um só, em `brztt.com/visitas`; o plano mora no repositório brztt-site (`.scratch/visitas/plano.md`, Issue 558 de lá). Vai a página, o site de onde a pessoa veio, o país, o tipo de aparelho e a campanha do link; não vai endereço de rede, nome nem nada da área pessoal. A função é a única peça com servidor do app e precisa de três variáveis na Vercel, criadas pelo Bronza: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `PIZZABRONZ_SEGREDO`. Faltando uma, responde e não grava. `PIZZABRONZ_VISITAS` com `desligado` para tudo. Só `pizzabronz.com` conta: `pizzabronz.vercel.app`, prévia e arquivo aberto do disco ficam fora. Testes: `node --test scripts/visita-teste.cjs`.
 
+## Avisar um problema (21/12/2026)
+
+O "Avisar um problema" do pé e o "Avisar um problema" dos ajustes abrem a janela comum dos sites (`aviso.js`, raiz), no lugar do antigo "Copiar relato" (o relato para copiar ficou dentro da janela, para quando o envio falha). Vai a `api/aviso.mjs` o texto, o print opcional, a tela, o aparelho, os últimos erros e as entradas e o resultado da calculadora, que o `index.html` entrega por `window.brzAvisoMais` (`dadosDoAviso`; nada da área pessoal, regra de `REPORT_FORA`). A função usa `api/_aviso-lib.mjs`, o mesmo arquivo de todos os sites (o `_` deixa fora das funções da Vercel): grava em `brztt.avisos` com `site = pizzabronz.com` (as variáveis do Supabase do registro de visitas) e manda e-mail com o print pelo Brevo (`BREVO_API_KEY`, `BREVO_REMETENTE`) ao `AVISO_PARA`; sem elas, só grava. As variáveis são do Bronza. `AVISO=desligado` desliga. Teste: `node --test scripts/aviso-teste.mjs` (roda na checagem). Padrão comum aos sites do Bronza (vault `20 - Dev/Padrões comuns/Sites - avisar um problema`); mudar aqui é mudar lá antes. A Privacidade nomeia o aviso desde a versão 2.
+
 ## Como conferir uma mudança
 
 1. Rode `node scripts/conferir.cjs`: abre `index.html` sem tela e sai com erro se não aparecer "✓ Conferência interna OK" ou se a página der erro de JavaScript. O texto vem do `selfTest()`, que roda a cada abertura; na tela, o selo fica escondido e só aparece quando a conferência falha.
@@ -37,7 +41,7 @@ Cada abertura da página avisa `api/visita.js` (pelo `visita.js` da raiz), que g
 | Quatro pizzas | 4 × 250 g, 60%, sal 50 g/L, 20 °C, 8 h | farinha 613,5; água 368,1; sal 18,4; fresco 1,28; seco 0,51; instantâneo 0,43 |
 | Com geladeira | igual ao anterior, 18 °C, 24 h totais, 18 h na geladeira (regra de 10%) | fresco 1,72 |
 
-5. Se mexeu em `visita.js` ou `api/visita.js`: `node --test scripts/visita-teste.cjs`.
+5. Se mexeu em `visita.js` ou `api/visita.js`: `node --test scripts/visita-teste.cjs`. No aviso de problema: `node --test scripts/aviso-teste.mjs`.
 6. Se mexeu em `scripts/publicar.py`: `python3 -X utf8 scripts/publicar.py --testar`. Não publica nada.
 
 A área pessoal não se testa na nuvem: precisa da biblioteca do Supabase em `cdn.jsdelivr.net` (versão fixa 2.120.0), que a rede da nuvem hoje bloqueia, e de um usuário criado à mão no projeto Bronzatto. Mudança nela se diz no PR como não testada.

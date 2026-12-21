@@ -24,7 +24,7 @@ jobs:
         run: node scripts/conferir.cjs
       - name: Nomes do guia de textos
         run: node scripts/conferir-textos.cjs
-      - name: Testes do registro de visitas
-        run: node --test scripts/visita-teste.cjs
+      - name: Testes do registro de visitas e do aviso de problema
+        run: node --test scripts/visita-teste.cjs scripts/aviso-teste.mjs
       - name: Testes da trava de publicação
         run: python -X utf8 scripts/publicar.py --testar
