@@ -4651,7 +4651,7 @@ const HM_GEL = [0, 24, 48, 72]; // horas de geladeira que a pessoa pode marcar
 const HM_OPCOES = [
   { id: "dia", nome: "No dia", base: 8, gel: false },
   { id: "vespera", nome: "De véspera", base: 25, gel: true },
-  { id: "longa", nome: "Longa", base: 63, gel: true },
+  { id: "longa", nome: "Longa", base: 40, gel: true },
 ];
 function hmDia0(ms) { const d = new Date(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
 function hmHod(ms) { return (ms - hmDia0(ms)) / HM_H; }
