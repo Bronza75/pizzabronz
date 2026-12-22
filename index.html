@@ -3503,11 +3503,14 @@ html[data-versao="enxuta"] #card-essencial > .card-head > .segmented { display: 
 .area-nav-btn:hover, .area-nav-toggle:hover { background: var(--tint-2); }
 /* Avisar um problema (padrão comum dos sites, 22/12/2026): aviso.js põe o balão com "!" no data-aviso-lugar do topo. */
 .top-aviso { display: contents; }
+:root { --aviso-vermelho: #c8382c; }
+html[data-resolved-mode="dark"], html[data-palette="verde-oliva"] .topbar { --aviso-vermelho: #f0766a; }
+/* Em vermelho, o último do topo (Bronza, 22/12/2026). */
 .topbar .brz-av-icone.brz-av-no-lugar {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-sm);
-  color: var(--ink);
+  color: var(--aviso-vermelho);
 }
 .topbar .brz-av-icone.brz-av-no-lugar:hover,
 .topbar .brz-av-icone.brz-av-no-lugar:focus-visible { background: var(--tint-2); }
