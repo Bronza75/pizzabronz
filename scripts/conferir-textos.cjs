@@ -82,6 +82,8 @@ function achados(texto, onde, regra) {
   const celular = await navegador.newPage({ viewport: { width: 390, height: 900 } });
   await celular.goto(pagina);
   await celular.waitForFunction(() => document.getElementById("selftest").textContent.trim() !== "");
+  await coletar(celular, "celular, primeira visita");
+  await celular.click("#pergunta-massa [data-fechar]"); // a janela "Você marca" abre na primeira visita
   await coletar(celular, "celular");
   for (const gaveta of ["estilos", "peso", "farinha", "agua", "sal", "azeite", "fermento", "fermentacao", "bancada"]) {
     const botao = celular.locator(`[data-sheet='${gaveta}']`).first();

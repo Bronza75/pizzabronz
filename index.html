@@ -394,7 +394,8 @@ h1 {
   outline-offset: 2px;
 }
 
-.seg-modos .seg-cap { align-self: center; padding: 0 0.45rem 0 0.55rem; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.modos { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.modos .seg-cap { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; line-height: 1; text-transform: uppercase; color: var(--muted); }
 .ajustes-group .segmented { flex-wrap: wrap; max-width: 100%; }
 .segmented.compact label {
   min-height: 44px;
@@ -2921,6 +2922,7 @@ a:hover { color: var(--accent-hover); }
 }
 
 @media (max-width: 720px) {
+  .top-actions .modos { display: none; }
   .scroll-hint { display: block; }
   .matrix-table th,
   .matrix-table td {
@@ -3398,8 +3400,15 @@ h1 { font-weight: 700; }
 .nota-ja-misturei { margin: 0; font-size: 0.9rem; color: var(--muted); }
 .pergunta-data { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 1rem; background: color-mix(in srgb, var(--bg) 30%, transparent); }
 .pergunta-data[hidden] { display: none !important; }
-.pergunta-data-caixa { width: min(460px, 100%); background: var(--card); color: var(--ink); border-radius: 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22); padding: 1.75rem 1.75rem 1.4rem; text-align: center; }
-.pergunta-data-caixa h2 { margin: 0 0 0.4rem; font-size: 1.55rem; line-height: 1.15; }
+.pergunta-data-caixa { position: relative; max-height: calc(100dvh - 2rem); overflow: auto; width: min(460px, 100%); background: var(--card); color: var(--ink); border-radius: 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22); padding: 1.75rem 1.75rem 1.4rem; text-align: center; }
+.pergunta-data-fechar { position: absolute; top: 8px; right: 8px; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink); cursor: pointer; }
+.pergunta-data-fechar:hover { background: var(--tint-2); }
+.pergunta-massa .pergunta-data-caixa h2 { margin-bottom: 1rem; }
+.pergunta-massa .segmented { display: inline-flex; margin-bottom: 1rem; }
+.pergunta-massa .segmented label { min-width: 7rem; justify-content: center; text-align: center; }
+.pergunta-data-campos label[hidden] { display: none; }
+.pergunta-massa .pergunta-data-campos input { width: 9rem; }
+.pergunta-data-caixa h2 { margin: 0 0 0.4rem; padding: 0 1.5rem; font-size: 1.55rem; line-height: 1.15; }
 .pergunta-data-caixa > p { margin: 0 0 1.1rem; color: var(--ink-soft); }
 .pergunta-data-campos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 1rem; }
 .pergunta-data-campos label { display: flex; flex-direction: column; gap: 0.25rem; text-align: left; font-size: 0.85rem; color: var(--ink-soft); }
@@ -3637,10 +3646,12 @@ html[data-palette="verde-oliva"] .topbar {
       <p class="lead">Fermento, pesos, água e horários da sua massa.</p>
     </div>
     <div class="top-actions">
-      <div class="segmented seg-modos" role="radiogroup" aria-label="Dois modos do app: Receita e Tempo">
+      <div class="modos">
         <span class="seg-cap" aria-hidden="true">Modo</span>
-        <label title="Modo Receita: quanto fermento e quanto de cada ingrediente"><input type="radio" name="vista" value="receita" checked> Receita</label>
-        <label title="Modo Tempo: diga quando sai a primeira pizza e o app monta o resto"><input type="radio" name="vista" value="tempo"> Tempo</label>
+        <div class="segmented seg-modos" role="radiogroup" aria-label="Dois modos do app: Receita e Tempo">
+          <label title="Modo Receita: quanto fermento e quanto de cada ingrediente"><input type="radio" name="vista" value="receita" checked> Receita</label>
+          <label title="Modo Tempo: diga quando sai a primeira pizza e o app monta o resto"><input type="radio" name="vista" value="tempo"> Tempo</label>
+        </div>
       </div>
       <span class="top-aviso" data-aviso-lugar></span>
       <div hidden>
@@ -7048,7 +7059,7 @@ function selfTest() {
     const MAX_BY_KEY = { n: 100, peso: 2000, farinhaTotal: 25000, farinhaInv: 25000, fermentoInv: 5000, decorridas: 96, depois: 48, ddt: 40, tFarinha: 45, atrito: 30 };
     document.querySelectorAll("input, select, textarea").forEach((el) => {
       if (el.closest("#painel-pessoal") || el.closest("#sec-mix") || el.closest("#sec-glossario") || el.closest("#bento-sheet-overlay") || el.closest("#sec-ajustes") || el.id === "partirFarinha" || (el.closest("#sec-hora") && !el.closest("#quando-campos"))) return;
-      if (el.name === "sgBase" || el.name === "sgUnid" || el.name === "vista" || el.closest("#pergunta-data")) return;
+      if (el.name === "sgBase" || el.name === "sgUnid" || el.name === "vista" || el.closest(".pergunta-data")) return;
       el.addEventListener("input", () => {
         const k = el.dataset.key;
         if (k) {
@@ -7823,8 +7834,20 @@ function selfTest() {
     if (radio && !radio.checked) radio.checked = true;
     $("nota-ja-misturei").hidden = !(v === "tempo" && state.modo !== "inverso");
   }
-  function abrirPerguntaData() {
+  function abrirPergunta(janela, campo) {
     focoAntesDaPergunta = document.activeElement;
+    janela.hidden = false;
+    document.documentElement.classList.add("pedindo-data");
+    document.querySelectorAll(".page, .side-rail").forEach((el) => el.setAttribute("inert", ""));
+    campo.focus();
+  }
+  function fecharPergunta(janela) {
+    janela.hidden = true;
+    document.documentElement.classList.remove("pedindo-data");
+    document.querySelectorAll(".page, .side-rail").forEach((el) => el.removeAttribute("inert"));
+    if (focoAntesDaPergunta && document.contains(focoAntesDaPergunta)) focoAntesDaPergunta.focus();
+  }
+  function abrirPerguntaData() {
     const passou = isNaN(pizzaMarcadaMs()) || pizzaMarcadaMs() < agoraLocalMs();
     if (passou) {
       const amanha = new Date(Date.now() + 86400000);
@@ -7834,16 +7857,22 @@ function selfTest() {
     }
     $("pdHora").value = state.horaPizza || "";
     $("pergunta-data-erro").hidden = true;
-    $("pergunta-data").hidden = false;
-    document.documentElement.classList.add("pedindo-data");
-    document.querySelectorAll(".page, .side-rail").forEach((el) => el.setAttribute("inert", ""));
-    $("pdData").focus();
+    abrirPergunta($("pergunta-data"), $("pdData"));
   }
-  function fecharPerguntaData() {
-    $("pergunta-data").hidden = true;
-    document.documentElement.classList.remove("pedindo-data");
-    document.querySelectorAll(".page, .side-rail").forEach((el) => el.removeAttribute("inert"));
-    if (focoAntesDaPergunta && document.contains(focoAntesDaPergunta)) focoAntesDaPergunta.focus();
+  // A janela do modo Receita: o que a pessoa marca (bolas ou farinha, e a hidratação). Nada muda até "Continuar".
+  function camposDaPerguntaMassa() {
+    const tam = document.querySelector("input[name=pmTamanho]:checked").value;
+    $("pergunta-massa").querySelectorAll("[data-pm]").forEach((el) => { el.hidden = el.dataset.pm !== tam; });
+    $("pergunta-massa-erro").hidden = true;
+  }
+  function abrirPerguntaMassa() {
+    document.querySelector("input[name=pmTamanho][value=" + state.tamanho + "]").checked = true;
+    $("pmN").value = vg(state.n);
+    $("pmPeso").value = vg(state.peso);
+    $("pmFarinha").value = vg(state.farinhaTotal);
+    $("pmIdro").value = vg(state.idro);
+    camposDaPerguntaMassa();
+    abrirPergunta($("pergunta-massa"), document.querySelector("input[name=pmTamanho]:checked"));
   }
   function abrirCartoesDoTempo() {
     if ($("sec-hora")) $("sec-hora").open = true;
@@ -7855,10 +7884,14 @@ function selfTest() {
     render();
   }
   function vistaBind() {
-    document.querySelectorAll("input[name=vista]").forEach((el) => {
+    // "click" e não "change": tocar em Receita já marcado também abre a janela.
+    document.querySelector("input[name=vista][value=receita]").addEventListener("click", () => {
+      irParaReceita();
+      abrirPerguntaMassa();
+    });
+    document.querySelectorAll("input[name=vista][value=tempo]").forEach((el) => {
       el.addEventListener("change", () => {
         if (!el.checked) return;
-        if (el.value === "receita") { irParaReceita(); return; }
         vista = "tempo";
         abrirCartoesDoTempo();
         syncForm();
@@ -7883,17 +7916,61 @@ function selfTest() {
       focoAntesDaPergunta = $("sec-hora").querySelector("summary");
       syncForm();
       render();
-      fecharPerguntaData();
+      fecharPergunta($("pergunta-data"));
       window.scrollTo({ top: 0, behavior: "auto" });
     });
-    $("btn-so-receita").addEventListener("click", () => { fecharPerguntaData(); irParaReceita(); });
-    $("pergunta-data").addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { e.preventDefault(); fecharPerguntaData(); irParaReceita(); return; }
-      if (e.key !== "Tab") return;
-      const foco = [...$("pergunta-data").querySelectorAll("input, button")];
-      const i = foco.indexOf(document.activeElement);
-      if (e.shiftKey && i === 0) { e.preventDefault(); foco[foco.length - 1].focus(); }
-      else if (!e.shiftKey && i === foco.length - 1) { e.preventDefault(); foco[0].focus(); }
+    // Fechar pelo X, por Esc ou tocando fora. Sem data não há modo Tempo: fechar a janela da data volta para Receita.
+    const janelas = [
+      [$("pergunta-data"), () => { fecharPergunta($("pergunta-data")); irParaReceita(); }],
+      [$("pergunta-massa"), () => fecharPergunta($("pergunta-massa"))],
+    ];
+    janelas.forEach(([janela, sair]) => {
+      let comecouFora = false; // arrastar de dentro para fora (selecionando um campo) não fecha
+      janela.addEventListener("pointerdown", (e) => { comecouFora = e.target === janela; });
+      janela.addEventListener("click", (e) => { if (e.target === janela && comecouFora) sair(); });
+      janela.querySelector("[data-fechar]").addEventListener("click", sair);
+      janela.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab") return;
+        const foco = [...janela.querySelectorAll("input, button")].filter((el) => el.offsetParent !== null && (el.type !== "radio" || el.checked));
+        const i = foco.indexOf(document.activeElement);
+        if (e.shiftKey && i === 0) { e.preventDefault(); foco[foco.length - 1].focus(); }
+        else if (!e.shiftKey && i === foco.length - 1) { e.preventDefault(); foco[0].focus(); }
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const aberta = janelas.find(([janela]) => !janela.hidden);
+      if (aberta) { e.preventDefault(); aberta[1](); }
+    });
+    $("btn-so-receita").addEventListener("click", () => {
+      fecharPergunta($("pergunta-data"));
+      irParaReceita();
+      abrirPerguntaMassa();
+    });
+    document.querySelectorAll("input[name=pmTamanho]").forEach((el) => el.addEventListener("change", camposDaPerguntaMassa));
+    $("pergunta-massa").querySelectorAll(".pergunta-data-campos input").forEach((el) => el.addEventListener("focus", () => el.select()));
+    $("pergunta-massa-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tam = document.querySelector("input[name=pmTamanho]:checked").value;
+      const pares = tam === "panetti"
+        ? [["pmN", "n", "o número de bolas"], ["pmPeso", "peso", "o peso por bola"], ["pmIdro", "idro", "a hidratação"]]
+        : [["pmFarinha", "farinhaTotal", "a farinha total"], ["pmIdro", "idro", "a hidratação"]];
+      const falta = pares.find(([id]) => !(parseNum($(id).value) > 0));
+      if (falta) {
+        $("pergunta-massa-erro").textContent = "Falta um dado: preencha " + falta[2] + ".";
+        $("pergunta-massa-erro").hidden = false;
+        $(falta[0]).focus();
+        return;
+      }
+      const radio = document.querySelector("input[name=tamanho][value=" + tam + "]");
+      radio.checked = true;
+      radio.dispatchEvent(new Event("change", { bubbles: true }));
+      pares.forEach(([id, chave]) => {
+        $(chave).value = $(id).value.trim();
+        $(chave).dispatchEvent(new Event("input", { bubbles: true }));
+        $(chave).dispatchEvent(new Event("blur"));
+      });
+      fecharPergunta($("pergunta-massa"));
     });
     $("btn-ja-misturei").addEventListener("click", () => {
       vista = "tempo";
@@ -7923,6 +8000,9 @@ function selfTest() {
     selecionarArea("receita");
     buildPresets();
     aplicar("casa");
+    // Primeira visita neste aparelho (nada guardado ainda): a tela começa pela janela "Você marca".
+    let primeiraVisita = false;
+    try { primeiraVisita = localStorage.getItem(CHAVE_MASSA) === null; } catch (e) { /* sem armazenamento: não pergunta */ }
     recuperarMassa();
     setInterval(renderProximoPasso, 60000);
     renderMix();
@@ -7930,6 +8010,7 @@ function selfTest() {
     bind();
     hmBind();
     vistaBind();
+    if (primeiraVisita) abrirPerguntaMassa();
     iniciarAreaPessoal();
     const t = selfTest();
     const stEl = $("selftest");
@@ -7953,6 +8034,9 @@ function selfTest() {
 </div>
 <div id="pergunta-data" class="pergunta-data" role="dialog" aria-modal="true" aria-labelledby="pergunta-data-titulo" hidden>
   <form class="pergunta-data-caixa" id="pergunta-data-form" novalidate>
+    <button type="button" class="pergunta-data-fechar" data-fechar aria-label="Fechar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
     <h2 id="pergunta-data-titulo">Quando sai a primeira pizza?</h2>
     <p>A data e a hora em que a primeira bola vai ao forno. O resto o app monta a partir daqui.</p>
     <div class="pergunta-data-campos">
@@ -7962,6 +8046,27 @@ function selfTest() {
     <p class="pergunta-data-erro" id="pergunta-data-erro" role="alert" hidden>Falta um dado: preencha a data e a hora.</p>
     <button type="submit" class="btn-prim pergunta-data-ok">Continuar</button>
     <button type="button" class="link-inline pergunta-data-sair" id="btn-so-receita">Só quero a receita, sem data</button>
+  </form>
+</div>
+
+<div id="pergunta-massa" class="pergunta-data pergunta-massa" role="dialog" aria-modal="true" aria-labelledby="pergunta-massa-titulo" hidden>
+  <form class="pergunta-data-caixa" id="pergunta-massa-form" novalidate>
+    <button type="button" class="pergunta-data-fechar" data-fechar aria-label="Fechar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 id="pergunta-massa-titulo">Você marca</h2>
+    <div class="segmented compact" role="radiogroup" aria-label="Informar a massa por bolas ou farinha">
+      <label><input type="radio" name="pmTamanho" value="panetti"> Bolas</label>
+      <label><input type="radio" name="pmTamanho" value="farinha"> Farinha</label>
+    </div>
+    <div class="pergunta-data-campos">
+      <label data-pm="panetti"><span>Bolas</span><input id="pmN" inputmode="numeric" autocomplete="off"></label>
+      <label data-pm="panetti"><span>Peso por bola (g)</span><input id="pmPeso" inputmode="decimal" autocomplete="off"></label>
+      <label data-pm="farinha"><span>Farinha total (g)</span><input id="pmFarinha" inputmode="decimal" autocomplete="off"></label>
+      <label><span>Hidratação (%)</span><input id="pmIdro" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <p class="pergunta-data-erro" id="pergunta-massa-erro" role="alert" hidden></p>
+    <button type="submit" class="btn-prim pergunta-data-ok">Continuar</button>
   </form>
 </div>
 
