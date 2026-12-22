@@ -6,7 +6,7 @@ Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o
 
 ## O que há aqui
 
-O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `supabase-config.js`, `vercel.json`, `robots.txt`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, as do aviso de problema, `aviso.js`, `vendor/print-tela.js`, `api/aviso.mjs` e `api/_aviso-lib.mjs`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
+O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `compartilhar.png`, `supabase-config.js`, `vercel.json`, `robots.txt`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, as do aviso de problema, `aviso.js`, `vendor/print-tela.js`, `api/aviso.mjs` e `api/_aviso-lib.mjs`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
 
 Para achar código, busque pelo nome; os números de linha mudam a cada mudança:
 
@@ -97,3 +97,7 @@ A sessão da nuvem não lê nada disto. Se a tarefa depende de algum item, pare 
 ## Acesso do Claude (22/12/2026)
 
 `api/claude-entrar.mjs` devolve a sessão do usuário `claude@pratoexato.app`. Pede o cabeçalho `x-claude-chave`, igual à variável `CLAUDE_CHAVE` do projeto na Vercel; sem ele responde 404, e apagar a variável corta o acesso. Para conferir o site no ar: `ferramentas/ve-sites.js`, no brztt-site. Padrão comum (vault, `20 - Dev/Padrões comuns/Sites - acesso do Claude`); mudar aqui é mudar lá antes. Antes de apagar ou alterar dado como administrador, peça o ok do Bronza.
+
+## Compartilhar e copiar (22/12/2026)
+
+O resumo que se copia termina com "Pizzabronz · pizzabronz.com". O link do site leva a prévia `compartilhar.png` (vai ao ar; etiquetas `og:` no `index.html`). Padrão comum aos sites do Bronza (vault `20 - Dev/Padrões comuns/Sites - compartilhar e copiar`); mudar aqui é mudar lá antes.

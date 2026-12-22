@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pizzabronz · calculadora de fermento para pizza</title>
 <meta name="description" content="Pizzabronz, calculadora de fermento para pizza em dois modos: Receita (fermento, pesos e água) e Tempo (a hora da primeira pizza e o plano até lá), com cronograma por leva.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pizzabronz · calculadora de fermento para pizza">
+<meta property="og:url" content="https://pizzabronz.com/">
+<meta property="og:image" content="https://pizzabronz.com/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <script>
@@ -6667,7 +6674,8 @@ function selfTest() {
     $("btn-copiar-topo").hidden = !hasResumo;
     $("btn-copiar-inv").hidden = !hasResumo;
     if (hasResumo) {
-      $("resumo").value = resumo;
+      // o que se copia leva o nome e o endereço do site
+      $("resumo").value = resumo + "\n\nPizzabronz · pizzabronz.com";
       $("sec-resumo").hidden = false;
     } else {
       $("sec-resumo").hidden = true;
