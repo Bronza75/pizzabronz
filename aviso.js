@@ -1,6 +1,7 @@
 /* Avisar um problema (padrão comum dos sites, 21/12/2026; vault "20 - Dev/Padrões comuns/Sites - avisar um problema").
-   O mesmo arquivo em cada site. Todo botão ou link com data-aviso abre a janela; ela manda a /api/aviso o que a pessoa
-   escreveu, o print se ela quiser (só para o e-mail) e o que a página juntou sozinha, que a pessoa vê na lista "Junto com o aviso vão":
+   O mesmo arquivo em cada site. Todo botão ou link com data-aviso abre a janela "Fale com a gente" (22/12/2026: a pessoa escolhe
+   "avisar um problema" ou "dar uma sugestão"; a escolha vai em contexto.tipo). Ela manda a /api/aviso o que a pessoa escreveu,
+   o print se ela quiser (só para o e-mail) e o que a página juntou sozinha, que a Privacidade de cada site descreve:
    a tela em que ela estava, o endereço, o aparelho, o tamanho da tela, o tema e os últimos 15 erros desta aba.
    Nunca vai junto: o que a pessoa guardou no site, senha, código, cookie ou outro formulário.
    Ajustes no próprio <script>: data-erros="api" (só os erros da própria API, sem texto de script nem de console: para o site cuja
@@ -19,9 +20,9 @@
   var L = (document.documentElement.lang || 'pt').slice(0, 2), Q = QUEM === 'o Bronza' ? (L === 'pt' ? QUEM : 'Bronza') : QUEM;
   var AO = L === 'pt' ? (/^o /.test(Q) ? 'ao ' + Q.slice(2) : /^a /.test(Q) ? 'à ' + Q.slice(2) : 'a ' + Q) : Q;
   var TODOS = {
-    pt: { tit: 'Avisar um problema', sub: 'Chega direto ' + AO + '.', oque: 'O que aconteceu', dica: 'O que você estava fazendo e o que deu errado.', print: 'Print da tela', opc: '(opcional)', escolhe: 'Anexar um print', troca: 'Trocar', tira: 'Remover', junto: 'Junto com o aviso vão', onde: 'Onde você estava: ', aparelho: 'O aparelho e o tamanho da tela', erros: 'Os últimos erros da página', mais: 'Os números que estão na tela', semErro: 'Nenhum erro da página até agora', copiar: 'copiar o relato', cancelar: 'Cancelar', mandar: 'Enviar o aviso', mandando: 'Enviando…', recebido: 'Aviso recebido', okEmail: 'O aviso chegou ' + AO + ' por e-mail, com a tela em que você estava. Obrigado.', okBanco: 'O aviso ficou guardado, com a tela em que você estava, e ' + Q + ' vai ler. Obrigado.', fechar: 'Fechar', vazio: 'Escreva o que aconteceu antes de enviar.', naoFoi: 'O aviso não foi enviado, e o seu texto continua no campo. ', semServ: 'O servidor não respondeu. Tente de novo em alguns segundos, ou copie o relato.', semRede: 'Sem conexão. Confira a internet e tente de novo, ou copie o relato.', copiado: 'O relato foi copiado. Cole numa mensagem ' + AO + '.', naoCopiado: 'O relato não foi copiado. Tente enviar o aviso de novo daqui a pouco.', printRuim: 'O print não abriu. Escolha outra imagem, ou envie o aviso sem ele.', escolhido: 'Print anexado', robo: 'Não preencha', tela: 'Tirar print da tela', tirando: 'Tirando o print…', telaFalhou: 'O print não saiu. Anexe uma imagem, ou envie o aviso sem ele.', icone: 'Avisar um problema', nota: 'Não escreva dados pessoais, como CPF, senha ou número de cartão.'},
-    en: { tit: 'Report a problem', sub: 'Goes straight to ' + Q + '.', oque: 'What happened', dica: 'What you were doing and what went wrong.', print: 'Screenshot', opc: '(optional)', escolhe: 'Attach a screenshot', troca: 'Change', tira: 'Remove', junto: 'Sent along with the report', onde: 'Where you were: ', aparelho: 'Your device and screen size', erros: 'The latest page errors', mais: 'The numbers on the screen', semErro: 'No page errors so far', copiar: 'copy the report', cancelar: 'Cancel', mandar: 'Send the report', mandando: 'Sending…', recebido: 'Report received', okEmail: Q + ' got your report by e-mail, with the screen you were on. Thank you.', okBanco: 'Your report was saved, with the screen you were on, and ' + Q + ' will read it. Thank you.', fechar: 'Close', vazio: 'Write what happened before sending.', naoFoi: 'The report was not sent, and your text is still in the box. ', semServ: 'The server did not answer. Try again in a few seconds, or copy the report.', semRede: 'No connection. Check your internet and try again, or copy the report.', copiado: 'The report was copied. Paste it in a message to ' + Q + '.', naoCopiado: 'The report was not copied. Try sending it again in a moment.', printRuim: 'The screenshot did not open. Choose another image, or send the report without it.', escolhido: 'Screenshot attached', robo: 'Leave empty', tela: 'Take a screenshot', tirando: 'Taking the screenshot…', telaFalhou: 'The screenshot did not work. Attach an image, or send the report without it.', icone: 'Report a problem', nota: 'Do not include personal details such as passwords or card numbers.'},
-    it: { tit: 'Segnala un problema', sub: 'Arriva direttamente a ' + Q + '.', oque: 'Che cosa è successo', dica: 'Che cosa stavi facendo e che cosa è andato storto.', print: 'Screenshot', opc: '(facoltativo)', escolhe: 'Allega uno screenshot', troca: 'Cambia', tira: 'Togli', junto: 'Insieme alla segnalazione vengono inviati', onde: 'Dove ti trovavi: ', aparelho: 'Il dispositivo e le dimensioni dello schermo', erros: 'Gli ultimi errori della pagina', mais: 'I numeri sullo schermo', semErro: 'Nessun errore della pagina finora', copiar: 'copia la segnalazione', cancelar: 'Annulla', mandar: 'Invia la segnalazione', mandando: 'Invio…', recebido: 'Segnalazione ricevuta', okEmail: Q + ' ha ricevuto la tua segnalazione per e-mail, con la schermata in cui ti trovavi. Grazie.', okBanco: 'La segnalazione è stata salvata, con la schermata in cui ti trovavi, e ' + Q + ' la leggerà. Grazie.', fechar: 'Chiudi', vazio: 'Scrivi che cosa è successo prima di inviare.', naoFoi: 'La segnalazione non è stata inviata e il testo è ancora nel campo. ', semServ: 'Il server non ha risposto. Riprova tra qualche secondo, oppure copia la segnalazione.', semRede: 'Nessuna connessione. Controlla internet e riprova, oppure copia la segnalazione.', copiado: 'La segnalazione è stata copiata. Incollala in un messaggio a ' + Q + '.', naoCopiado: 'La segnalazione non è stata copiata. Riprova a inviarla tra poco.', printRuim: 'Lo screenshot non si è aperto. Scegline un altro, oppure invia la segnalazione senza.', escolhido: 'Screenshot allegato', robo: 'Non compilare', tela: 'Fai uno screenshot', tirando: 'Screenshot in corso…', telaFalhou: 'Lo screenshot non è riuscito. Allega un’immagine, oppure invia la segnalazione senza.', icone: 'Segnala un problema', nota: 'Non scrivere dati personali, come codice fiscale, password o numero di carta.'},
+    pt: { tit: 'Fale com a gente', quero: 'Quero', opP: 'avisar um problema', opS: 'dar uma sugestão', oque: 'O que aconteceu?', dica: 'O que você fazia e o que deu errado.', oqueS: 'O que você sugere?', dicaS: 'O que poderia ser diferente ou melhor.', escolhe: 'Anexar print', troca: 'Trocar', tira: 'Remover', copiar: 'copiar o relato', cancelar: 'Cancelar', mandar: 'Enviar', mandando: 'Enviando…', recebido: 'Aviso recebido', recebidoS: 'Sugestão recebida', okEmail: 'O aviso chegou ' + AO + ' por e-mail, com a tela em que você estava. Obrigado.', okBanco: 'O aviso ficou guardado, com a tela em que você estava, e ' + Q + ' vai ler. Obrigado.', okEmailS: 'A sugestão chegou ' + AO + ' por e-mail. Obrigado.', okBancoS: 'A sugestão ficou guardada, e ' + Q + ' vai ler. Obrigado.', fechar: 'Fechar', vazio: 'Escreva o que aconteceu antes de enviar.', vazioS: 'Escreva a sugestão antes de enviar.', naoFoi: 'Não foi enviado, e o seu texto continua no campo. ', semServ: 'O servidor não respondeu. Tente de novo em alguns segundos, ou copie o relato.', semRede: 'Sem conexão. Confira a internet e tente de novo, ou copie o relato.', copiado: 'O relato foi copiado. Cole numa mensagem ' + AO + '.', naoCopiado: 'O relato não foi copiado. Tente enviar de novo daqui a pouco.', printRuim: 'O print não abriu. Escolha outra imagem, ou envie sem ele.', escolhido: 'Print anexado', robo: 'Não preencha', tela: 'Tirar print', tirando: 'Tirando o print…', telaFalhou: 'O print não saiu. Anexe uma imagem, ou envie sem ele.', icone: 'Avisar um problema'},
+    en: { tit: 'Get in touch', quero: 'I want to', opP: 'report a problem', opS: 'make a suggestion', oque: 'What happened?', dica: 'What you were doing and what went wrong.', oqueS: 'What do you suggest?', dicaS: 'What could be different or better.', escolhe: 'Attach screenshot', troca: 'Change', tira: 'Remove', copiar: 'copy the report', cancelar: 'Cancel', mandar: 'Send', mandando: 'Sending…', recebido: 'Report received', recebidoS: 'Suggestion received', okEmail: Q + ' got your report by e-mail, with the screen you were on. Thank you.', okBanco: 'Your report was saved, with the screen you were on, and ' + Q + ' will read it. Thank you.', okEmailS: Q + ' got your suggestion by e-mail. Thank you.', okBancoS: 'Your suggestion was saved, and ' + Q + ' will read it. Thank you.', fechar: 'Close', vazio: 'Write what happened before sending.', vazioS: 'Write your suggestion before sending.', naoFoi: 'It was not sent, and your text is still in the box. ', semServ: 'The server did not answer. Try again in a few seconds, or copy the report.', semRede: 'No connection. Check your internet and try again, or copy the report.', copiado: 'The report was copied. Paste it in a message to ' + Q + '.', naoCopiado: 'The report was not copied. Try sending it again in a moment.', printRuim: 'The screenshot did not open. Choose another image, or send without it.', escolhido: 'Screenshot attached', robo: 'Leave empty', tela: 'Take screenshot', tirando: 'Taking the screenshot…', telaFalhou: 'The screenshot did not work. Attach an image, or send without it.', icone: 'Report a problem'},
+    it: { tit: 'Scrivici', quero: 'Voglio', opP: 'segnalare un problema', opS: 'dare un suggerimento', oque: 'Che cosa è successo?', dica: 'Che cosa stavi facendo e che cosa è andato storto.', oqueS: 'Che cosa suggerisci?', dicaS: 'Che cosa potrebbe essere diverso o migliore.', escolhe: 'Allega screenshot', troca: 'Cambia', tira: 'Togli', copiar: 'copia la segnalazione', cancelar: 'Annulla', mandar: 'Invia', mandando: 'Invio…', recebido: 'Segnalazione ricevuta', recebidoS: 'Suggerimento ricevuto', okEmail: Q + ' ha ricevuto la tua segnalazione per e-mail, con la schermata in cui ti trovavi. Grazie.', okBanco: 'La segnalazione è stata salvata, con la schermata in cui ti trovavi, e ' + Q + ' la leggerà. Grazie.', okEmailS: Q + ' ha ricevuto il tuo suggerimento per e-mail. Grazie.', okBancoS: 'Il suggerimento è stato salvato e ' + Q + ' lo leggerà. Grazie.', fechar: 'Chiudi', vazio: 'Scrivi che cosa è successo prima di inviare.', vazioS: 'Scrivi il suggerimento prima di inviare.', naoFoi: 'Non è stato inviato e il testo è ancora nel campo. ', semServ: 'Il server non ha risposto. Riprova tra qualche secondo, oppure copia la segnalazione.', semRede: 'Nessuna connessione. Controlla internet e riprova, oppure copia la segnalazione.', copiado: 'La segnalazione è stata copiata. Incollala in un messaggio a ' + Q + '.', naoCopiado: 'La segnalazione non è stata copiata. Riprova a inviarla tra poco.', printRuim: 'Lo screenshot non si è aperto. Scegline un altro, oppure invia senza.', escolhido: 'Screenshot allegato', robo: 'Non compilare', tela: 'Fai screenshot', tirando: 'Screenshot in corso…', telaFalhou: 'Lo screenshot non è riuscito. Allega un’immagine, oppure invia senza.', icone: 'Segnala un problema'},
   };
   var T = TODOS[L] || TODOS.pt;
 
@@ -107,20 +108,28 @@
     '.brz-aviso::backdrop{background:rgba(0,0,0,.45)}' +
     '.brz-aviso *{box-sizing:border-box}' +
     '.brz-aviso form{display:flex;flex-direction:column;gap:14px;padding:20px}' +
+    '.brz-aviso .brz-av-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:2px}' +
     '.brz-aviso h2{margin:0;font-size:20px;line-height:1.2;font-weight:600;color:inherit}' +
-    '.brz-aviso .brz-av-sub{margin:-8px 0 0;color:var(--aviso-apoio,GrayText)}' +
-    '.brz-aviso label,.brz-aviso .brz-av-rot{display:block;font-weight:600;font-size:14px;margin:0 0 6px}' +
+    '.brz-aviso .brz-av-x{flex:none;width:40px;height:40px;min-height:40px;margin:-8px -8px 0 0;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--aviso-apoio,GrayText)}' +
+    '.brz-aviso .brz-av-x svg{width:20px;height:20px}' +
+    '.brz-aviso .brz-av-quero{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}' +
+    '.brz-aviso select{font:inherit;font-weight:600;color:inherit;min-height:40px;padding:0 34px 0 12px;border:0;border-radius:8px;background:rgba(128,128,128,.14) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27 stroke=%27%23777%27 stroke-width=%271.6%27%3E%3Cpath d=%27M3 4.5l3 3 3-3%27/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;cursor:pointer}' +
+    '.brz-aviso select:focus-visible{outline:2px solid var(--aviso-acento,Highlight);outline-offset:2px}' +
+    '.brz-aviso select option{color:#111;background:#fff}' +
+    '.brz-aviso .brz-av-campo>label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}' +
     '.brz-aviso textarea{width:100%;min-height:120px;resize:vertical;padding:10px 12px;border-radius:10px;border:1px solid var(--aviso-linha,rgba(128,128,128,.5));background:transparent;color:inherit;font:inherit}' +
     '.brz-aviso textarea:focus-visible,.brz-aviso button:focus-visible{outline:2px solid var(--aviso-acento,Highlight);outline-offset:2px}' +
     '.brz-aviso .brz-av-print{display:flex;align-items:center;gap:10px;flex-wrap:wrap}' +
     '.brz-aviso .brz-av-print img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--aviso-linha,rgba(128,128,128,.35))}' +
-    '.brz-aviso .brz-av-nota{margin:6px 0 0;font-size:13px;color:var(--aviso-apoio,GrayText)}' +
-    '.brz-aviso ul{margin:0;padding-left:18px;color:var(--aviso-apoio,GrayText);font-size:14px}' +
     '.brz-aviso .brz-av-pe{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}' +
+    '.brz-aviso .brz-av-erro{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--aviso-vermelho,#b3261e)}.brz-aviso .brz-av-erro:empty{display:none}' +
+    '.brz-aviso textarea[aria-invalid=true]{border:2px solid var(--aviso-vermelho,#b3261e)}' +
     '.brz-aviso .brz-av-msg{flex:1 1 100%;margin:0;font-size:14px;min-height:0}' +
     '.brz-aviso .brz-av-msg:empty{display:none}' +
     '.brz-aviso button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer}' +
     '.brz-aviso .brz-av-sec{background:transparent;color:inherit;border:1px solid var(--aviso-linha,rgba(128,128,128,.5))}' +
+    '.brz-aviso .brz-av-print .brz-av-sec{display:inline-flex;align-items:center;gap:8px;min-height:40px;border:0;border-radius:8px;background:rgba(128,128,128,.12)}' +
+    '.brz-aviso .brz-av-print .brz-av-sec svg{width:18px;height:18px;flex:none}' +
     '.brz-aviso .brz-av-pri{background:var(--aviso-acento,CanvasText);color:var(--aviso-sobre-acento,Canvas);border:1px solid transparent;font-weight:600}' +
     '.brz-aviso .brz-av-pri:disabled{opacity:.6;cursor:default}' +
     '.brz-aviso .brz-av-link{background:none;border:0;padding:0 4px;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;margin-right:auto}' +
@@ -152,35 +161,41 @@
       else if (b.hasAttribute('data-av-tira')) { guardaTexto(); print = null; desenha(); }
       else if (b.hasAttribute('data-av-copia')) copia();
     });
-    dlg.addEventListener('change', function (e) { if (e.target.id === 'brz-av-arq' && e.target.files[0]) escolhe(e.target.files[0]); });
+    dlg.addEventListener('change', function (e) {
+      if (e.target.id === 'brz-av-arq' && e.target.files[0]) escolhe(e.target.files[0]);
+      else if (e.target.id === 'brz-av-tipo') { guardaTexto(); tipo = e.target.value === 'sugestao' ? 'sugestao' : 'problema'; desenha(); var s0 = dlg.querySelector('#brz-av-tipo'); if (s0) s0.focus(); }
+    });
     dlg.addEventListener('submit', function (e) { e.preventDefault(); manda(); });
     dlg.addEventListener('close', function () { if (!tirando) print = null; });
   }
-  var rascunho = '', tirando = false;
+  var rascunho = '', tirando = false, tipo = 'problema';
   function guardaTexto() { var t = dlg.querySelector('#brz-av-texto'); if (t) rascunho = t.value; }
   function desenha(feito) {
     if (feito) {
-      dlg.innerHTML = '<form method="dialog"><h2 id="brz-av-tit">' + T.recebido + '</h2><p role="status" style="margin:0">' +
-        esc(feito.email ? T.okEmail : T.okBanco) +
+      var sg = feito.tipo === 'sugestao';
+      dlg.innerHTML = '<form method="dialog"><h2 id="brz-av-tit">' + esc(sg ? T.recebidoS : T.recebido) + '</h2><p role="status" style="margin:0">' +
+        esc(feito.email ? (sg ? T.okEmailS : T.okEmail) : (sg ? T.okBancoS : T.okBanco)) +
         '</p><div class="brz-av-pe"><button type="button" class="brz-av-pri" data-av-fecha>' + T.fechar + '</button></div></form>';
       dlg.querySelector('[data-av-fecha]').focus();
       return;
     }
-    var a = ctx, n = a.erros.length;
-    dlg.innerHTML = '<form novalidate><h2 id="brz-av-tit">' + esc(T.tit) + '</h2><p class="brz-av-sub">' + esc(T.sub) + '</p>' +
-      '<div><label for="brz-av-texto">' + esc(T.oque) + '</label><textarea id="brz-av-texto" rows="5" maxlength="2000" placeholder="' + esc(T.dica) + '" aria-describedby="brz-av-nota"></textarea><p class="brz-av-nota" id="brz-av-nota">' + esc(T.nota) + '</p></div>' +
-      '<div><span class="brz-av-rot">' + esc(T.print) + ' <span style="font-weight:400">' + esc(T.opc) + '</span></span><div class="brz-av-print">' + (SEM_TELA ? '' : '<button type="button" class="brz-av-sec" data-av-tela>' + esc(T.tela) + '</button>') + '<button type="button" class="brz-av-sec" data-av-print>' + esc(print ? T.troca : T.escolhe) + '</button>' +
+    var sg = tipo === 'sugestao';
+    var X = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+    var CLIPE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7-7l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l8-8"/></svg>';
+    var MIRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>';
+    dlg.innerHTML = '<form novalidate><div class="brz-av-cab"><h2 id="brz-av-tit">' + esc(T.tit) + '</h2><button type="button" class="brz-av-x" data-av-fecha aria-label="' + esc(T.fechar) + '">' + X + '</button></div>' +
+      '<p class="brz-av-quero"><label for="brz-av-tipo">' + esc(T.quero) + '</label><select id="brz-av-tipo"><option value="problema"' + (sg ? '' : ' selected') + '>' + esc(T.opP) + '</option><option value="sugestao"' + (sg ? ' selected' : '') + '>' + esc(T.opS) + '</option></select></p>' +
+      '<div class="brz-av-campo"><label for="brz-av-texto">' + esc(sg ? T.oqueS : T.oque) + '</label><p class="brz-av-erro" id="brz-av-erro" role="alert"></p><textarea aria-describedby="brz-av-erro" id="brz-av-texto" rows="5" maxlength="2000" placeholder="' + esc(sg ? T.dicaS : T.dica) + '"></textarea></div>' +
+      '<div class="brz-av-print"><button type="button" class="brz-av-sec" data-av-print>' + CLIPE + esc(print ? T.troca : T.escolhe) + '</button>' + (SEM_TELA ? '' : '<button type="button" class="brz-av-sec" data-av-tela>' + MIRA + esc(T.tela) + '</button>') +
       (print ? '<img src="' + print.url + '" alt="' + esc(T.escolhido) + '"><button type="button" class="brz-av-link" data-av-tira>' + esc(T.tira) + '</button>' : '') +
-      '<input type="file" accept="image/*" id="brz-av-arq" hidden></div></div>' +
-      '<div><span class="brz-av-rot">' + esc(T.junto) + '</span><ul><li>' + esc(T.onde + a.tela) + '</li><li>' + esc(T.aparelho) + ' (' + a.contexto.largura + ' × ' + a.contexto.altura + ')</li><li>' +
-      esc(n ? T.erros + ' (' + n + ')' : T.semErro) + '</li>' + (a.mais ? '<li>' + esc(T.mais) + '</li>' : '') + '</ul></div>' +
+      '<input type="file" accept="image/*" id="brz-av-arq" hidden></div>' +
       '<div class="brz-av-oculto" aria-hidden="true"><label for="brz-av-sitio">' + esc(T.robo) + '</label><input id="brz-av-sitio" name="sitio" tabindex="-1" autocomplete="off"></div>' +
       '<div class="brz-av-pe"><p class="brz-av-msg" id="brz-av-msg" role="alert"></p><button type="button" class="brz-av-link" data-av-copia hidden>' + esc(T.copiar) + '</button>' +
       '<button type="button" class="brz-av-sec" data-av-fecha>' + esc(T.cancelar) + '</button><button type="submit" class="brz-av-pri">' + esc(T.mandar) + '</button></div></form>';
     var t = dlg.querySelector('#brz-av-texto'); t.value = rascunho; t.focus();
   }
   function abre() {
-    ctx = junta(); print = null; rascunho = '';
+    ctx = junta(); print = null; rascunho = ''; tipo = 'problema';
     if (!dlg) monta();
     desenha();
     mostra();
@@ -204,7 +219,7 @@
   }
   function relato(texto) {
     var a = ctx, er = a.erros.slice(-5).map(function (e) { return '- ' + e.quando + ' · ' + e.tipo + ' · ' + e.texto; });
-    return ['Aviso no site ' + location.hostname, '', String(texto || '').trim(), '', 'Onde eu estava: ' + a.tela, 'Endereço: ' + a.endereco, 'Aparelho: ' + a.aparelho,
+    return [(tipo === 'sugestao' ? 'Sugestão no site ' : 'Aviso no site ') + location.hostname, '', String(texto || '').trim(), '', 'Onde eu estava: ' + a.tela, 'Endereço: ' + a.endereco, 'Aparelho: ' + a.aparelho,
       'Tela: ' + a.contexto.largura + ' × ' + a.contexto.altura + ', tema ' + a.contexto.tema, 'Hora no aparelho: ' + a.contexto.horaNoAparelho,
       '', a.mais ? Object.keys(a.mais).map(function (k) { return k + ': ' + a.mais[k]; }).join('\n') : '', '', er.length ? 'Últimos erros da página:' : 'Nenhum erro da página registrado nesta aba.'].concat(er).join('\n');
   }
@@ -219,20 +234,21 @@
   }
   function manda() {
     var t = dlg.querySelector('#brz-av-texto'), m = dlg.querySelector('#brz-av-msg'), b = dlg.querySelector('.brz-av-pri'), cp = dlg.querySelector('[data-av-copia]');
-    m.textContent = '';
-    if (!t.value.trim()) { m.textContent = T.vazio; t.focus(); return; }
+    var er = dlg.querySelector('#brz-av-erro');
+    m.textContent = ''; er.textContent = ''; t.removeAttribute('aria-invalid');
+    if (!t.value.trim()) { er.textContent = tipo === 'sugestao' ? T.vazioS : T.vazio; t.setAttribute('aria-invalid', 'true'); t.focus(); return; }
     b.disabled = true; b.textContent = T.mandando;
-    var corpo = { texto: t.value, tela: ctx.tela, endereco: ctx.endereco, aparelho: ctx.aparelho, contexto: ctx.mais ? Object.assign({}, ctx.mais, ctx.contexto) : ctx.contexto, erros: ctx.erros, sitio: dlg.querySelector('#brz-av-sitio').value };
+    var corpo = { texto: t.value, tela: ctx.tela, endereco: ctx.endereco, aparelho: ctx.aparelho, contexto: Object.assign({}, ctx.mais || {}, ctx.contexto, { tipo: tipo }), erros: ctx.erros, sitio: dlg.querySelector('#brz-av-sitio').value };
     if (print) corpo.print = print.b64;
     var falha = function (msg) {
-      m.textContent = /^(O aviso|The report|La segnalazione)/.test(msg) ? msg : T.naoFoi + msg;
+      m.textContent = /^(O aviso|The report|La segnalazione|Não foi|It was not|Non è stato)/.test(msg) ? msg : T.naoFoi + msg;
       cp.hidden = false; b.disabled = false; b.textContent = T.mandar;
     };
     f0Seguro(API, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
       .then(function (r) { return r.json().catch(function () { return null; }).then(function (c) { return { r: r, c: c }; }); })
       .then(function (x) {
         if (!x.r.ok || !x.c || x.c.ok === false) return falha(x.c && x.c.erro && L === 'pt' ? x.c.erro : T.semServ);
-        rascunho = ''; print = null; desenha({ email: !!x.c.email });
+        var tp = tipo; rascunho = ''; print = null; desenha({ email: !!x.c.email, tipo: tp });
       }, function () { falha(T.semRede); });
   }
   /* "Tirar print da tela": a janela fecha, a página por trás vira imagem no próprio navegador (print-tela.js, a biblioteca
