@@ -104,6 +104,7 @@ export function versaoNoAr(env = process.env) {
 }
 
 export function emailDoAviso(marca, quem, a, { quando = new Date(), id = null, versao = null } = {}) {
+  const sug = !!(a.contexto && a.contexto.tipo === 'sugestao')
   const pessoa = quem || 'Um visitante'
   const linhas = [
     ['Quem', quem || 'visitante (site aberto)'],
@@ -115,10 +116,10 @@ export function emailDoAviso(marca, quem, a, { quando = new Date(), id = null, v
     ...Object.entries(a.contexto).map(([k, v]) => [k, typeof v === 'boolean' ? (v ? 'sim' : 'não') : String(v)]),
   ].filter(([, v]) => v !== '')
   const erros = a.erros.length ? a.erros.map(e => `${e.quando} · ${e.tipo} · ${e.texto}`) : ['Nenhum erro registrado na página.']
-  const assunto = `Aviso no ${marca}${a.tela ? ': ' + a.tela : ''}`.slice(0, 150)
+  const assunto = `${sug ? 'Sugestão' : 'Aviso'} no ${marca}${a.tela ? ': ' + a.tela : ''}`.slice(0, 150)
   const fim = id ? `Gravado no banco: brztt.avisos, id ${id}.` : 'Não foi gravado no banco: este e-mail é o único registro.'
   const texto = [
-    `${pessoa} avisou um problema no ${marca}.`,
+    `${pessoa} ${sug ? 'deu uma sugestão' : 'avisou um problema'} no ${marca}.`,
     '',
     a.texto,
     '',
@@ -130,7 +131,7 @@ export function emailDoAviso(marca, quem, a, { quando = new Date(), id = null, v
     '\n' + fim,
   ].join('\n')
   const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#121212">
-<p><b>${escapa(pessoa)}</b> avisou um problema no ${escapa(marca)}.</p>
+<p><b>${escapa(pessoa)}</b> ${sug ? 'deu uma sugestão' : 'avisou um problema'} no ${escapa(marca)}.</p>
 <blockquote style="margin:0 0 16px;padding:10px 14px;border-left:3px solid #8a8a85;background:#f6f3ee;white-space:pre-wrap">${escapa(a.texto)}</blockquote>
 <table style="border-collapse:collapse;font-size:14px">${linhas.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#60605d;vertical-align:top">${escapa(k)}</td><td style="padding:2px 0">${escapa(v)}</td></tr>`).join('')}</table>
 <p style="margin:16px 0 4px;color:#60605d">Últimos erros da página</p>
