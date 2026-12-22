@@ -93,3 +93,7 @@ A sessão da nuvem não lê nada disto. Se a tarefa depende de algum item, pare 
 ## Pé, Termos e Privacidade (15/12/2026)
 
 `/termos` e `/privacidade` são `termos.html` e `privacidade.html`, HTML estático com o texto aprovado pelo Bronza (o `cleanUrls` do `vercel.json` tira o `.html`). O pé do `index.html` ganhou, abaixo da linha que já existia, o bloco Políticas (Cookies, que leva a `/privacidade#cookies`, Termos de uso e Privacidade) e a linha "© 2026 Pizzabronz. Todos os direitos reservados."; as duas páginas repetem o mesmo pé. Padrão comum aos sites do Bronza (vault, `20 - Dev/Padrões comuns`); mudar aqui é mudar lá antes. Mudou o que o app guarda (tabela, serviço novo): versão nova da Privacidade, com a data.
+
+## Acesso do Claude (22/12/2026)
+
+`api/claude-entrar.mjs` devolve a sessão do usuário `claude@pratoexato.app`. Pede o cabeçalho `x-claude-chave`, igual à variável `CLAUDE_CHAVE` do projeto na Vercel; sem ele responde 404, e apagar a variável corta o acesso. Para conferir o site no ar: `ferramentas/ve-sites.js`, no brztt-site. Padrão comum (vault, `20 - Dev/Padrões comuns/Sites - acesso do Claude`); mudar aqui é mudar lá antes. Antes de apagar ou alterar dado como administrador, peça o ok do Bronza.
