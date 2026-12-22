@@ -3501,6 +3501,17 @@ html[data-versao="enxuta"] #card-essencial > .card-head > .segmented { display: 
 }
 .area-nav-btn svg, .area-nav-toggle svg { flex: none; }
 .area-nav-btn:hover, .area-nav-toggle:hover { background: var(--tint-2); }
+/* Avisar um problema (padrão comum dos sites, 22/12/2026): aviso.js põe o balão com "!" no data-aviso-lugar do topo. */
+.top-aviso { display: contents; }
+.topbar .brz-av-icone.brz-av-no-lugar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+.topbar .brz-av-icone.brz-av-no-lugar:hover,
+.topbar .brz-av-icone.brz-av-no-lugar:focus-visible { background: var(--tint-2); }
+.topbar .brz-av-icone.brz-av-no-lugar svg { width: 18px; height: 18px; }
 .area-nav-btn[aria-current="true"] {
   background: var(--pal-verde-oliva-a);
   color: #FAF5E9;
@@ -3533,6 +3544,9 @@ html:is([data-mobile-tab="ferramentas"], [data-mobile-tab="ajustes"]) .workbench
     z-index: 20;
     background-color: var(--bg);
   }
+  /* No celular o balão de avisar um problema fica no canto de cima, na altura do título (o topo é sticky). */
+  .topbar .brz-av-icone.brz-av-no-lugar { position: absolute; top: 14px; right: 4px; width: 40px; height: 40px; }
+  html .topbar:has(.brz-av-icone) { padding-right: 42px !important; }
 }
 @media (min-width: 721px) {
   html { --rail-width: 11.5rem; }
@@ -3618,6 +3632,7 @@ html[data-palette="verde-oliva"] .topbar {
         <label title="Modo Receita: quanto fermento e quanto de cada ingrediente"><input type="radio" name="vista" value="receita" checked> Receita</label>
         <label title="Modo Tempo: diga quando sai a primeira pizza e o app monta o resto"><input type="radio" name="vista" value="tempo"> Tempo</label>
       </div>
+      <span class="top-aviso" data-aviso-lugar></span>
       <div hidden>
         <input type="radio" name="modo" value="direto" checked aria-label="Cálculo pela receita">
         <input type="radio" name="modo" value="inverso" aria-label="Já misturei a massa">
