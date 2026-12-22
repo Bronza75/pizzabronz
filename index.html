@@ -3406,8 +3406,12 @@ h1 { font-weight: 700; }
 .pergunta-massa .pergunta-data-caixa h2 { margin-bottom: 1rem; }
 .pergunta-massa .segmented { display: inline-flex; margin-bottom: 1rem; }
 .pergunta-massa .segmented label { min-width: 7rem; justify-content: center; text-align: center; }
-.pergunta-data-campos label[hidden] { display: none; }
-.pergunta-massa .pergunta-data-campos input { width: 9rem; }
+.pm-campos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-bottom: 1.1rem; text-align: left; }
+.pm-campos .field { width: 11rem; }
+.pm-campos .field[hidden] { display: none; }
+.pm-campos .stepper { width: 100%; min-height: 46px; border-color: var(--ink); }
+.pm-campos .stepper-val { flex: 1; }
+.pm-campos .stepper-val input { font-size: 1.125rem; font-weight: 700; }
 .pergunta-data-caixa h2 { margin: 0 0 0.4rem; padding: 0 1.5rem; font-size: 1.55rem; line-height: 1.15; }
 .pergunta-data-caixa > p { margin: 0 0 1.1rem; color: var(--ink-soft); }
 .pergunta-data-campos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 1rem; }
@@ -5090,6 +5094,9 @@ function selfTest() {
     "eq-peso": { step: "yeast", min: 0, max: 5000, dec: 2, minCh: 3.6, maxCh: 6.2, fallback: 1 },
   };
 
+  // Campos da janela "Sua massa": usam os mesmos passos e limites dos campos do cartão.
+  const CAMPO_DA_JANELA = { pmN: "n", pmPeso: "peso", pmFarinha: "farinhaTotal", pmIdro: "idro" };
+
   const state = {
     preset: "casa",
     modo: "direto",
@@ -6750,7 +6757,7 @@ function selfTest() {
   }
 
   function stepField(id, dir) {
-    const baseCfg = STEPPER_CFG[id];
+    const baseCfg = STEPPER_CFG[CAMPO_DA_JANELA[id] || id];
     const el = $(id);
     if (!baseCfg || !el) return;
     const cfg = (id === "sal" || id === "gord")
@@ -6773,13 +6780,14 @@ function selfTest() {
     if (id === "eq-peso") state.eqManual = true;
     if (el.dataset.key) touched.add(el.dataset.key);
     render();
+    if (CAMPO_DA_JANELA[id]) atualizarSteppers(); // a janela só muda a receita no "Continuar"
   }
 
   function atualizarSteppers() {
-    Object.keys(STEPPER_CFG).forEach((id) => {
+    Object.keys(STEPPER_CFG).concat(Object.keys(CAMPO_DA_JANELA)).forEach((id) => {
       const el = $(id);
       if (!el) return;
-      const cfg = STEPPER_CFG[id];
+      const cfg = STEPPER_CFG[CAMPO_DA_JANELA[id] || id];
       const len = (el.value || "").length;
       const ch = Math.max(cfg.minCh, Math.min(cfg.maxCh, len + 0.6));
       el.style.width = ch.toFixed(1) + "ch";
@@ -7119,7 +7127,7 @@ function selfTest() {
       render();
     });
 
-    document.querySelectorAll("#card-essencial .stepper .step-btn, #card-fermentacao .stepper .step-btn, #quando-campos .stepper .step-btn, #sec-ddt .stepper .step-btn, #sec-equivalencia .stepper .step-btn").forEach((btn) => {
+    document.querySelectorAll("#card-essencial .stepper .step-btn, #card-fermentacao .stepper .step-btn, #quando-campos .stepper .step-btn, #sec-ddt .stepper .step-btn, #sec-equivalencia .stepper .step-btn, #pergunta-massa .stepper .step-btn").forEach((btn) => {
       const id = btn.closest(".stepper").dataset.stepFor;
       const dir = Number(btn.dataset.dir);
       let delayTimer = null;
@@ -7859,7 +7867,7 @@ function selfTest() {
     $("pergunta-data-erro").hidden = true;
     abrirPergunta($("pergunta-data"), $("pdData"));
   }
-  // A janela do modo Receita: o que a pessoa marca (bolas ou farinha, e a hidratação). Nada muda até "Continuar".
+  // A janela do modo Receita: os campos do cartão "Sua massa" (bolas ou farinha, e a hidratação). Nada muda até "Continuar".
   function camposDaPerguntaMassa() {
     const tam = document.querySelector("input[name=pmTamanho]:checked").value;
     $("pergunta-massa").querySelectorAll("[data-pm]").forEach((el) => { el.hidden = el.dataset.pm !== tam; });
@@ -7872,6 +7880,7 @@ function selfTest() {
     $("pmFarinha").value = vg(state.farinhaTotal);
     $("pmIdro").value = vg(state.idro);
     camposDaPerguntaMassa();
+    atualizarSteppers();
     abrirPergunta($("pergunta-massa"), document.querySelector("input[name=pmTamanho]:checked"));
   }
   function abrirCartoesDoTempo() {
@@ -7948,7 +7957,10 @@ function selfTest() {
       abrirPerguntaMassa();
     });
     document.querySelectorAll("input[name=pmTamanho]").forEach((el) => el.addEventListener("change", camposDaPerguntaMassa));
-    $("pergunta-massa").querySelectorAll(".pergunta-data-campos input").forEach((el) => el.addEventListener("focus", () => el.select()));
+    $("pergunta-massa").querySelectorAll(".pm-campos input").forEach((el) => {
+      el.addEventListener("focus", () => el.select());
+      el.addEventListener("input", atualizarSteppers);
+    });
     $("pergunta-massa-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const tam = document.querySelector("input[name=pmTamanho]:checked").value;
@@ -8000,7 +8012,7 @@ function selfTest() {
     selecionarArea("receita");
     buildPresets();
     aplicar("casa");
-    // Primeira visita neste aparelho (nada guardado ainda): a tela começa pela janela "Você marca".
+    // Primeira visita neste aparelho (nada guardado ainda): a tela começa pela janela "Sua massa".
     let primeiraVisita = false;
     try { primeiraVisita = localStorage.getItem(CHAVE_MASSA) === null; } catch (e) { /* sem armazenamento: não pergunta */ }
     recuperarMassa();
@@ -8054,16 +8066,44 @@ function selfTest() {
     <button type="button" class="pergunta-data-fechar" data-fechar aria-label="Fechar">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
-    <h2 id="pergunta-massa-titulo">Você marca</h2>
+    <h2 id="pergunta-massa-titulo">Sua massa</h2>
     <div class="segmented compact" role="radiogroup" aria-label="Informar a massa por bolas ou farinha">
       <label><input type="radio" name="pmTamanho" value="panetti"> Bolas</label>
       <label><input type="radio" name="pmTamanho" value="farinha"> Farinha</label>
     </div>
-    <div class="pergunta-data-campos">
-      <label data-pm="panetti"><span>Bolas</span><input id="pmN" inputmode="numeric" autocomplete="off"></label>
-      <label data-pm="panetti"><span>Peso por bola (g)</span><input id="pmPeso" inputmode="decimal" autocomplete="off"></label>
-      <label data-pm="farinha"><span>Farinha total (g)</span><input id="pmFarinha" inputmode="decimal" autocomplete="off"></label>
-      <label><span>Hidratação (%)</span><input id="pmIdro" inputmode="decimal" autocomplete="off"></label>
+    <div class="pm-campos">
+      <div class="field" data-pm="panetti">
+        <label class="field-label" for="pmN">Bolas (panetti)</label>
+        <div class="stepper" data-step-for="pmN">
+          <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir bolas">−</button>
+          <span class="stepper-val"><input id="pmN" inputmode="numeric" autocomplete="off"><span class="unit">bolas</span></span>
+          <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar bolas">+</button>
+        </div>
+      </div>
+      <div class="field" data-pm="panetti">
+        <label class="field-label" for="pmPeso">Peso por bola</label>
+        <div class="stepper" data-step-for="pmPeso">
+          <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir peso por bola">−</button>
+          <span class="stepper-val"><input id="pmPeso" inputmode="decimal" autocomplete="off"><span class="unit">g</span></span>
+          <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar peso por bola">+</button>
+        </div>
+      </div>
+      <div class="field" data-pm="farinha">
+        <label class="field-label" for="pmFarinha">Farinha total</label>
+        <div class="stepper" data-step-for="pmFarinha">
+          <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir farinha total">−</button>
+          <span class="stepper-val"><input id="pmFarinha" inputmode="decimal" autocomplete="off"><span class="unit">g</span></span>
+          <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar farinha total">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="pmIdro">Hidratação</label>
+        <div class="stepper" data-step-for="pmIdro">
+          <button type="button" class="step-btn" data-dir="-1" aria-label="Diminuir hidratação">−</button>
+          <span class="stepper-val"><input id="pmIdro" inputmode="decimal" autocomplete="off"><span class="unit">%</span></span>
+          <button type="button" class="step-btn" data-dir="1" aria-label="Aumentar hidratação">+</button>
+        </div>
+      </div>
     </div>
     <p class="pergunta-data-erro" id="pergunta-massa-erro" role="alert" hidden></p>
     <button type="submit" class="btn-prim pergunta-data-ok">Continuar</button>

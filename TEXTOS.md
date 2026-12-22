@@ -8,7 +8,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 
 | O quê | Nome | Observação |
 |---|---|---|
-| Os dois modos do app | **Receita** e **Tempo** | Sempre ditos como modos: "modo Receita", "modo Tempo". O seletor do topo leva o título "Modo" em cima. No modo Receita a primeira janela é "Você marca" (Bolas · Farinha, hidratação); no modo Tempo, "Quando sai a primeira pizza?". As duas fecham no X, com Esc ou tocando fora (22/12/2026); a conta de quem já pôs o fermento se chama "Já misturei a massa" e fica dentro do modo Tempo. |
+| Os dois modos do app | **Receita** e **Tempo** | Sempre ditos como modos: "modo Receita", "modo Tempo". O seletor do topo leva o título "Modo" em cima. No modo Receita a primeira janela é "Sua massa" (os campos do cartão: Bolas · Farinha, peso, hidratação, com − e +); no modo Tempo, "Quando sai a primeira pizza?". As duas fecham no X, com Esc ou tocando fora (22/12/2026); a conta de quem já pôs o fermento se chama "Já misturei a massa" e fica dentro do modo Tempo. |
 | As duas colunas do computador | Você marca · O app calcula | Numeradas 1 e 2. |
 | Navegação principal | Menu · Receita · Cronograma · Ferramentas · Ajustes · Minhas receitas | Barra recolhível no computador e gaveta no celular. Cronograma abre no bloco Quando. |
 | Painel de opções extras | Opções avançadas | Botão no fim de Fermentação e fórmula e folha do celular. Na versão enxuta guarda também sal, gordura, farinha integral e levas. O botão "Opções" do topo saiu em 16/12/2026. |
