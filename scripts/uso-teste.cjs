@@ -139,3 +139,21 @@ test("dias depois da pizza, a tela inicial não repete a hora de misturar que j�
   assert.doesNotMatch(await texto(aba, ".quando"), /Misture/);
   await aba.context().close();
 });
+
+for (const [nome, viewport] of [["celular", CELULAR], ["computador", COMPUTADOR]]) {
+  test(nome + ": o voltar do navegador anda uma tela para trás e não sai do app", async () => {
+    const aba = await abrir(viewport);
+    await aba.locator("#proximo-passo button").click(); // Receita -> Cronograma
+    await irPara(aba, "ajustes");                        // Cronograma -> Ajustes
+    assert.equal(await aba.locator("#pref-completa").isVisible(), true);
+    await aba.goBack();
+    assert.equal(aba.url(), pagina);
+    assert.equal(await aba.locator("#dataPizza").isVisible(), true, "voltou ao Cronograma");
+    await aba.goBack();
+    assert.equal(aba.url(), pagina);
+    assert.equal(await aba.locator("#proximo-passo").isVisible(), true, "voltou à Receita");
+    await aba.goForward();
+    assert.equal(await aba.locator("#dataPizza").isVisible(), true, "avançar leva de novo ao Cronograma");
+    await aba.context().close();
+  });
+}

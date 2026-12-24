@@ -1748,6 +1748,33 @@ function selfTest() {
     fechaAjuda();
     area =AREAS.indexOf(tab) >= 0 ? tab : "receita";
     marcarArea();
+    registrarTela();
+  }
+  // Cada troca de tela entra no histórico do navegador: o voltar do aparelho anda uma tela, sem sair do app.
+  let telaNoHistorico = null, historicoLigado = false, voltando = false;
+  function telaAtual() { return { area, inverso: area === "agenda" && state.modo === "inverso" }; }
+  function registrarTela(substituir) {
+    if (!historicoLigado || voltando) return;
+    const t = telaAtual(), chave = t.area + (t.inverso ? ":inverso" : "");
+    if (chave === telaNoHistorico && !substituir) return;
+    try { history[substituir || telaNoHistorico === null ? "replaceState" : "pushState"]({ pizzabronz: t }, ""); } catch (e) { return; }
+    telaNoHistorico = chave;
+  }
+  function ligarHistorico() {
+    historicoLigado = true;
+    registrarTela(true);
+    window.addEventListener("popstate", (e) => {
+      const t = e.state && e.state.pizzabronz;
+      if (!t || AREAS.indexOf(t.area) < 0) return;
+      voltando = true;
+      const d = document.querySelector("dialog[open]");
+      if (d) d.close();
+      if (t.area === "agenda") state.modo = t.inverso ? "inverso" : "direto";
+      irParaArea(t.area);
+      voltando = false;
+      telaNoHistorico = t.area + (t.inverso ? ":inverso" : "");
+      focarTela();
+    });
   }
   // O botão que trocou a tela some com ela: o foco vai para o título da tela nova.
   function focarTela() {
@@ -4426,6 +4453,7 @@ function selfTest() {
     hmBind();
     vistaBind();
     iniciarAreaPessoal();
+    ligarHistorico();
     const t = selfTest();
     const stEl = $("selftest");
     stEl.textContent = t.ok ? "✓ Conferência interna OK" : "Conferência interna falhou: " + t.errs.join("; ");
