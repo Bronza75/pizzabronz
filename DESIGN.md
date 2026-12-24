@@ -234,7 +234,7 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 - **Tipo de fermento:** o Tab entra no ligado, as setas trocam.
 - **Toque:** 44px no mínimo, 52px no − e no +. `html{touch-action:manipulation}`, porque eles se tocam depressa.
 - **Título principal:** "Pizzabronz" é o `h1`, um só visível em cada composição.
-- **Nomes:** a linha se chama "Farinha, 528 gramas, ajustar"; − e +, "Diminuir hidratação" e "Aumentar hidratação"; os ícones, "Menu", "Copiar resumo", "Avisar um problema".
+- **Nomes:** a linha se chama "Farinha, 528 gramas, ajustar"; − e +, "Diminuir hidratação" e "Aumentar hidratação"; os ícones, "Menu", "Copiar resumo", "Problema ou sugestão".
 - O peso é lido uma vez, inteiro. As duas caixas e os algarismos que rolam ficam escondidos do leitor de tela.
 - **O que se anuncia:** a mensagem de erro do campo, na hora; "A receita ainda é a de..."; "Copiado"; o resultado de Buscar temperatura; e a massa total ("Massa: 1500g"), uma vez, depois que o ajuste para. Os cinco pesos não são anunciados um a um.
 
