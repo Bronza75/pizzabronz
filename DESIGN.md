@@ -188,7 +188,13 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 
 **Copiar:** repouso; "Copiado" com sinal de certo por 2 s. Falha ao copiar: não desenhado.
 
-**Buscar temperatura:** o esboço só mostra a resposta sem rede. Carregando, permissão recusada e temperatura aplicada: não desenhados. As mensagens já existem no código e vão na nota de 14px abaixo do botão.
+**Ajuda pelo nome do campo:** não há botão "?". Onde o nome do campo está visível, ele é o botão: sublinhado pontilhado de 1px (contínuo com o mouse), foco como o dos outros, "Ajuda sobre ..." no nome acessível.
+- Toque no nome abre e fecha uma linha de 14px em secundário logo abaixo do campo, depois da mensagem de erro. Uma aberta por vez; Esc fecha; trocar de tela ou fechar a linha também.
+- Toque de 44px no celular; no computador o nome fica na altura que o rótulo tinha.
+- Onde a própria linha já dá o nome (bolas no campo azul, ajuste de peso, água, sal, gordura e fermento na Receita), não há botão nem ajuda.
+- O rótulo continua na página, escondido só da vista, e segue dando nome ao campo. Botão nunca dentro de `<label>`.
+
+**Buscar temperatura:** um só em cada tela, no campo azul; a opção do Cronograma não repete. O esboço só mostra a resposta sem rede. Carregando, permissão recusada e temperatura aplicada: não desenhados. As mensagens já existem no código e vão na nota de 14px abaixo do botão.
 
 **Vazio:** não existe na Receita, que abre calculada.
 
@@ -220,7 +226,7 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 ## Acesso
 
 - **Foco:** contorno de 3px a 2px de distância, na cor de ação; branco no campo azul. Em linha de borda a borda, 4px para dentro.
-- **Ordem do Tab:** a da leitura. No computador, painel azul, navegação e receita: são 37 toques até o campo da água.
+- **Ordem do Tab:** a da leitura. No computador, painel azul, navegação e receita: são 42 toques até o campo da água, contando os nomes que abrem ajuda.
 - **Teclado no campo:** setas para cima e para baixo somam e subtraem um passo; Enter confirma e, no celular, fecha a linha; Esc volta ao último valor bom.
 - Fechou a linha, a gaveta ou o cartão, o foco volta ao botão que abriu.
 - **Tipo de fermento:** o Tab entra no ligado, as setas trocam.
@@ -234,7 +240,7 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 
 **Regra geral:** cada coisa é uma linha, com nome à esquerda e valor à direita; o que se ajusta abre na linha (celular) ou já está nela (computador); o campo azul leva a pergunta principal da tela, e só ela. Peça nova só quando nenhuma da lista acima serve.
 
-- **Cronograma (planejar o dia):** o campo azul leva data e hora da primeira pizza, geladeira e temperatura. As três opções (No dia, De véspera, Longa) são linhas que abrem, com horas e fermento à direita; "indicada" é texto em 14px, não selo. As etapas são linhas com a hora no lugar do peso, em 34 / 44px, e a instrução embaixo do nome. "Usar esta receita" é a ação principal e pode ser cheia. A escolha entre Receita e Tempo passa para cá.
+- **Cronograma (planejar o dia):** o campo azul leva data e hora da primeira pizza, geladeira e temperatura. As três opções (No dia, De véspera, Longa) são linhas que abrem, com horas e fermento à direita; "indicada" é texto em 14px, não selo. Aberta ou fechada, a opção tem 12px de respiro em cima e embaixo. As etapas são linhas com a hora no lugar do peso, em 34 / 44px, e a instrução embaixo do nome. "Usar esta receita" é a ação principal e pode ser cheia. A escolha entre Receita e Tempo passa para cá.
 - **Ferramentas:** lista de linhas: Temperatura da água, Misturador de farinhas, Glossário e a tabela de fermento. O resultado de cada uma usa a coluna da vírgula. O aviso de água muito fria segue "Duas regras que o Bronza liberou". Sem faixa lateral colorida em aviso.
 - **Glossário:** termo em 17 / 20px, definição em 16px, busca com o campo de contorno, filtros em partes ligadas. O vazio usa o texto de hoje, em secundário, sem desenho.
 - **Ajustes:** sem campo azul, porque não há quantidade. Grupos com título de seção e linhas de 60 / 76px: chave ou partes ligadas à direita. O item "Cores" sai.
@@ -271,7 +277,7 @@ Registro das regras antigas, para ninguém trazê-las de volta.
 ## Duas regras que o Bronza liberou em 24/12/2026
 
 - **"Ferramentas" está sempre no menu** (gaveta e alto do computador), na versão enxuta e na completa. A chave "Versão completa" continua valendo para os cartões da receita. Antes, desde 16/12/2026, Ferramentas só aparecia com a chave ligada.
-- **Água abaixo de 4°C:** o número não sai em destaque. No lugar dele entra o aviso que já existe ("Água abaixo de 4°C: troque parte dela por gelo triturado e confira com termômetro antes de misturar."), e a temperatura calculada desce para a linha da conta. Antes, o destaque mostrava valores como "−4,0°C".
+- **Água abaixo de 4°C:** o número não sai em destaque. No lugar dele entra o aviso que já existe ("Água abaixo de 4°C: troque parte dela por gelo triturado e confira com termômetro antes de misturar."), e a temperatura calculada desce para a linha da conta. Antes, o destaque mostrava valores como "−4,0°C". Por ser o destaque, o aviso vai em 16px, peso 600, na cor de erro, com o triângulo de 20px.
 
 ## Antes de entrar no código
 
