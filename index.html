@@ -223,6 +223,7 @@ select.data { background: var(--superficie); color: var(--tinta); }
 .q1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
 .q1 .texto { font-size: 17px; }
 .q1 .copia { width: auto; min-width: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; margin-right: -10px; padding: 0 10px; }
+.desfaz { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; line-height: 1.4; }
 .q2 { display: flex; align-items: flex-start; min-height: 56px; margin: 8px 0 4px; }
 .q2 > div, .q2 > .slot > .campo { flex: 1; min-width: 0; }
 .q2 .field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -793,6 +794,7 @@ dialog::backdrop { background: var(--veu); }
 <h1 class="pc"><a class="nome" href="#" data-inicio>Pizzabronz</a></h1>
 <div class="quanto miolo" data-de="receita">
 <div class="q1 cel"><button type="button" class="texto" id="abre-prontas" aria-haspopup="dialog"><span data-nome></span><svg class="i i20" aria-hidden="true"><use href="#i-seta"/></svg></button><button type="button" class="icone copia" id="btn-copiar-topo" data-copiar aria-label="Copiar resumo"><span class="feito" hidden>Copiado</span><svg class="i" aria-hidden="true"><use href="#i-copiar"/></svg></button></div>
+<p class="desfaz" id="desfazer" role="status" hidden><span></span><button type="button" class="texto" data-desfazer>Desfazer</button></p>
 <div class="pc">
 <div class="rot"><h2>Receitas prontas</h2><span><span id="pers" hidden>Personalizada</span> <button type="button" class="texto" id="btn-reset" title="Voltar aos valores originais da receita selecionada" hidden>Restaurar</button></span></div>
 <div class="escolhas" id="preset-bar" role="group" aria-label="Receitas prontas"></div>
@@ -2526,6 +2528,7 @@ function selfTest() {
     if (!d) return;
     const o = d.lista.find((x) => x.op.id === hm.sel);
     if (!o || !o.ok) return;
+    const antes = fotoDaMassa();
     state.modo = "direto";
     state.total = fmtN(o.total);
     state.frigo = fmtN(o.geladeira);
@@ -2540,8 +2543,39 @@ function selfTest() {
     vista = "receita";
     selecionarArea("receita");
     render();
+    oferecerDesfazer(hm.aplicado, antes);
     window.scrollTo(0, 0);
     focarTela();
+  }
+
+  // Desfazer: a troca de receita pronta por cima de um ajuste e o Usar esta receita guardam o que havia antes.
+  // A oferta fica na tela até a pessoa mexer de novo na receita.
+  let desfaz = null;
+  function fotoDaMassa() {
+    return { inputs: inputsDoEstado(), preset: state.preset, plano: planoEscolhido, usado: hmCfg.usado || null };
+  }
+  function oferecerDesfazer(texto, antes) {
+    desfaz = { texto, antes, depois: JSON.stringify(inputsDoEstado()) };
+    renderDesfazer();
+  }
+  function renderDesfazer() {
+    const el = $("desfazer");
+    if (desfaz && JSON.stringify(inputsDoEstado()) !== desfaz.depois) desfaz = null;
+    el.hidden = !desfaz;
+    el.querySelector("span").textContent = desfaz ? desfaz.texto : "";
+  }
+  function desfazerTroca() {
+    if (!desfaz) return;
+    const a = desfaz.antes;
+    desfaz = null;
+    hm.aplicado = "";
+    planoEscolhido = a.plano;
+    hmCfg.usado = a.usado;
+    hmSalvarCfg();
+    aplicarReceita(a.inputs);
+    state.preset = a.preset;
+    render();
+    $("dito").textContent = "Desfeito";
   }
 
   function hmBind() {
@@ -3166,6 +3200,7 @@ function selfTest() {
     $("misture").hidden = !$("misture").textContent;
     $("tempo-todo").textContent = isNaN(r.nTot) ? "" : "Tempo total de " + fmtHoras(r.nTot) + (r.nF > 0 ? ", " + fmtHoras(r.nF) + " na geladeira" : ", sem geladeira") + ", ambiente a " + fmt(r.nT, 0) + "°C.";
     renderVista();
+    renderDesfazer();
     if (mixSegue) sincronizarMix();
     guardarMassa();
 
@@ -3856,7 +3891,15 @@ function selfTest() {
       if ("inicio" in ds) { e.preventDefault(); irParaArea("receita"); return; }
       if (ds.tab) { if ($("menu-drawer").open) $("menu-drawer").close(); irParaArea(ds.tab); return; }
       if (b.id === "abre-prontas") { abre(null); $("folha").showModal(); return; }
-      if (ds.pronta) { aplicar(ds.pronta); if ($("folha").open) $("folha").close(); return; }
+      if (ds.pronta) {
+        // Só há o que desfazer quando a troca passa por cima de um ajuste da pessoa.
+        const antes = state.preset || !PRESETS[ds.pronta] ? null : fotoDaMassa();
+        aplicar(ds.pronta);
+        if (antes) oferecerDesfazer("Receita trocada para " + PRESETS[ds.pronta].titulo + ".", antes);
+        if ($("folha").open) $("folha").close();
+        return;
+      }
+      if ("desfazer" in ds) { desfazerTroca(); return; }
       if (ds.ajuda) { alternaAjuda(b); return; }
       if (ds.abre) { abre(ds.abre === aberta ? null : ds.abre); return; }
       if ("pronto" in ds) { abre(null); return; }
@@ -4097,14 +4140,17 @@ function selfTest() {
   // A última massa (receita e cronograma) fica guardada neste aparelho, para reabrir o app no dia seguinte e continuar.
   const CHAVE_MASSA = "pizzabronz.ultimaMassa";
   let podeGuardar = false;
+  function inputsDoEstado() {
+    const inputs = { modo: state.modo, tamanho: state.tamanho, tipo: state.tipo, mistura: state.mistura,
+      assadeira: state.assadeira, gelReal: state.gelReal, avancado: state.avancado,
+      doisTamanhos: state.doisTamanhos, sobra2: state.sobra2 };
+    CAMPOS_TEXTO.forEach((k) => { inputs[k] = state[k]; });
+    return inputs;
+  }
   function guardarMassa() {
     if (!podeGuardar) return;
     try {
-      const inputs = { modo: state.modo, tamanho: state.tamanho, tipo: state.tipo, mistura: state.mistura,
-        assadeira: state.assadeira, gelReal: state.gelReal, avancado: state.avancado,
-        doisTamanhos: state.doisTamanhos, sobra2: state.sobra2 };
-      CAMPOS_TEXTO.forEach((k) => { inputs[k] = state[k]; });
-      localStorage.setItem(CHAVE_MASSA, JSON.stringify({ v: 1, inputs, planoEscolhido, vista }));
+      localStorage.setItem(CHAVE_MASSA, JSON.stringify({ v: 1, inputs: inputsDoEstado(), planoEscolhido, vista }));
     } catch (e) { /* sem armazenamento: o app segue sem guardar */ }
   }
   // Sem plano escolhido pela pessoa, a data da pizza anda para o primeiro dia em que a hora ainda cabe

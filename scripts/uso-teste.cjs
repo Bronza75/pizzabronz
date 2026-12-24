@@ -157,3 +157,30 @@ for (const [nome, viewport] of [["celular", CELULAR], ["computador", COMPUTADOR]
     await aba.context().close();
   });
 }
+
+test("trocar de receita pronta por cima de um ajuste oferece Desfazer, que devolve o ajuste", async () => {
+  const aba = await abrir(COMPUTADOR);
+  await aba.locator("#preset-bar [data-preset]").nth(1).click();
+  assert.equal(await aba.locator("#desfazer").isVisible(), false, "sem ajuste perdido, não há o que desfazer");
+  await digitar(aba, "n", "7");
+  await aba.locator("#preset-bar [data-preset]").nth(0).click();
+  assert.notEqual(await aba.locator("#n").inputValue(), "7");
+  assert.match(await texto(aba, "#desfazer"), /Desfazer/);
+  await aba.locator("#desfazer button").click();
+  assert.equal(await aba.locator("#n").inputValue(), "7");
+  assert.equal(await aba.locator("#desfazer").isVisible(), false);
+  await aba.context().close();
+});
+
+test("Usar esta receita oferece Desfazer, que devolve o tempo que estava na receita", async () => {
+  const aba = await abrir(CELULAR);
+  await marcarDia(aba, "2026-12-26", "13:00");
+  await aba.locator("[data-hm='usar']").click();
+  assert.equal(await aba.locator("#total").inputValue(), "25");
+  assert.match(await texto(aba, "#desfazer"), /Receita ajustada: 25h, 20h na geladeira, 22°C\.\s*Desfazer/);
+  await aba.locator("#desfazer button").click();
+  assert.equal(await aba.locator("#total").inputValue(), "8");
+  await aba.locator("#proximo-passo button").click();
+  assert.equal(await aba.locator("[data-hm='usar']").isEnabled(), true, "a opção deixa de estar em uso");
+  await aba.context().close();
+});
