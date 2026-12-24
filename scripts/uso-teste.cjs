@@ -222,3 +222,10 @@ test("no celular, Enter no painel do tempo vai ao campo seguinte e só fecha no 
   assert.match(await texto(aba, ".quando"), /Tempo total de 30h/);
   await aba.context().close();
 });
+
+test("no computador, a temperatura da opção diz clique, não toque", async () => {
+  const aba = await abrir(COMPUTADOR);
+  await marcarDia(aba, "2026-12-26", "13:00");
+  assert.match(await texto(aba, "[data-hm='temp']"), /clique para mudar/);
+  await aba.context().close();
+});

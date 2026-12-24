@@ -45,6 +45,7 @@ O "Avisar um problema" do pé e o "Avisar um problema" dos ajustes abrem a janel
 | Quatro pizzas | 4 × 250 g, 60%, sal 50 g/L, 20 °C, 8 h | farinha 613,5; água 368,1; sal 18,4; fresco 1,28; seco 0,51; instantâneo 0,43 |
 | Com geladeira | igual ao anterior, 18 °C, 24 h totais, 18 h na geladeira (regra de 10%) | fresco 1,72 |
 
+   Se mexeu no que a pessoa vê ou faz na tela (linha do dia, Cronograma, Desfazer, atalhos, voltar do navegador): `node --test scripts/uso-teste.cjs`, que usa a página como no celular e no computador, com o relógio parado em 24/12/2026, 16h05.
 5. Se mexeu em `visita.js` ou `api/visita.js`: `node --test scripts/visita-teste.cjs`. No aviso de problema: `node --test scripts/aviso-teste.mjs`.
 6. Se mexeu em `scripts/publicar.py`: `python3 -X utf8 scripts/publicar.py --testar`. Não publica nada.
 

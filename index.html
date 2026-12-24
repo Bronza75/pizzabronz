@@ -224,6 +224,7 @@ select.data { background: var(--superficie); color: var(--tinta); }
 .q1 .texto { font-size: 17px; }
 .q1 .copia { width: auto; min-width: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; margin-right: -10px; padding: 0 10px; }
 .desfaz { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; line-height: 1.4; }
+.desfaz .texto { flex: none; white-space: nowrap; }
 .q2 { display: flex; align-items: flex-start; min-height: 56px; margin: 8px 0 4px; }
 .q2 > div, .q2 > .slot > .campo { flex: 1; min-width: 0; }
 .q2 .field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -688,6 +689,9 @@ dialog::backdrop { background: var(--veu); }
   .tem-atalhos.visto .atalhos { display: grid; }
   .tem-atalhos .atalho { font-size: 14px; min-height: 28px; padding: 2px; }
   .painel .tem-atalhos .atalhos { left: auto; right: 0; width: 320px; padding-bottom: 12px; }
+  /* tempo total e geladeira: o vão abaixo é reservado aos atalhos, para não cobrirem a temperatura */
+  .painel .tem-atalhos.at-tempo { margin-bottom: 24px; }
+  .painel .tem-atalhos.at-esq .atalhos { left: 0; right: auto; }
   .grade > .slot:has(> [hidden]:only-child) { display: none; }
   .ajuste .fermentos label { min-height: 44px; flex: 1 1 auto; }
   .ajuste .fermentos b, .ajuste .pacotinho, .ajuste .atalho.largo, .ajuste .fecha { display: none !important; }
@@ -819,7 +823,7 @@ dialog::backdrop { background: var(--veu); }
 <div class="tem-atalhos" data-tam="panetti"><div class="slot" id="lg-pc-peso"></div><div class="atalhos" role="group" aria-label="Peso por bola"><button class="atalho" type="button" data-atalho="peso" data-v="180" aria-pressed="false">180g</button><button class="atalho" type="button" data-atalho="peso" data-v="220" aria-pressed="false">220g</button><button class="atalho" type="button" data-atalho="peso" data-v="250" aria-pressed="false">250g</button><button class="atalho" type="button" data-atalho="peso" data-v="260" aria-pressed="false">260g</button><button class="atalho" type="button" data-atalho="peso" data-v="280" aria-pressed="false">280g</button></div>
 </div>
 <div class="duplo" data-tam="farinha"><div class="slot" id="lg-pc-farinhaTotal"></div></div>
-<div class="tem-atalhos"><div class="slot" id="lg-pc-total"></div><div class="atalhos quatro" role="group" aria-label="Tempo total"><button class="atalho" type="button" data-atalho="total" data-v="8" aria-pressed="false">8h</button><button class="atalho" type="button" data-atalho="total" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="total" data-v="48" aria-pressed="false">48h</button><button class="atalho" type="button" data-atalho="total" data-v="72" aria-pressed="false">72h</button></div></div><div class="tem-atalhos"><div class="slot" id="lg-pc-frigo"></div><div class="atalhos quatro" role="group" aria-label="Geladeira"><button class="atalho" type="button" data-atalho="frigo" data-v="0" aria-pressed="false">0h</button><button class="atalho" type="button" data-atalho="frigo" data-v="18" aria-pressed="false">18h</button><button class="atalho" type="button" data-atalho="frigo" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="frigo" data-v="48" aria-pressed="false">48h</button></div></div>
+<div class="tem-atalhos at-tempo at-esq"><div class="slot" id="lg-pc-total"></div><div class="atalhos quatro" role="group" aria-label="Tempo total"><button class="atalho" type="button" data-atalho="total" data-v="8" aria-pressed="false">8h</button><button class="atalho" type="button" data-atalho="total" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="total" data-v="48" aria-pressed="false">48h</button><button class="atalho" type="button" data-atalho="total" data-v="72" aria-pressed="false">72h</button></div></div><div class="tem-atalhos at-tempo"><div class="slot" id="lg-pc-frigo"></div><div class="atalhos quatro" role="group" aria-label="Geladeira"><button class="atalho" type="button" data-atalho="frigo" data-v="0" aria-pressed="false">0h</button><button class="atalho" type="button" data-atalho="frigo" data-v="18" aria-pressed="false">18h</button><button class="atalho" type="button" data-atalho="frigo" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="frigo" data-v="48" aria-pressed="false">48h</button></div></div>
 <div class="duplo temp"><div class="slot" id="lg-pc-temp"></div><button class="texto" type="button" data-auto-temp title="Busca a temperatura de agora e a previsão dos próximos 16 dias">Buscar temperatura</button></div>
 <p class="nota-temp duplo" role="status" hidden></p>
 </div>
@@ -2493,7 +2497,7 @@ function selfTest() {
       h += emUso ? "<button type='button' class='btn cheio' data-hm='usar' disabled>Esta receita está em uso</button>" : "<button type='button' class='btn cheio' data-hm='usar'>Usar esta receita</button>";
       if (hm.aplicado) h += "<p class='nota' role='status'>" + esc(hm.aplicado) + "</p>";
       h += "<div class='hm-kpis'><div class='res-linha'><span>" + esc(r.nomeTipo) + "</span><b>" + esc(gramas(o.fermento)) + "</b></div>" +
-        "<button type='button' class='res-linha' data-hm='temp'><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura ambiente (toque para mudar)") + "</span><b>" + esc(fmtN(o.temp)) + "°C</b></button></div>";
+        "<button type='button' class='res-linha' data-hm='temp'><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura ambiente (" + (telaLarga.matches ? "clique" : "toque") + " para mudar)") + "</span><b>" + esc(fmtN(o.temp)) + "°C</b></button></div>";
       const fGel = state.gelReal && !r.fe.tGel ? fatorGeladeira(r.nTg, o.temp) : null;
       const plano = planejar(o.total, o.geladeira, r.nDepois, d.pizza, fGel);
       // Mesmo tempo total e mesma geladeira da receita: as etapas são as da receita, que vêm logo abaixo.

@@ -24,6 +24,8 @@ jobs:
         run: node scripts/conferir.cjs
       - name: Nomes do guia de textos
         run: node scripts/conferir-textos.cjs
+      - name: Testes de uso da tela
+        run: node --test scripts/uso-teste.cjs
       - name: Testes do registro de visitas e do aviso de problema
         run: node --test scripts/visita-teste.cjs scripts/aviso-teste.mjs
       - name: Testes da trava de publicação
