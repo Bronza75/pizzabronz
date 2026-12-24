@@ -1764,6 +1764,11 @@ function selfTest() {
     else if (tab === "agenda") { vista = "tempo"; selecionarArea("agenda"); syncForm(); render(); }
     else { limparRuins(); selecionarArea(tab); }
     window.scrollTo(0, 0);
+    // Com a massa em andamento, o Cronograma abre na etapa da vez, não nos campos de planejar.
+    if (tab === "agenda" && planoEmAndamento(calcular())) {
+      const etapa = document.querySelector("#out-cron li.agora") || document.querySelector("#out-cron ol.timeline");
+      if (etapa) etapa.scrollIntoView({ block: "center" });
+    }
   }
 
   function dataHojeLocal() {
@@ -2402,6 +2407,8 @@ function selfTest() {
     if (!d) { el.dataset.html = ""; el.innerHTML = "<p class='nota'>Informe a data, a hora e o descanso final para ver as opções.</p>"; return false; }
     if (!d.indicada) {
       el.dataset.html = "";
+      // Massa já em andamento (dia marcado, mistura passada, pizza ainda por vir): a tela vai direto às etapas.
+      if (planoEmAndamento(r)) { el.innerHTML = ""; return false; }
       el.innerHTML = "<div class='callout warn'><strong>Não cabe mais nenhuma opção:</strong> para essa hora de pizza" + (hmCfg.gel === null ? "" : " e essa geladeira") + ", a mistura teria de começar antes de agora ou fora do horário de mexer na massa.</div>";
       return false;
     }
@@ -2643,6 +2650,12 @@ function selfTest() {
   const DOZE_H = 12 * 3600000;
   const FOLGA = 15 * 60000; // etapa de até 15 min atrás ainda conta como "agora"
   // A linha do dia: a hora da primeira pizza ou, com um plano escolhido, o próximo passo. Leva ao Cronograma.
+  // A pessoa marcou o dia, a hora de misturar já passou e a pizza ainda não: a massa está em andamento.
+  function planoEmAndamento(r) {
+    const agora = agoraMs();
+    return planoEscolhido && !mexeuNestaVisita && Boolean(r.plano && r.plano.ok) && r.plano.mix <= agora - FOLGA && r.plano.pizza >= agora - DOZE_H;
+  }
+
   function renderProximoPasso() {
     marcarEtapaAtual();
     const el = $("proximo-passo");
@@ -3120,7 +3133,9 @@ function selfTest() {
     if (podeGuardar) mixVisto = mixAgora;
     ultimoPlano = r.plano && r.plano.ok ? { p: r.plano, nF: r.nF, nDepois: r.nDepois } : null;
     renderProximoPasso();
-    $("misture").textContent = planoEscolhido || st.modo === "inverso" ? $("quando-sub").textContent : "";
+    // Depois do dia de pizza, a frase com a hora de misturar sai da tela inicial: ela já passou.
+    const pizzaPassou = Boolean(r.plano && r.plano.ok) && r.plano.pizza < agoraMs() - DOZE_H;
+    $("misture").textContent = (planoEscolhido && !pizzaPassou) || st.modo === "inverso" ? $("quando-sub").textContent : "";
     $("misture").hidden = !$("misture").textContent;
     $("tempo-todo").textContent = isNaN(r.nTot) ? "" : "Tempo total de " + fmtHoras(r.nTot) + (r.nF > 0 ? ", " + fmtHoras(r.nF) + " na geladeira" : ", sem geladeira") + ", ambiente a " + fmt(r.nT, 0) + "°C.";
     renderVista();

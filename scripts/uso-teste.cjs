@@ -47,6 +47,12 @@ async function marcarDia(aba, iso, hora) {
   await aba.locator("#horaPizza").fill(hora);
   await aba.locator("#horaPizza").blur();
 }
+// Volta ao app noutra hora, no mesmo aparelho: o que ficou guardado continua lá.
+async function reabrir(aba, agora) {
+  await aba.clock.setSystemTime(new Date(agora + "-03:00"));
+  await aba.reload();
+  await aba.waitForFunction(() => document.getElementById("selftest").textContent.trim() !== "");
+}
 const irPara = (aba, area) => aba.evaluate((a) => document.querySelector('.topo [data-tab="' + a + '"]').click(), area);
 
 for (const [nome, viewport] of [["celular", CELULAR], ["computador", COMPUTADOR]]) {
@@ -101,5 +107,35 @@ test("no celular, Usar esta receita cabe na tela junto com o nome da opção abe
     return document.querySelector("[data-hm='usar']").getBoundingClientRect().bottom - topo;
   });
   assert.ok(distancia <= CELULAR.height, "o botão fica a " + Math.round(distancia) + "px do nome da opção, numa tela de " + CELULAR.height + "px");
+  await aba.context().close();
+});
+
+test("no dia do preparo, o Cronograma abre nas etapas, sem aviso de opção que não cabe", async () => {
+  const aba = await abrir(CELULAR);
+  await marcarDia(aba, "2026-12-25", "13:00");
+  await aba.locator("[data-hm='usar']").click();
+  await reabrir(aba, "2026-12-25T10:30:00");
+  assert.match(await texto(aba, "#proximo-passo"), /Próximo passo: Ligue o forno/);
+  await aba.locator("#proximo-passo button").click();
+  const tela = await texto(aba, "#sec-hora");
+  assert.doesNotMatch(tela, /Não cabe mais nenhuma opção/);
+  assert.match(tela, /Ligue o forno/);
+  // A etapa da vez aparece na tela sem rolar.
+  const etapa = await aba.evaluate(() => {
+    const r = document.querySelector("#out-cron li.agora").getBoundingClientRect();
+    return { topo: r.top, base: r.bottom, texto: document.querySelector("#out-cron li.agora").innerText };
+  });
+  assert.match(etapa.texto, /Ligue o forno/);
+  assert.ok(etapa.topo >= 0 && etapa.base <= CELULAR.height, "a etapa da vez vai de " + Math.round(etapa.topo) + " a " + Math.round(etapa.base) + "px, numa tela de " + CELULAR.height + "px");
+  await aba.context().close();
+});
+
+test("dias depois da pizza, a tela inicial não repete a hora de misturar que já passou", async () => {
+  const aba = await abrir(CELULAR);
+  await marcarDia(aba, "2026-12-25", "13:00");
+  await aba.locator("[data-hm='usar']").click();
+  await reabrir(aba, "2027-01-04T10:00:00");
+  assert.match(await texto(aba, "#proximo-passo"), /O dia de pizza já passou/);
+  assert.doesNotMatch(await texto(aba, ".quando"), /Misture/);
   await aba.context().close();
 });
