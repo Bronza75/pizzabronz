@@ -235,7 +235,7 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 **Regra geral:** cada coisa é uma linha, com nome à esquerda e valor à direita; o que se ajusta abre na linha (celular) ou já está nela (computador); o campo azul leva a pergunta principal da tela, e só ela. Peça nova só quando nenhuma da lista acima serve.
 
 - **Cronograma (planejar o dia):** o campo azul leva data e hora da primeira pizza, geladeira e temperatura. As três opções (No dia, De véspera, Longa) são linhas que abrem, com horas e fermento à direita; "indicada" é texto em 14px, não selo. As etapas são linhas com a hora no lugar do peso, em 34 / 44px, e a instrução embaixo do nome. "Usar esta receita" é a ação principal e pode ser cheia. A escolha entre Receita e Tempo passa para cá.
-- **Ferramentas:** lista de linhas: Temperatura da água, Misturador de farinhas, Glossário e a tabela de fermento. O resultado de cada uma usa a coluna da vírgula. O aviso de água muito fria segue a seção "Aguardando o sim do Bronza". Sem faixa lateral colorida em aviso.
+- **Ferramentas:** lista de linhas: Temperatura da água, Misturador de farinhas, Glossário e a tabela de fermento. O resultado de cada uma usa a coluna da vírgula. O aviso de água muito fria segue "Duas regras que o Bronza liberou". Sem faixa lateral colorida em aviso.
 - **Glossário:** termo em 17 / 20px, definição em 16px, busca com o campo de contorno, filtros em partes ligadas. O vazio usa o texto de hoje, em secundário, sem desenho.
 - **Ajustes:** sem campo azul, porque não há quantidade. Grupos com título de seção e linhas de 60 / 76px: chave ou partes ligadas à direita. O item "Cores" sai.
 - **Minhas receitas:** a linha da folha "Receitas prontas" (nome, resumo, notas). "Salvar esta receita" é a ação principal. Entrada com o campo de contorno e rótulo de 14px. Apagar segue a regra comum da família. Lista vazia: o texto de hoje.
@@ -268,14 +268,10 @@ Registro das regras antigas, para ninguém trazê-las de volta.
 | Aviso com faixa lateral colorida | texto direto no fundo, com ícone de 20px |
 | Vermelho do balão ligado à paleta no topo | #c8382c no claro e #f0766a no escuro |
 
-## Aguardando o sim do Bronza
+## Duas regras que o Bronza liberou em 24/12/2026
 
-Sem o sim, vale a regra de hoje.
-
-| regra de hoje | proposta |
-|---|---|
-| Ferramentas só aparece com "Versão completa" ligada (16/12/2026, `TEXTOS.md`) | "Ferramentas" sempre no menu; a chave continua valendo para os cartões da receita |
-| A temperatura da água sai em destaque mesmo impossível, como "−4,0°C" | abaixo de 4°C, o aviso que já existe ("Água abaixo de 4°C: troque parte dela por gelo triturado e confira com termômetro antes de misturar.") toma o lugar do número, que desce para a conta |
+- **"Ferramentas" está sempre no menu** (gaveta e alto do computador), na versão enxuta e na completa. A chave "Versão completa" continua valendo para os cartões da receita. Antes, desde 16/12/2026, Ferramentas só aparecia com a chave ligada.
+- **Água abaixo de 4°C:** o número não sai em destaque. No lugar dele entra o aviso que já existe ("Água abaixo de 4°C: troque parte dela por gelo triturado e confira com termômetro antes de misturar."), e a temperatura calculada desce para a linha da conta. Antes, o destaque mostrava valores como "−4,0°C".
 
 ## Antes de entrar no código
 
