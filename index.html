@@ -94,6 +94,8 @@ a { color: inherit; }
 [hidden] { display: none !important; }
 ::selection { background: var(--acao); color: var(--sobre-acao); }
 .azul ::selection { background: #fff; color: #1f3fae; }
+.data:focus-within { outline: 3px solid var(--acao); outline-offset: 2px; }
+.aviso-lugar .brz-av-icone.brz-av-no-lugar:focus-visible { outline: 3px solid var(--acao); outline-offset: -2px; }
 input, textarea { caret-color: var(--acao); }
 :focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; border-radius: var(--raio); }
 svg.i { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
@@ -418,7 +420,7 @@ tr.row-sub td:first-child { padding-left: 16px; }
 
 /* Cronograma */
 .pergunta { font-size: 20px; font-weight: 700; line-height: 1.2; margin: 4px 0 12px; }
-.modos { max-width: 320px; }
+.modos { max-width: 360px; }
 .datahora { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; align-items: start; }
 .datahora .campo { min-width: 0; }
 .gel-linha { margin-top: 16px; }
@@ -502,6 +504,7 @@ div.slot { display: contents; }
 /* Minhas receitas */
 .pessoal-form .campo { display: block; margin-bottom: 12px; }
 .pessoal-form .busca { margin-top: 4px; }
+.pessoal-form .nota { margin-bottom: 12px; }
 textarea.busca { height: auto; min-height: 88px; padding: 10px 12px; resize: vertical; }
 .receita-item { padding: 12px 0; border-top: 1px solid var(--fio); }
 .receita-item:last-child { border-bottom: 1px solid var(--fio); }
@@ -777,7 +780,7 @@ dialog::backdrop { background: var(--veu); }
 </div></div></div>
 <div class="dobra cel" id="d-tempo"><div class="dentro"><div>
 <div class="tempo-cel"><div class="slot" id="lg-cel-total"></div><div class="slot" id="lg-cel-frigo"></div><div class="slot" id="lg-cel-temp"></div></div>
-<div class="par"><button class="texto" type="button" data-auto-temp>Buscar temperatura</button><button class="btn fecha cel" type="button" data-pronto>Pronto</button></div>
+<div class="par"><button class="texto" type="button" data-auto-temp title="Busca a temperatura de agora e a previsão dos próximos 16 dias">Buscar temperatura</button><button class="btn fecha cel" type="button" data-pronto>Pronto</button></div>
 <p class="nota-temp" role="status" hidden></p>
 <button class="texto" type="button" data-opcoes aria-expanded="false" aria-controls="o-cel">Opções avançadas<svg class="i i20 seta" aria-hidden="true"><use href="#i-seta"/></svg></button>
 <div class="dobra" id="o-cel"><div class="dentro"><div><div class="slot" id="lg-cel-avancado"></div></div></div></div>
@@ -789,7 +792,7 @@ dialog::backdrop { background: var(--veu); }
 </div>
 <div class="duplo" data-tam="farinha"><div class="slot" id="lg-pc-farinhaTotal"></div></div>
 <div class="slot" id="lg-pc-total"></div><div class="slot" id="lg-pc-frigo"></div>
-<div class="duplo temp"><div class="slot" id="lg-pc-temp"></div><button class="texto" type="button" data-auto-temp>Buscar temperatura</button></div>
+<div class="duplo temp"><div class="slot" id="lg-pc-temp"></div><button class="texto" type="button" data-auto-temp title="Busca a temperatura de agora e a previsão dos próximos 16 dias">Buscar temperatura</button></div>
 <p class="nota-temp duplo" role="status" hidden></p>
 </div>
 <button class="texto" type="button" id="btn-avancado" data-opcoes aria-expanded="false" aria-controls="o-pc">Opções avançadas<svg class="i i20 seta" aria-hidden="true"><use href="#i-seta"/></svg></button>
@@ -797,8 +800,8 @@ dialog::backdrop { background: var(--veu); }
 </div>
 </div>
 <div class="quanto miolo" data-de="agenda inverso">
-<p class="pergunta" data-de="agenda">Quando sai a primeira pizza?</p>
-<p class="pergunta" data-de="inverso">Já misturei a massa</p>
+<p class="pergunta" data-de="agenda" data-titulo tabindex="-1">Quando sai a primeira pizza?</p>
+<p class="pergunta" data-de="inverso" data-titulo tabindex="-1">Já misturei a massa</p>
 <div class="partes modos" role="radiogroup" aria-label="Receita ou Tempo"><label><input type="radio" name="vista" value="receita" checked> Receita</label><label><input type="radio" name="vista" value="tempo"> Tempo</label></div>
 <div data-de="agenda">
 <div id="quando-campos">
@@ -808,7 +811,7 @@ dialog::backdrop { background: var(--veu); }
 </div>
 </div>
 <div class="gel-linha"><span class="field-label" id="hm-gel-rot">Horas de geladeira</span><div class="partes" role="group" aria-labelledby="hm-gel-rot"><button type="button" data-hm-gel="" aria-pressed="true">Tanto faz</button><button type="button" data-hm-gel="0" aria-pressed="false">Sem geladeira</button><button type="button" data-hm-gel="24" aria-pressed="false">24h</button><button type="button" data-hm-gel="48" aria-pressed="false">48h</button><button type="button" data-hm-gel="72" aria-pressed="false">72h</button></div></div>
-<div class="temp-linha"><div class="campo"><label class="field-label" for="hmTemp">Temperatura ambiente</label><div class="passo"><button type="button" class="sinal" id="hmTempMenos" aria-label="Diminuir temperatura ambiente"><svg class="i" aria-hidden="true"><use href="#i-menos"/></svg></button><span class="caixa"><input id="hmTemp" inputmode="decimal" autocomplete="off"><span class="un unit">°C</span></span><button type="button" class="sinal" id="hmTempMais" aria-label="Aumentar temperatura ambiente"><svg class="i" aria-hidden="true"><use href="#i-mais"/></svg></button></div></div><button type="button" class="texto" data-auto-temp>Buscar temperatura</button></div>
+<div class="temp-linha"><div class="campo"><label class="field-label" for="hmTemp">Temperatura ambiente</label><div class="passo"><button type="button" class="sinal" id="hmTempMenos" aria-label="Diminuir temperatura ambiente"><svg class="i" aria-hidden="true"><use href="#i-menos"/></svg></button><span class="caixa"><input id="hmTemp" inputmode="decimal" autocomplete="off"><span class="un unit">°C</span></span><button type="button" class="sinal" id="hmTempMais" aria-label="Aumentar temperatura ambiente"><svg class="i" aria-hidden="true"><use href="#i-mais"/></svg></button></div></div><button type="button" class="texto" data-auto-temp title="Busca a temperatura de agora e a previsão dos próximos 16 dias">Buscar temperatura</button></div>
 <p class="nota-temp" role="status" hidden></p>
 </div>
 <div data-de="inverso">
@@ -856,7 +859,7 @@ dialog::backdrop { background: var(--veu); }
 <main>
 <div data-de="receita">
 <section class="receita" id="sec-direto" aria-labelledby="t-receita">
-<div class="topo-receita miolo"><div><h2 class="titulo" id="t-receita">Receita calculada</h2><p class="aviso-erro" id="aviso-erro" role="alert" hidden><svg class="i i20" aria-hidden="true"><use href="#i-triangulo"/></svg><span></span></p></div>
+<div class="topo-receita miolo"><div><h2 class="titulo" id="t-receita" data-titulo tabindex="-1">Receita calculada</h2><p class="aviso-erro" id="aviso-erro" role="alert" hidden><svg class="i i20" aria-hidden="true"><use href="#i-triangulo"/></svg><span></span></p></div>
 <div class="par fazer pc"><button class="btn" type="button" id="btn-imprimir-topo">Imprimir</button><button class="btn" type="button" data-copiar><svg class="i i20" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar resumo</span></button></div></div>
 <ul class="miolo" id="out-direto">
 <li class="linha" data-linha="farinha"><div class="cabeca"><button class="abre cel" type="button" data-abre="farinha" aria-expanded="false" aria-controls="d-farinha"></button><div class="quem"><h3 class="ing">Farinha</h3><p class="apoio"></p></div><div class="peso"><span class="sr"></span><span class="num" aria-hidden="true"><span class="int"></span><span class="dec"></span></span></div><svg class="i i20 cel" aria-hidden="true"><use href="#i-seta"/></svg></div>
@@ -961,7 +964,7 @@ dialog::backdrop { background: var(--veu); }
 <div id="out-inverso" aria-live="polite"></div>
 <div class="inverso-campos">
 <h3 class="timeline-heading">A massa que você misturou</h3>
-<div class="partes" role="group" aria-label="Informar a massa por bolas ou farinha"><button type="button" data-por="panetti">Por bolas</button><button type="button" data-por="farinha">Por farinha</button></div><div class="slot" id="lg-inv-n"></div><div class="slot" id="lg-inv-peso"></div><div class="slot" id="lg-inv-idro"></div><div class="bases"><div class="partes" role="group" aria-label="Base"><button type="button" data-base="agua">Base: Água</button><button type="button" data-base="farinha">Base: Farinha</button></div><div class="partes" role="group" aria-label="Unidade"><button type="button" data-unid="g">g/L</button><button type="button" data-unid="pct">%</button></div></div><div class="slot" id="lg-inv-sal"></div><div class="slot" id="lg-inv-gord"></div><button class="atalho largo" type="button" data-atalho="gord" data-v="0" aria-pressed="false">Sem gordura (0)</button><div class="slot" id="lg-inv-tipo"></div><div class="slot" id="lg-inv-temp"></div><div class="slot" id="lg-inv-total"></div><div class="slot" id="lg-inv-frigo"></div><button class="texto" type="button" data-auto-temp>Buscar temperatura</button>
+<div class="partes" role="group" aria-label="Informar a massa por bolas ou farinha"><button type="button" data-por="panetti">Por bolas</button><button type="button" data-por="farinha">Por farinha</button></div><div class="slot" id="lg-inv-n"></div><div class="slot" id="lg-inv-peso"></div><div class="slot" id="lg-inv-idro"></div><div class="bases"><div class="partes" role="group" aria-label="Base"><button type="button" data-base="agua">Base: Água</button><button type="button" data-base="farinha">Base: Farinha</button></div><div class="partes" role="group" aria-label="Unidade"><button type="button" data-unid="g">g/L</button><button type="button" data-unid="pct">%</button></div></div><div class="slot" id="lg-inv-sal"></div><div class="slot" id="lg-inv-gord"></div><button class="atalho largo" type="button" data-atalho="gord" data-v="0" aria-pressed="false">Sem gordura (0)</button><div class="slot" id="lg-inv-tipo"></div><div class="slot" id="lg-inv-temp"></div><div class="slot" id="lg-inv-total"></div><div class="slot" id="lg-inv-frigo"></div><button class="texto" type="button" data-auto-temp title="Busca a temperatura de agora e a previsão dos próximos 16 dias">Buscar temperatura</button>
 <p class="nota-temp" role="status" hidden></p>
 <button class="texto" type="button" data-opcoes aria-expanded="false" aria-controls="o-inv">Opções avançadas<svg class="i i20 seta" aria-hidden="true"><use href="#i-seta"/></svg></button>
 <div class="dobra" id="o-inv"><div class="dentro"><div><div class="slot" id="lg-inv-avancado"></div></div></div></div>
@@ -1717,6 +1720,13 @@ function selfTest() {
     area = AREAS.indexOf(tab) >= 0 ? tab : "receita";
     marcarArea();
   }
+  // O botão que trocou a tela some com ela: o foco vai para o título da tela nova.
+  function focarTela() {
+    const a = document.activeElement;
+    if (a && a !== document.body && a.offsetParent) return;
+    const titulo = Array.from(document.querySelectorAll("[data-titulo]")).find((e) => e.offsetParent);
+    if (titulo) titulo.focus({ preventScroll: true });
+  }
   // Toque no menu: Receita é o modo Receita; Cronograma é o modo Tempo.
   function irParaArea(tab) {
     abre(null);
@@ -2372,7 +2382,7 @@ function selfTest() {
       if (etapasProprias) h += "<p class='timeline-heading'>Etapas desta opção</p>" + linhasPlano(plano, o.geladeira, r.nDepois);
       h += emUso ? "<button type='button' class='btn cheio' data-hm='usar' disabled>Esta receita está em uso</button>" : "<button type='button' class='btn cheio' data-hm='usar'>Usar esta receita</button>";
       if (hm.aplicado) h += "<p class='nota' role='status'>" + esc(hm.aplicado) + "</p>";
-      h += "<button type='button' class='btn' data-auto-temp='1'>Buscar temperatura</button>";
+      h += "<button type='button' class='btn' data-auto-temp='1' title='Busca a temperatura de agora e a previsão dos próximos 16 dias'>Buscar temperatura</button>";
       if (autoTempMsg && !hm.prev) h += "<p class='nota' role='status'>" + esc(autoTempMsg) + "</p>";
       h += "<p class='nota'>" + (hm.prev ? "Previsão: Open-Meteo.com (CC BY 4.0), média das horas em que a massa fica fora da geladeira." :
         "Sem buscar a temperatura, vale a temperatura ambiente marcada acima.") + "</p>";
@@ -2418,6 +2428,7 @@ function selfTest() {
     selecionarArea("receita");
     render();
     window.scrollTo(0, 0);
+    focarTela();
   }
 
   function hmBind() {
@@ -3800,7 +3811,7 @@ function selfTest() {
       if (b) baixarLembretes(b);
     });
     $("proximo-passo").addEventListener("click", (e) => {
-      if (e.target.closest("[data-pp-agenda]")) irParaArea("agenda");
+      if (e.target.closest("[data-pp-agenda]")) { irParaArea("agenda"); focarTela(); }
     });
 
     ["eq-tipo", "eq-peso"].forEach((id) => {
@@ -4258,6 +4269,7 @@ function selfTest() {
     syncForm();
     render();
     window.scrollTo(0, 0);
+    focarTela();
   }
   function vistaBind() {
     document.querySelectorAll("input[name=vista]").forEach((el) => {
@@ -4275,6 +4287,7 @@ function selfTest() {
       state.modo = "direto";
       syncForm();
       render();
+      focarTela();
     });
     renderVista();
     if (vistaAtual() === "tempo") selecionarArea("agenda");
