@@ -223,6 +223,8 @@ select.data { background: var(--superficie); color: var(--tinta); }
 .q1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
 .q1 .texto { font-size: 17px; }
 .q1 .copia { width: auto; min-width: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; margin-right: -10px; padding: 0 10px; }
+.desfaz { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; line-height: 1.4; }
+.desfaz .texto { flex: none; white-space: nowrap; }
 .q2 { display: flex; align-items: flex-start; min-height: 56px; margin: 8px 0 4px; }
 .q2 > div, .q2 > .slot > .campo { flex: 1; min-width: 0; }
 .q2 .field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -252,6 +254,7 @@ select.data { background: var(--superficie); color: var(--tinta); }
 .junto .atalhos { grid-column: 1 / -1; grid-row: 4; margin-top: 12px; }
 .q-unico .field-label, #lg-cel-peso .field-label, #lg-rec-idro .field-label, #lg-rec-sal .field-label, #lg-rec-gord .field-label, #lg-rec-tipo .field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .junto + .atalhos { margin-top: 12px; }
+.tempo-cel .atalhos { margin-bottom: 16px; }
 .tempo-cel .campo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; margin-bottom: 8px; }
 .tempo-cel .field-label { font-size: 16px; color: #fff; margin: 0; }
 .tempo-cel .caixa { flex: none; width: 92px; }
@@ -686,6 +689,9 @@ dialog::backdrop { background: var(--veu); }
   .tem-atalhos.visto .atalhos { display: grid; }
   .tem-atalhos .atalho { font-size: 14px; min-height: 28px; padding: 2px; }
   .painel .tem-atalhos .atalhos { left: auto; right: 0; width: 320px; padding-bottom: 12px; }
+  /* tempo total e geladeira: o vão abaixo é reservado aos atalhos, para não cobrirem a temperatura */
+  .painel .tem-atalhos.at-tempo { margin-bottom: 24px; }
+  .painel .tem-atalhos.at-esq .atalhos { left: 0; right: auto; }
   .grade > .slot:has(> [hidden]:only-child) { display: none; }
   .ajuste .fermentos label { min-height: 44px; flex: 1 1 auto; }
   .ajuste .fermentos b, .ajuste .pacotinho, .ajuste .atalho.largo, .ajuste .fecha { display: none !important; }
@@ -793,6 +799,7 @@ dialog::backdrop { background: var(--veu); }
 <h1 class="pc"><a class="nome" href="#" data-inicio>Pizzabronz</a></h1>
 <div class="quanto miolo" data-de="receita">
 <div class="q1 cel"><button type="button" class="texto" id="abre-prontas" aria-haspopup="dialog"><span data-nome></span><svg class="i i20" aria-hidden="true"><use href="#i-seta"/></svg></button><button type="button" class="icone copia" id="btn-copiar-topo" data-copiar aria-label="Copiar resumo"><span class="feito" hidden>Copiado</span><svg class="i" aria-hidden="true"><use href="#i-copiar"/></svg></button></div>
+<p class="desfaz" id="desfazer" role="status" hidden><span></span><button type="button" class="texto" data-desfazer>Desfazer</button></p>
 <div class="pc">
 <div class="rot"><h2>Receitas prontas</h2><span><span id="pers" hidden>Personalizada</span> <button type="button" class="texto" id="btn-reset" title="Voltar aos valores originais da receita selecionada" hidden>Restaurar</button></span></div>
 <div class="escolhas" id="preset-bar" role="group" aria-label="Receitas prontas"></div>
@@ -804,7 +811,7 @@ dialog::backdrop { background: var(--veu); }
 <div class="dobra cel" id="d-peso"><div class="dentro"><div><div class="junto"><div class="slot" id="lg-cel-peso"></div><button class="btn fecha cel" type="button" data-pronto>Pronto</button></div><div class="atalhos" role="group" aria-label="Peso por bola"><button class="atalho" type="button" data-atalho="peso" data-v="180" aria-pressed="false">180g</button><button class="atalho" type="button" data-atalho="peso" data-v="220" aria-pressed="false">220g</button><button class="atalho" type="button" data-atalho="peso" data-v="250" aria-pressed="false">250g</button><button class="atalho" type="button" data-atalho="peso" data-v="260" aria-pressed="false">260g</button><button class="atalho" type="button" data-atalho="peso" data-v="280" aria-pressed="false">280g</button></div>
 </div></div></div>
 <div class="dobra cel" id="d-tempo"><div class="dentro"><div>
-<div class="tempo-cel"><div class="slot" id="lg-cel-total"></div><div class="slot" id="lg-cel-frigo"></div><div class="slot" id="lg-cel-temp"></div></div>
+<div class="tempo-cel"><div class="slot" id="lg-cel-total"></div><div class="atalhos quatro" role="group" aria-label="Tempo total"><button class="atalho" type="button" data-atalho="total" data-v="8" aria-pressed="false">8h</button><button class="atalho" type="button" data-atalho="total" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="total" data-v="48" aria-pressed="false">48h</button><button class="atalho" type="button" data-atalho="total" data-v="72" aria-pressed="false">72h</button></div><div class="slot" id="lg-cel-frigo"></div><div class="atalhos quatro" role="group" aria-label="Geladeira"><button class="atalho" type="button" data-atalho="frigo" data-v="0" aria-pressed="false">0h</button><button class="atalho" type="button" data-atalho="frigo" data-v="18" aria-pressed="false">18h</button><button class="atalho" type="button" data-atalho="frigo" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="frigo" data-v="48" aria-pressed="false">48h</button></div><div class="slot" id="lg-cel-temp"></div></div>
 <div class="par"><button class="texto" type="button" data-auto-temp title="Busca a temperatura de agora e a previsão dos próximos 16 dias">Buscar temperatura</button><button class="btn fecha cel" type="button" data-pronto>Pronto</button></div>
 <p class="nota-temp" role="status" hidden></p>
 <button class="texto" type="button" data-opcoes aria-expanded="false" aria-controls="o-cel">Opções avançadas<svg class="i i20 seta" aria-hidden="true"><use href="#i-seta"/></svg></button>
@@ -816,7 +823,7 @@ dialog::backdrop { background: var(--veu); }
 <div class="tem-atalhos" data-tam="panetti"><div class="slot" id="lg-pc-peso"></div><div class="atalhos" role="group" aria-label="Peso por bola"><button class="atalho" type="button" data-atalho="peso" data-v="180" aria-pressed="false">180g</button><button class="atalho" type="button" data-atalho="peso" data-v="220" aria-pressed="false">220g</button><button class="atalho" type="button" data-atalho="peso" data-v="250" aria-pressed="false">250g</button><button class="atalho" type="button" data-atalho="peso" data-v="260" aria-pressed="false">260g</button><button class="atalho" type="button" data-atalho="peso" data-v="280" aria-pressed="false">280g</button></div>
 </div>
 <div class="duplo" data-tam="farinha"><div class="slot" id="lg-pc-farinhaTotal"></div></div>
-<div class="slot" id="lg-pc-total"></div><div class="slot" id="lg-pc-frigo"></div>
+<div class="tem-atalhos at-tempo at-esq"><div class="slot" id="lg-pc-total"></div><div class="atalhos quatro" role="group" aria-label="Tempo total"><button class="atalho" type="button" data-atalho="total" data-v="8" aria-pressed="false">8h</button><button class="atalho" type="button" data-atalho="total" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="total" data-v="48" aria-pressed="false">48h</button><button class="atalho" type="button" data-atalho="total" data-v="72" aria-pressed="false">72h</button></div></div><div class="tem-atalhos at-tempo"><div class="slot" id="lg-pc-frigo"></div><div class="atalhos quatro" role="group" aria-label="Geladeira"><button class="atalho" type="button" data-atalho="frigo" data-v="0" aria-pressed="false">0h</button><button class="atalho" type="button" data-atalho="frigo" data-v="18" aria-pressed="false">18h</button><button class="atalho" type="button" data-atalho="frigo" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="frigo" data-v="48" aria-pressed="false">48h</button></div></div>
 <div class="duplo temp"><div class="slot" id="lg-pc-temp"></div><button class="texto" type="button" data-auto-temp title="Busca a temperatura de agora e a previsão dos próximos 16 dias">Buscar temperatura</button></div>
 <p class="nota-temp duplo" role="status" hidden></p>
 </div>
@@ -1748,6 +1755,33 @@ function selfTest() {
     fechaAjuda();
     area =AREAS.indexOf(tab) >= 0 ? tab : "receita";
     marcarArea();
+    registrarTela();
+  }
+  // Cada troca de tela entra no histórico do navegador: o voltar do aparelho anda uma tela, sem sair do app.
+  let telaNoHistorico = null, historicoLigado = false, voltando = false;
+  function telaAtual() { return { area, inverso: area === "agenda" && state.modo === "inverso" }; }
+  function registrarTela(substituir) {
+    if (!historicoLigado || voltando) return;
+    const t = telaAtual(), chave = t.area + (t.inverso ? ":inverso" : "");
+    if (chave === telaNoHistorico && !substituir) return;
+    try { history[substituir || telaNoHistorico === null ? "replaceState" : "pushState"]({ pizzabronz: t }, ""); } catch (e) { return; }
+    telaNoHistorico = chave;
+  }
+  function ligarHistorico() {
+    historicoLigado = true;
+    registrarTela(true);
+    window.addEventListener("popstate", (e) => {
+      const t = e.state && e.state.pizzabronz;
+      if (!t || AREAS.indexOf(t.area) < 0) return;
+      voltando = true;
+      const d = document.querySelector("dialog[open]");
+      if (d) d.close();
+      if (t.area === "agenda") state.modo = t.inverso ? "inverso" : "direto";
+      irParaArea(t.area);
+      voltando = false;
+      telaNoHistorico = t.area + (t.inverso ? ":inverso" : "");
+      focarTela();
+    });
   }
   // O botão que trocou a tela some com ela: o foco vai para o título da tela nova.
   function focarTela() {
@@ -1764,6 +1798,11 @@ function selfTest() {
     else if (tab === "agenda") { vista = "tempo"; selecionarArea("agenda"); syncForm(); render(); }
     else { limparRuins(); selecionarArea(tab); }
     window.scrollTo(0, 0);
+    // Com a massa em andamento, o Cronograma abre na etapa da vez, não nos campos de planejar.
+    if (tab === "agenda" && planoEmAndamento(calcular())) {
+      const etapa = document.querySelector("#out-cron li.agora") || document.querySelector("#out-cron ol.timeline");
+      if (etapa) etapa.scrollIntoView({ block: "center" });
+    }
   }
 
   function dataHojeLocal() {
@@ -2402,6 +2441,8 @@ function selfTest() {
     if (!d) { el.dataset.html = ""; el.innerHTML = "<p class='nota'>Informe a data, a hora e o descanso final para ver as opções.</p>"; return false; }
     if (!d.indicada) {
       el.dataset.html = "";
+      // Massa já em andamento (dia marcado, mistura passada, pizza ainda por vir): a tela vai direto às etapas.
+      if (planoEmAndamento(r)) { el.innerHTML = ""; return false; }
       el.innerHTML = "<div class='callout warn'><strong>Não cabe mais nenhuma opção:</strong> para essa hora de pizza" + (hmCfg.gel === null ? "" : " e essa geladeira") + ", a mistura teria de começar antes de agora ou fora do horário de mexer na massa.</div>";
       return false;
     }
@@ -2452,16 +2493,17 @@ function selfTest() {
       if (chips.length) h += "<div class='hm-chips'>" + chips.join("") + "</div>";
       h += "<p class='nota'>Último horário para começar: <b>" + esc(hmQuando(o.faixa.max)) + "</b>" +
         (o.t === o.faixa.max ? "; você está nele." : "; depois dele, esta opção não cabe mais.") + "</p>";
+      // O botão vem logo depois da hora de começar: no celular, cabe na tela com o nome da opção.
+      h += emUso ? "<button type='button' class='btn cheio' data-hm='usar' disabled>Esta receita está em uso</button>" : "<button type='button' class='btn cheio' data-hm='usar'>Usar esta receita</button>";
+      if (hm.aplicado) h += "<p class='nota' role='status'>" + esc(hm.aplicado) + "</p>";
       h += "<div class='hm-kpis'><div class='res-linha'><span>" + esc(r.nomeTipo) + "</span><b>" + esc(gramas(o.fermento)) + "</b></div>" +
-        "<button type='button' class='res-linha' data-hm='temp'><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura ambiente (toque para mudar)") + "</span><b>" + esc(fmtN(o.temp)) + "°C</b></button></div>";
+        "<button type='button' class='res-linha' data-hm='temp'><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura ambiente (" + (telaLarga.matches ? "clique" : "toque") + " para mudar)") + "</span><b>" + esc(fmtN(o.temp)) + "°C</b></button></div>";
       const fGel = state.gelReal && !r.fe.tGel ? fatorGeladeira(r.nTg, o.temp) : null;
       const plano = planejar(o.total, o.geladeira, r.nDepois, d.pizza, fGel);
       // Mesmo tempo total e mesma geladeira da receita: as etapas são as da receita, que vêm logo abaixo.
       const mesmaReceita = emUso || (!isNaN(r.nTot) && Math.abs(o.total - r.nTot) < 0.25 && Math.abs(o.geladeira - (isNaN(r.nF) ? 0 : r.nF)) < 0.25);
       etapasProprias = plano.ok && !mesmaReceita;
       if (etapasProprias) h += "<p class='timeline-heading'>Etapas desta opção</p>" + linhasPlano(plano, o.geladeira, r.nDepois);
-      h += emUso ? "<button type='button' class='btn cheio' data-hm='usar' disabled>Esta receita está em uso</button>" : "<button type='button' class='btn cheio' data-hm='usar'>Usar esta receita</button>";
-      if (hm.aplicado) h += "<p class='nota' role='status'>" + esc(hm.aplicado) + "</p>";
       h += "<p class='nota'>" + (hm.prev ? "Previsão: Open-Meteo.com (CC BY 4.0), média das horas em que a massa fica fora da geladeira." :
         "Sem buscar a temperatura, vale a temperatura ambiente marcada acima.") + "</p>";
       h += "</div></li>";
@@ -2491,6 +2533,7 @@ function selfTest() {
     if (!d) return;
     const o = d.lista.find((x) => x.op.id === hm.sel);
     if (!o || !o.ok) return;
+    const antes = fotoDaMassa();
     state.modo = "direto";
     state.total = fmtN(o.total);
     state.frigo = fmtN(o.geladeira);
@@ -2505,8 +2548,39 @@ function selfTest() {
     vista = "receita";
     selecionarArea("receita");
     render();
+    oferecerDesfazer(hm.aplicado, antes);
     window.scrollTo(0, 0);
     focarTela();
+  }
+
+  // Desfazer: a troca de receita pronta por cima de um ajuste e o Usar esta receita guardam o que havia antes.
+  // A oferta fica na tela até a pessoa mexer de novo na receita.
+  let desfaz = null;
+  function fotoDaMassa() {
+    return { inputs: inputsDoEstado(), preset: state.preset, plano: planoEscolhido, usado: hmCfg.usado || null };
+  }
+  function oferecerDesfazer(texto, antes) {
+    desfaz = { texto, antes, depois: JSON.stringify(inputsDoEstado()) };
+    renderDesfazer();
+  }
+  function renderDesfazer() {
+    const el = $("desfazer");
+    if (desfaz && JSON.stringify(inputsDoEstado()) !== desfaz.depois) desfaz = null;
+    el.hidden = !desfaz;
+    el.querySelector("span").textContent = desfaz ? desfaz.texto : "";
+  }
+  function desfazerTroca() {
+    if (!desfaz) return;
+    const a = desfaz.antes;
+    desfaz = null;
+    hm.aplicado = "";
+    planoEscolhido = a.plano;
+    hmCfg.usado = a.usado;
+    hmSalvarCfg();
+    aplicarReceita(a.inputs);
+    state.preset = a.preset;
+    render();
+    $("dito").textContent = "Desfeito";
   }
 
   function hmBind() {
@@ -2637,10 +2711,17 @@ function selfTest() {
 
   let ultimoPlano = null;
   let planoEscolhido = false;   // a pessoa escolheu data ou hora da pizza (fica guardado no aparelho)
-  let mexeuNestaVisita = false; // mexeu na data ou na hora desde que abriu o app
+  let mexeuNestaVisita = false; // mexeu na data, na hora ou no tempo da receita desde que abriu o app
+  let mixVisto = null;          // hora de misturar do último desenho da tela, para notar a mudança
   const DOZE_H = 12 * 3600000;
   const FOLGA = 15 * 60000; // etapa de até 15 min atrás ainda conta como "agora"
   // A linha do dia: a hora da primeira pizza ou, com um plano escolhido, o próximo passo. Leva ao Cronograma.
+  // A pessoa marcou o dia, a hora de misturar já passou e a pizza ainda não: a massa está em andamento.
+  function planoEmAndamento(r) {
+    const agora = agoraMs();
+    return planoEscolhido && !mexeuNestaVisita && Boolean(r.plano && r.plano.ok) && r.plano.mix <= agora - FOLGA && r.plano.pizza >= agora - DOZE_H;
+  }
+
   function renderProximoPasso() {
     marcarEtapaAtual();
     const el = $("proximo-passo");
@@ -2661,6 +2742,9 @@ function selfTest() {
         apoio = prox.time + " · " + (prox.ms <= agora ? "agora" : "daqui a " + fmtFalta(prox.ms - agora));
         if (passadas.length && mexeuNestaVisita) passou = "A mistura estava marcada para " + passadas[0].time + ": se ainda não misturou, mude a hora da pizza no cronograma.";
       }
+    } else if (!planoEscolhido) {
+      // Sem dia marcado pela pessoa, a tela não dá hora: só convida a marcar.
+      texto = "Quando sai a primeira pizza?";
     } else if (u && u.p && u.p.ok && u.p.pizza < agora) {
       texto = "O dia de pizza já passou";
     } else {
@@ -2911,6 +2995,8 @@ function selfTest() {
     document.querySelectorAll("[data-atalho]").forEach((b) => {
       const k = b.dataset.atalho;
       b.setAttribute("aria-pressed", !ruins[k] && Math.abs(parseNum(st[k]) - Number(b.dataset.v)) < 1e-6 ? "true" : "false");
+      // Geladeira que não cabe no tempo total (no máximo o total menos 1h) não se oferece.
+      if (k === "frigo") b.disabled = Number(b.dataset.v) > parseNum(st.total) - 1;
     });
     mostrarRecadoTemp();
 
@@ -3104,14 +3190,24 @@ function selfTest() {
       cron += "<p class='timeline-heading'>Cronograma real, com o tempo total informado</p>" + linhasPlano(r.planoReal, r.nF, r.nDepois);
     }
     if ($("out-cron").dataset.html !== cron) { $("out-cron").innerHTML = cron; $("out-cron").dataset.html = cron; }
+    // Com uma opção aberta que não é a receita da tela, só a opção dá hora de misturar.
+    $("quando-sub").hidden = Boolean(etapasDaOpcao);
     $("quando-sub").textContent = r.plano && r.plano.ok && st.modo !== "inverso"
       ? "Misture " + fmtMomentPlain(r.plano.mix) + " para assar " + fmtMomentPlain(r.plano.pizza) + "."
       : "Diga quando sai a primeira pizza: o app propõe três jeitos de chegar lá e monta as etapas.";
+    // Com dia marcado, mudar o tempo da receita nesta visita muda a hora de misturar: vale o mesmo aviso de quem mexe na data.
+    const mixAgora = r.plano && r.plano.ok ? r.plano.mix : null;
+    if (planoEscolhido && podeGuardar && mixVisto !== null && mixAgora !== null && mixAgora !== mixVisto) mexeuNestaVisita = true;
+    if (podeGuardar) mixVisto = mixAgora;
     ultimoPlano = r.plano && r.plano.ok ? { p: r.plano, nF: r.nF, nDepois: r.nDepois } : null;
     renderProximoPasso();
-    $("misture").textContent = $("quando-sub").textContent;
+    // Depois do dia de pizza, a frase com a hora de misturar sai da tela inicial: ela já passou.
+    const pizzaPassou = Boolean(r.plano && r.plano.ok) && r.plano.pizza < agoraMs() - DOZE_H;
+    $("misture").textContent = (planoEscolhido && !pizzaPassou) || st.modo === "inverso" ? $("quando-sub").textContent : "";
+    $("misture").hidden = !$("misture").textContent;
     $("tempo-todo").textContent = isNaN(r.nTot) ? "" : "Tempo total de " + fmtHoras(r.nTot) + (r.nF > 0 ? ", " + fmtHoras(r.nF) + " na geladeira" : ", sem geladeira") + ", ambiente a " + fmt(r.nT, 0) + "°C.";
     renderVista();
+    renderDesfazer();
     if (mixSegue) sincronizarMix();
     guardarMassa();
 
@@ -3194,7 +3290,8 @@ function selfTest() {
       if (d.arred) notas.push("Pesos arredondados: hidratação real de " + fmt(d.hid, 1) + "%" + (d.bolaReal !== null && Math.round(d.bolaReal) !== Math.round(r.nP) ? " e bolas de " + fmt(d.bolaReal, 0) + "g" : "") + ".");
       const passos = [];
       if (r.plano && r.plano.ok) {
-        const comData = r.plano.pizza >= agoraLocalMs();
+        const comData = planoEscolhido && r.plano.pizza >= agoraLocalMs();
+        if (comData && mexeuNestaVisita && r.plano.mix <= agoraMs() - FOLGA) notas.push("A mistura estava marcada para " + fmtMoment(r.plano.mix) + ": se ainda não misturou, mude a data ou a hora da pizza.");
         etapasDoPlano(r.plano, r.nF, r.nDepois).forEach((e) => {
           passos.push({ acao: e.action, quando: comData ? fmtMomentPlain(e.ms) : "", nota: e.note, como: e.como });
         });
@@ -3801,7 +3898,15 @@ function selfTest() {
       if ("inicio" in ds) { e.preventDefault(); irParaArea("receita"); return; }
       if (ds.tab) { if ($("menu-drawer").open) $("menu-drawer").close(); irParaArea(ds.tab); return; }
       if (b.id === "abre-prontas") { abre(null); $("folha").showModal(); return; }
-      if (ds.pronta) { aplicar(ds.pronta); if ($("folha").open) $("folha").close(); return; }
+      if (ds.pronta) {
+        // Só há o que desfazer quando a troca passa por cima de um ajuste da pessoa.
+        const antes = state.preset || !PRESETS[ds.pronta] ? null : fotoDaMassa();
+        aplicar(ds.pronta);
+        if (antes) oferecerDesfazer("Receita trocada para " + PRESETS[ds.pronta].titulo + ".", antes);
+        if ($("folha").open) $("folha").close();
+        return;
+      }
+      if ("desfazer" in ds) { desfazerTroca(); return; }
       if (ds.ajuda) { alternaAjuda(b); return; }
       if (ds.abre) { abre(ds.abre === aberta ? null : ds.abre); return; }
       if ("pronto" in ds) { abre(null); return; }
@@ -3880,7 +3985,13 @@ function selfTest() {
         e.preventDefault();
         campo.digitando = false;
         fechaAtalhos();
-        if (aberta && !telaLarga.matches && alvoDe(aberta).contains(campo)) abre(null);
+        if (aberta && !telaLarga.matches && alvoDe(aberta).contains(campo)) {
+          // Linha com mais de um campo (tempo, geladeira, temperatura): Enter vai ao seguinte e só fecha no último.
+          const campos = Array.from(alvoDe(aberta).querySelectorAll(".caixa input")).filter((c) => c.offsetParent);
+          const seguinte = campos[campos.indexOf(campo) + 1];
+          if (seguinte) { render(); seguinte.focus(); seguinte.select(); }
+          else abre(null);
+        }
         else { render(); campo.select(); }
       }
     });
@@ -4042,14 +4153,17 @@ function selfTest() {
   // A última massa (receita e cronograma) fica guardada neste aparelho, para reabrir o app no dia seguinte e continuar.
   const CHAVE_MASSA = "pizzabronz.ultimaMassa";
   let podeGuardar = false;
+  function inputsDoEstado() {
+    const inputs = { modo: state.modo, tamanho: state.tamanho, tipo: state.tipo, mistura: state.mistura,
+      assadeira: state.assadeira, gelReal: state.gelReal, avancado: state.avancado,
+      doisTamanhos: state.doisTamanhos, sobra2: state.sobra2 };
+    CAMPOS_TEXTO.forEach((k) => { inputs[k] = state[k]; });
+    return inputs;
+  }
   function guardarMassa() {
     if (!podeGuardar) return;
     try {
-      const inputs = { modo: state.modo, tamanho: state.tamanho, tipo: state.tipo, mistura: state.mistura,
-        assadeira: state.assadeira, gelReal: state.gelReal, avancado: state.avancado,
-        doisTamanhos: state.doisTamanhos, sobra2: state.sobra2 };
-      CAMPOS_TEXTO.forEach((k) => { inputs[k] = state[k]; });
-      localStorage.setItem(CHAVE_MASSA, JSON.stringify({ v: 1, inputs, planoEscolhido, vista }));
+      localStorage.setItem(CHAVE_MASSA, JSON.stringify({ v: 1, inputs: inputsDoEstado(), planoEscolhido, vista }));
     } catch (e) { /* sem armazenamento: o app segue sem guardar */ }
   }
   // Sem plano escolhido pela pessoa, a data da pizza anda para o primeiro dia em que a hora ainda cabe
@@ -4398,6 +4512,7 @@ function selfTest() {
     hmBind();
     vistaBind();
     iniciarAreaPessoal();
+    ligarHistorico();
     const t = selfTest();
     const stEl = $("selftest");
     stEl.textContent = t.ok ? "✓ Conferência interna OK" : "Conferência interna falhou: " + t.errs.join("; ");

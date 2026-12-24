@@ -121,7 +121,7 @@ Uma família: **Chivo**, gratuita, do Google Fonts. Reserva: `"Helvetica Neue", 
 4. **Cinco linhas** de 60px, y 280 a 581.
 5. **Fecho**, 48px: "Massa: 880g" e Arredondar.
 6. **Aviso** de menos de 1g, quando houver, direto no fundo.
-7. **Linha do dia**, 52px: "Asse a primeira: amanhã, 13h", que leva ao Cronograma.
+7. **Linha do dia**, 52px: "Quando sai a primeira pizza?" enquanto ninguém marcou o dia; depois, "Próximo passo: ...". Leva ao Cronograma, que abre na etapa da vez quando a massa já está em andamento.
 8. **Quando**, **Tabela completa** (fechada) e **pé**.
 
 Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, Pronto e atalhos. Só uma coisa fica aberta na tela, seja linha ou ajuste do campo azul. As outras linhas continuam à vista: a tarefa inteira cabe até y 809.
@@ -170,7 +170,7 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 
 **Atalho de valor** (44px no celular, cinco por linha, 8px entre eles; 28px no computador)
 - Repouso: contorno. Mouse: 12% da ação. Ligado: cheio. Foco: anel de 3px. Pressionado e desabilitado: não desenhados.
-- No computador, água e peso mostram os atalhos só com o campo em foco, no vão abaixo dele. Não use cartão ali: ele tapa o campo do sal. No painel azul, o vão de 28px abaixo de "Peso por bola" é reservado para os atalhos, vazio sem foco, para eles não cobrirem "Tempo total" e "Geladeira" nem empurrarem os campos.
+- No computador, água e peso mostram os atalhos só com o campo em foco, no vão abaixo dele. Não use cartão ali: ele tapa o campo do sal. No painel azul, o vão de 28px abaixo de "Peso por bola" é reservado para os atalhos, vazio sem foco, para eles não cobrirem "Tempo total" e "Geladeira" nem empurrarem os campos. "Tempo total" (8h, 24h, 48h, 72h) e "Geladeira" (0h, 18h, 24h, 48h) têm atalhos do mesmo jeito, quatro por linha, com 24px reservados abaixo; no celular ficam sob cada campo, dentro da linha do tempo. A geladeira que não cabe no tempo total fica apagada.
 
 **Botão de contorno** (Pronto, Imprimir, Copiar resumo, Integral): mínimo de 44px, folga 8px 16px. Repouso, mouse, foco e pressionado (cheio). Desabilitado: não desenhado.
 
@@ -185,6 +185,8 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 **Cartão pequeno do computador:** 264px de largura, contorno de 1px, folga de 16px, colado embaixo do botão que o abriu. A largura é a da coluna do ajuste, para nenhum peso ficar tapado. Fecha com Esc ou toque fora.
 
 **Gaveta do menu:** até 296px, vem da esquerda, itens de 52px com um ícone cada. **Folha de baixo:** até 88% da altura.
+
+**Desfazer:** uma linha de 44px no alto da receita, texto em 14px à esquerda e "Desfazer" à direita; só existe depois de "Usar esta receita" ou de uma troca de receita pronta por cima de um ajuste, e some quando a pessoa mexe de novo.
 
 **Copiar:** repouso; "Copiado" com sinal de certo por 2 s. Falha ao copiar: não desenhado.
 
@@ -227,7 +229,7 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 
 - **Foco:** contorno de 3px a 2px de distância, na cor de ação; branco no campo azul. Em linha de borda a borda, 4px para dentro.
 - **Ordem do Tab:** a da leitura. No computador, painel azul, navegação e receita: são 42 toques até o campo da água, contando os nomes que abrem ajuda.
-- **Teclado no campo:** setas para cima e para baixo somam e subtraem um passo; Enter confirma e, no celular, fecha a linha; Esc volta ao último valor bom.
+- **Teclado no campo:** setas para cima e para baixo somam e subtraem um passo; Enter confirma e, no celular, fecha a linha (na linha do tempo, que tem três campos, Enter vai ao campo seguinte e só fecha no último); Esc volta ao último valor bom.
 - Fechou a linha, a gaveta ou o cartão, o foco volta ao botão que abriu.
 - **Tipo de fermento:** o Tab entra no ligado, as setas trocam.
 - **Toque:** 44px no mínimo, 52px no − e no +. `html{touch-action:manipulation}`, porque eles se tocam depressa.
