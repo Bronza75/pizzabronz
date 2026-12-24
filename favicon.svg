@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1f6f5c"/>
-  <text x="32" y="45" text-anchor="middle" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-1" fill="#ffffff">P</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#1f3fae"/>
+  <g fill="#ffffff">
+    <circle cx="10.5" cy="10.5" r="4.5"/>
+    <circle cx="21.5" cy="10.5" r="4.5"/>
+    <circle cx="10.5" cy="21.5" r="4.5"/>
+    <circle cx="21.5" cy="21.5" r="4.5"/>
+  </g>
 </svg>

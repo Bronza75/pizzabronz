@@ -8,10 +8,9 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 
 | O quê | Nome | Observação |
 |---|---|---|
-| Os dois modos do app | **Receita** e **Tempo** | Sempre ditos como modos: "modo Receita", "modo Tempo". O seletor do topo leva o rótulo "Modo". No modo Tempo a primeira pergunta é "Quando sai a primeira pizza?"; a conta de quem já pôs o fermento se chama "Já misturei a massa" e fica dentro do modo Tempo. |
-| As duas colunas do computador | Você marca · O app calcula | Numeradas 1 e 2. |
-| Navegação principal | Menu · Receita · Cronograma · Ferramentas · Ajustes · Minhas receitas | Barra recolhível no computador e gaveta no celular. Cronograma abre no bloco Quando. |
-| Painel de opções extras | Opções avançadas | Botão no fim de Fermentação e fórmula e folha do celular. Na versão enxuta guarda também sal, gordura, farinha integral e levas. O botão "Opções" do topo saiu em 16/12/2026. |
+| Os dois modos do app | **Receita** e **Tempo** | Sempre ditos como modos: "modo Receita", "modo Tempo". A escolha entre os dois, "Receita" e "Tempo", fica no alto do campo azul do Cronograma (24/12/2026; o seletor "Modo" do topo saiu). No modo Tempo a primeira pergunta é "Quando sai a primeira pizza?"; a conta de quem já pôs o fermento se chama "Já misturei a massa", dentro do modo Tempo. |
+| Navegação principal | Menu · Receita · Cronograma · Ferramentas · Ajustes · Minhas receitas | No alto, no computador; gaveta no celular. Ferramentas está sempre no menu, na versão enxuta e na completa (24/12/2026; a barra recolhível saiu). |
+| Painel de opções extras | Opções avançadas | No campo azul. Guarda dois tamanhos, margem de sobra, assadeira, temperatura real da geladeira, levas e o atalho "Já misturei a massa (quanto falta)". Sal, gordura e farinha integral ficam nas linhas da receita (24/12/2026). |
 | Receita guardada na conta | Minhas receitas | "Salvar esta receita", "Receita salva.", "Nome da receita". "Massa" fica para a massa de verdade. |
 | Receitas de partida | Receitas prontas | O tipo de fermento escolhido fica lembrado no aparelho e vale ao tocar numa receita pronta (16/12/2026; antes, preferência em Ajustes). |
 | Bola de massa | Bolas | "Bolas (panetti)" só no rótulo principal; "panetto" e "panetti" só no glossário. |
@@ -32,8 +31,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Folga para o que fica na tigela | Margem de sobra (+2%) | Selo: "+2% de margem". |
 | Pizza em assadeira | Assadeira (teglia) | "Teglia" só no glossário. |
 | Temperatura da água | Temperatura da água · Temperatura final da massa | DDT só no glossário e no nome de fonte citada. |
-| Descrição das paletas | A cor que está na tela | "Verde-sálvia sobre cinza claro", "Verde-folha sobre cinza claro", "Azul-aço sobre cinza claro". Muda junto se a cor mudar. |
-| Data e etapas da pizza | Quando | Bloco da aba Cronograma (16/12/2026, primeiro passo da versão enxuta). Junta o que era "Tenho hora marcada", o cartão Cronograma e a faixa da data: a data e a hora da primeira pizza aparecem uma vez, depois as três opções No dia · De véspera · Longa (a sugerida leva o selo "indicada") e uma lista de etapas só. Fechado, o subtítulo diz "Misture ... para assar ...". A lista da opção que ainda não está em uso se chama "Etapas desta opção". |
+| Data e etapas da pizza | Quando · Cronograma | "Quando" é o trecho abaixo da receita ("Misture ... para assar ...") e, no Cronograma, a data e a hora da primeira pizza ("Data da 1ª pizza", "Hora da 1ª pizza"). Depois vêm as três opções No dia · De véspera · Longa (a sugerida leva "indicada", em texto, sem selo) e uma lista de etapas só. A lista da opção que ainda não está em uso se chama "Etapas desta opção". |
 | Geladeira marcada na hora marcada | Horas de geladeira | Tanto faz · Sem geladeira · 24h · 48h · 72h. Ao lado, "Temperatura ambiente". A opção que não serve diz "Você marcou sem geladeira." ou "Não é a geladeira que você marcou." |
 | Plano escolhido na hora marcada | Em uso | Botão "Esta receita está em uso"; aviso "Em uso: Longa, começando ...". |
 | Receitas prontas | Em casa (4 pizzas) · Bronza padrão · Napoletana · Clássica | Cada uma com uma linha de descrição abaixo dos números. Os números dizem de quê: "63% de água", "8h no total", "sal 50g/L". |
@@ -44,16 +42,20 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Limite de cada opção | Último horário para começar | Nota neutra, sem cor de alerta: "...; depois dele, esta opção não cabe mais." (14/12/2026.) |
 | Horas de mexer na massa | Mexer na massa das 7h às 23h | Guardado no aparelho, como a Hora livre. |
 | Horário fixo da pessoa | Hora livre | Botão "Na minha hora livre (20h)". |
-| Hora da primeira pizza no celular | Asse a primeira: hoje, 13h | No cartão de cima do celular, igual à etapa (14/12/2026; antes "Forno: hoje, 13:00"). |
+| A linha do dia | Asse a primeira: hoje, 13h | Abaixo da receita, no celular e no computador; no computador leva também "Planejar o dia de pizza". Com um plano escolhido: "Próximo passo: ..." e "Ver cronograma". |
 | Regra da geladeira | A geladeira conta 10% do tempo | A mesma frase em toda a página, também no "Limite da fórmula" e no glossário (14/12/2026). |
-| Buscar a temperatura | Buscar temperatura | Botão ao lado da temperatura ambiente, no cartão do celular e no bloco Quando (16/12/2026; junta "Automático" e "Usar a previsão do tempo"). Põe no campo a temperatura de agora; com a pizza nos próximos 16 dias, as opções do Quando usam a previsão das horas da massa. |
+| Buscar a temperatura | Buscar temperatura | Ao lado da temperatura ambiente, no campo azul e no Cronograma. Põe no campo a temperatura de agora; com a pizza nos próximos 16 dias, as opções do Cronograma usam a previsão das horas da massa. |
 | Versão da tela | Versão completa | Chave em Ajustes, grupo Tela, desligada de saída: desligada, a tela é a enxuta. No pé da tela enxuta, "Ver todos os cartões" liga a mesma chave (16/12/2026). |
-| Grupos de Ajustes | Tela · Balança · Aparência · Conta e ajuda | "Precisão da balança" em Balança; "Claro ou escuro" e "Cores" em Aparência; "Entrou como ..." e "Sair" em Conta e ajuda. |
-| Paletas | Petróleo · Verde · Azul · Verde-oliva | Em Ajustes → Aparência → Cores, com amostras e o nome de cada paleta. Verde-oliva é a padrão. |
-| Massa pela farinha | Partir da farinha | Chave em Opções avançadas na versão enxuta, no lugar do seletor Bolas · Farinha do topo de Sua massa (16/12/2026). Na versão completa o seletor continua. |
-| Botão de Ajustes no computador | Ajustes | No cabeçalho, ao lado de Minhas receitas; substitui os botões Claro e Opções (16/12/2026). |
+| Grupos de Ajustes | Tela · Balança · Aparência · Conta e ajuda | "Precisão da balança" em Balança; "Claro ou escuro" em Aparência; "Entrou como ..." e "Sair" em Conta e ajuda. A escolha de cores saiu em 24/12/2026. |
+| Massa por bolas ou pela farinha | Por bolas · Por farinha | No ajuste da linha Farinha (cartão pequeno no computador). Partindo da farinha, o campo azul diz "g de farinha" (24/12/2026; antes "Partir da farinha"). |
 | Dia da semana | Por extenso | "segunda 14/12, 10h" nas opções do bloco Quando, como nas etapas. |
-| Página | "Pizzabronz · calculadora de fermento para pizza" | Subtítulo: "Fermento, pesos, água e horários da sua massa." |
+| Página | "Pizzabronz · calculadora de fermento para pizza" | O subtítulo da tela saiu em 24/12/2026; o título da aba e a imagem de compartilhar continuam. |
+| Farinha integral | Integral 0% | Botão da linha Farinha no computador; abre o cartão com "Por bolas", "Por farinha" e "Farinha integral". |
+| Receita mexida à mão | Personalizada · Restaurar | No lugar do nome da receita pronta. Frase embaixo: "Escolha uma receita de partida ou restaure os padrões." |
+| Campo fora da faixa | A receita ainda é a de ... | No lugar do título da receita: os pesos continuam os do último valor bom. Embaixo do campo, o aviso do que informar. |
+| Copiar o resumo | Copiar resumo · Copiado | "Copiado" por dois segundos, no mesmo botão. |
+| Apagar receita guardada | Excluir · Cancelar | Janela própria: "Excluir a massa “Nome”?" e "Não dá para desfazer." |
+| Conta da água | Conta: 3 × ... | Abaixo de 4°C, o aviso entra no lugar do número e a temperatura calculada fica só na linha da conta. |
 
 ## Como escrever
 
