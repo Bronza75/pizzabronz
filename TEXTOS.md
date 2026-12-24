@@ -38,7 +38,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Receita calculada | Farinha · Água · Sal · Gordura (azeite) · Fermento fresco, Fermento seco ativo ou Fermento instantâneo | O cartão mostra os pesos nessa ordem, com o nome completo do fermento selecionado. |
 | Pesos redondos para a balança | Arredondar | Botão de liga e desliga abaixo dos ingredientes, começa desligado. Ligado, o resumo e a impressão dizem "Pesos arredondados: hidratação real de X%" (e "bolas de Yg" quando o peso muda). Decidido em 12/12/2026. |
 | Folha para imprimir | Imprimir | Botão ao lado de "Copiar resumo"; a impressão sai só a receita, numa página. |
-| Aviso de problema | Avisar um problema (pé) · Avisar um problema (ajustes) | Abrem a janela comum dos sites (`aviso.js`, 21/12/2026), que guarda "copiar o relato" para quando o envio falha. Sem link para o GitHub na tela; o selo "Conferência interna OK" só aparece quando a conferência falha. |
+| Aviso de problema | Problema ou sugestão (pé) · Problema ou sugestão (ajustes) | Abrem a janela comum dos sites (`aviso.js`, 21/12/2026), que guarda "copiar o relato" para quando o envio falha. Sem link para o GitHub na tela; o selo "Conferência interna OK" só aparece quando a conferência falha. |
 | Limite de cada opção | Último horário para começar | Nota neutra, sem cor de alerta: "...; depois dele, esta opção não cabe mais." (14/12/2026.) |
 | Horas de mexer na massa | Mexer na massa das 7h às 23h | Guardado no aparelho, como a Hora livre. |
 | Horário fixo da pessoa | Hora livre | Botão "Na minha hora livre (20h)". |
@@ -108,7 +108,8 @@ Complete os dados|Complete os campos|Informe os gramas|Peso inválido|Fora da fa
 Papel quente|Folha fresca, creme|Farinha clara, grafite ⇒ a cor que está na tela
 \d+,\d+h\b ⇒ horas sem casas decimais (2h, 5h30) [tela]
 >Gordura< ⇒ Gordura (azeite)
-Reportar no GitHub|Copiar relato de problema ⇒ Avisar um problema
+Reportar no GitHub|Copiar relato de problema ⇒ Problema ou sugestão
+Avisar um problema ⇒ Problema ou sugestão
 \bblend\b ⇒ mistura
 \bex\.|\bvs\. ⇒ por extenso
 tempo após a geladeira ⇒ Descanso final

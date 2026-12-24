@@ -1078,7 +1078,7 @@ dialog::backdrop { background: var(--veu); }
 <div class="grupo"><h3>Balança</h3><div class="aj"><b>Precisão da balança</b><div class="partes" role="radiogroup" aria-label="Precisão da balança"><label><input type="radio" name="prefBalanca" value="0.01"> 0,01g</label><label><input type="radio" name="prefBalanca" value="0.1"> 0,1g</label><label><input type="radio" name="prefBalanca" value="1"> 1g</label></div></div></div>
 <div class="grupo"><h3>Aparência</h3><div class="aj"><b>Claro ou escuro</b><div class="partes" role="radiogroup" aria-label="Claro ou escuro"><label><input type="radio" name="prefMode" value="auto"> Automático</label><label><input type="radio" name="prefMode" value="light"> Claro</label><label><input type="radio" name="prefMode" value="dark"> Escuro</label></div></div></div>
 <div class="grupo"><h3>Conta e ajuda</h3><p class="nota" id="ajustes-quem" hidden></p>
-<div class="aj"><button type="button" class="texto" id="btn-ajustes-pessoal">Minhas receitas</button><button type="button" class="texto" id="btn-ajustes-sair" hidden>Sair</button><button type="button" class="texto" id="btn-reportar-ajustes" data-aviso>Avisar um problema</button></div></div>
+<div class="aj"><button type="button" class="texto" id="btn-ajustes-pessoal">Minhas receitas</button><button type="button" class="texto" id="btn-ajustes-sair" hidden>Sair</button><button type="button" class="texto" id="btn-reportar-ajustes" data-aviso>Problema ou sugestão</button></div></div>
 </section>
 <section class="tela miolo" data-de="receitas" id="painel-pessoal" aria-labelledby="pessoal-titulo">
 <header><h2 class="titulo" id="pessoal-titulo" tabindex="-1">Minhas receitas</h2><p class="nota">Só a sua conta. A calculadora pública não precisa de login.</p></header>
@@ -1109,7 +1109,7 @@ dialog::backdrop { background: var(--veu); }
 </main>
 <footer class="pe miolo">
 <div class="pe-alto">
-  <div><p>Pizzabronz · a calculadora funciona sem conta</p><button type="button" class="link-pe" id="btn-reportar" data-aviso>Avisar um problema</button></div>
+  <div><p>Pizzabronz · a calculadora funciona sem conta</p><button type="button" class="link-pe" id="btn-reportar" data-aviso>Problema ou sugestão</button></div>
   <!-- Pé comum dos sites (vault "20 - Dev/Padrões comuns", 15/12/2026): bloco Políticas e a linha da marca. -->
   <nav class="politicas" aria-label="Políticas"><span>Políticas:</span><a href="/privacidade#cookies">Cookies</a><a href="/termos">Termos de uso</a><a href="/privacidade">Privacidade</a></nav>
 </div>
@@ -3589,7 +3589,7 @@ function selfTest() {
     }, 2000);
   }
 
-  // Avisar um problema: junta as entradas e o resultado para a janela comum.
+  // Problema ou sugestão: junta as entradas e o resultado para a janela comum.
   // Não lê nada da área pessoal (e-mail, nome e notas das massas) nem das
   // ferramentas à parte (equivalência, misturador, glossário, ajustes).
   const ROTULO_MODO = { direto: "Receita", inverso: "Tempo" };
