@@ -253,6 +253,7 @@ select.data { background: var(--superficie); color: var(--tinta); }
 .junto .atalhos { grid-column: 1 / -1; grid-row: 4; margin-top: 12px; }
 .q-unico .field-label, #lg-cel-peso .field-label, #lg-rec-idro .field-label, #lg-rec-sal .field-label, #lg-rec-gord .field-label, #lg-rec-tipo .field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .junto + .atalhos { margin-top: 12px; }
+.tempo-cel .atalhos { margin-bottom: 16px; }
 .tempo-cel .campo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; margin-bottom: 8px; }
 .tempo-cel .field-label { font-size: 16px; color: #fff; margin: 0; }
 .tempo-cel .caixa { flex: none; width: 92px; }
@@ -806,7 +807,7 @@ dialog::backdrop { background: var(--veu); }
 <div class="dobra cel" id="d-peso"><div class="dentro"><div><div class="junto"><div class="slot" id="lg-cel-peso"></div><button class="btn fecha cel" type="button" data-pronto>Pronto</button></div><div class="atalhos" role="group" aria-label="Peso por bola"><button class="atalho" type="button" data-atalho="peso" data-v="180" aria-pressed="false">180g</button><button class="atalho" type="button" data-atalho="peso" data-v="220" aria-pressed="false">220g</button><button class="atalho" type="button" data-atalho="peso" data-v="250" aria-pressed="false">250g</button><button class="atalho" type="button" data-atalho="peso" data-v="260" aria-pressed="false">260g</button><button class="atalho" type="button" data-atalho="peso" data-v="280" aria-pressed="false">280g</button></div>
 </div></div></div>
 <div class="dobra cel" id="d-tempo"><div class="dentro"><div>
-<div class="tempo-cel"><div class="slot" id="lg-cel-total"></div><div class="slot" id="lg-cel-frigo"></div><div class="slot" id="lg-cel-temp"></div></div>
+<div class="tempo-cel"><div class="slot" id="lg-cel-total"></div><div class="atalhos quatro" role="group" aria-label="Tempo total"><button class="atalho" type="button" data-atalho="total" data-v="8" aria-pressed="false">8h</button><button class="atalho" type="button" data-atalho="total" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="total" data-v="48" aria-pressed="false">48h</button><button class="atalho" type="button" data-atalho="total" data-v="72" aria-pressed="false">72h</button></div><div class="slot" id="lg-cel-frigo"></div><div class="atalhos quatro" role="group" aria-label="Geladeira"><button class="atalho" type="button" data-atalho="frigo" data-v="0" aria-pressed="false">0h</button><button class="atalho" type="button" data-atalho="frigo" data-v="18" aria-pressed="false">18h</button><button class="atalho" type="button" data-atalho="frigo" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="frigo" data-v="48" aria-pressed="false">48h</button></div><div class="slot" id="lg-cel-temp"></div></div>
 <div class="par"><button class="texto" type="button" data-auto-temp title="Busca a temperatura de agora e a previsão dos próximos 16 dias">Buscar temperatura</button><button class="btn fecha cel" type="button" data-pronto>Pronto</button></div>
 <p class="nota-temp" role="status" hidden></p>
 <button class="texto" type="button" data-opcoes aria-expanded="false" aria-controls="o-cel">Opções avançadas<svg class="i i20 seta" aria-hidden="true"><use href="#i-seta"/></svg></button>
@@ -818,7 +819,7 @@ dialog::backdrop { background: var(--veu); }
 <div class="tem-atalhos" data-tam="panetti"><div class="slot" id="lg-pc-peso"></div><div class="atalhos" role="group" aria-label="Peso por bola"><button class="atalho" type="button" data-atalho="peso" data-v="180" aria-pressed="false">180g</button><button class="atalho" type="button" data-atalho="peso" data-v="220" aria-pressed="false">220g</button><button class="atalho" type="button" data-atalho="peso" data-v="250" aria-pressed="false">250g</button><button class="atalho" type="button" data-atalho="peso" data-v="260" aria-pressed="false">260g</button><button class="atalho" type="button" data-atalho="peso" data-v="280" aria-pressed="false">280g</button></div>
 </div>
 <div class="duplo" data-tam="farinha"><div class="slot" id="lg-pc-farinhaTotal"></div></div>
-<div class="slot" id="lg-pc-total"></div><div class="slot" id="lg-pc-frigo"></div>
+<div class="tem-atalhos"><div class="slot" id="lg-pc-total"></div><div class="atalhos quatro" role="group" aria-label="Tempo total"><button class="atalho" type="button" data-atalho="total" data-v="8" aria-pressed="false">8h</button><button class="atalho" type="button" data-atalho="total" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="total" data-v="48" aria-pressed="false">48h</button><button class="atalho" type="button" data-atalho="total" data-v="72" aria-pressed="false">72h</button></div></div><div class="tem-atalhos"><div class="slot" id="lg-pc-frigo"></div><div class="atalhos quatro" role="group" aria-label="Geladeira"><button class="atalho" type="button" data-atalho="frigo" data-v="0" aria-pressed="false">0h</button><button class="atalho" type="button" data-atalho="frigo" data-v="18" aria-pressed="false">18h</button><button class="atalho" type="button" data-atalho="frigo" data-v="24" aria-pressed="false">24h</button><button class="atalho" type="button" data-atalho="frigo" data-v="48" aria-pressed="false">48h</button></div></div>
 <div class="duplo temp"><div class="slot" id="lg-pc-temp"></div><button class="texto" type="button" data-auto-temp title="Busca a temperatura de agora e a previsão dos próximos 16 dias">Buscar temperatura</button></div>
 <p class="nota-temp duplo" role="status" hidden></p>
 </div>
@@ -2990,6 +2991,8 @@ function selfTest() {
     document.querySelectorAll("[data-atalho]").forEach((b) => {
       const k = b.dataset.atalho;
       b.setAttribute("aria-pressed", !ruins[k] && Math.abs(parseNum(st[k]) - Number(b.dataset.v)) < 1e-6 ? "true" : "false");
+      // Geladeira que não cabe no tempo total (no máximo o total menos 1h) não se oferece.
+      if (k === "frigo") b.disabled = Number(b.dataset.v) > parseNum(st.total) - 1;
     });
     mostrarRecadoTemp();
 
@@ -3978,7 +3981,13 @@ function selfTest() {
         e.preventDefault();
         campo.digitando = false;
         fechaAtalhos();
-        if (aberta && !telaLarga.matches && alvoDe(aberta).contains(campo)) abre(null);
+        if (aberta && !telaLarga.matches && alvoDe(aberta).contains(campo)) {
+          // Linha com mais de um campo (tempo, geladeira, temperatura): Enter vai ao seguinte e só fecha no último.
+          const campos = Array.from(alvoDe(aberta).querySelectorAll(".caixa input")).filter((c) => c.offsetParent);
+          const seguinte = campos[campos.indexOf(campo) + 1];
+          if (seguinte) { render(); seguinte.focus(); seguinte.select(); }
+          else abre(null);
+        }
         else { render(); campo.select(); }
       }
     });

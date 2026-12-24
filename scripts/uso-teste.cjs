@@ -184,3 +184,41 @@ test("Usar esta receita oferece Desfazer, que devolve o tempo que estava na rece
   assert.equal(await aba.locator("[data-hm='usar']").isEnabled(), true, "a opção deixa de estar em uso");
   await aba.context().close();
 });
+
+test("no celular, tempo total e geladeira têm atalhos de um toque", async () => {
+  const aba = await abrir(CELULAR);
+  await aba.locator("[data-abre='tempo']").click();
+  await aba.locator("#d-tempo [data-atalho='total'][data-v='24']").click();
+  assert.equal(await aba.locator("#total").inputValue(), "24");
+  await aba.locator("#d-tempo [data-atalho='frigo'][data-v='18']").click();
+  assert.equal(await aba.locator("#frigo").inputValue(), "18");
+  assert.match(await texto(aba, ".quando"), /Tempo total de 24h, 18h na geladeira/);
+  // Geladeira que não cabe no tempo total não se oferece.
+  assert.equal(await aba.locator("#d-tempo [data-atalho='frigo'][data-v='48']").isEnabled(), false);
+  await aba.context().close();
+});
+
+test("no computador, o campo do tempo total mostra os atalhos ao receber o foco", async () => {
+  const aba = await abrir(COMPUTADOR);
+  await aba.locator("#total").click();
+  await aba.locator(".tem-atalhos [data-atalho='total'][data-v='48']").click();
+  assert.equal(await aba.locator("#total").inputValue(), "48");
+  await aba.context().close();
+});
+
+test("no celular, Enter no painel do tempo vai ao campo seguinte e só fecha no último", async () => {
+  const aba = await abrir(CELULAR);
+  await aba.locator("[data-abre='tempo']").click();
+  const foco = () => aba.evaluate(() => document.activeElement.id);
+  const aberto = () => aba.locator("[data-abre='tempo']").getAttribute("aria-expanded");
+  await aba.locator("#total").fill("30");
+  await aba.keyboard.press("Enter");
+  assert.equal(await foco(), "frigo");
+  assert.equal(await aberto(), "true");
+  await aba.keyboard.press("Enter");
+  assert.equal(await foco(), "temp");
+  await aba.keyboard.press("Enter");
+  assert.equal(await aberto(), "false");
+  assert.match(await texto(aba, ".quando"), /Tempo total de 30h/);
+  await aba.context().close();
+});
