@@ -254,7 +254,7 @@ select.data { background: var(--superficie); color: var(--tinta); }
 .junto + .atalhos { margin-top: 12px; }
 .tempo-cel .campo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; margin-bottom: 8px; }
 .tempo-cel .field-label { font-size: 16px; color: #fff; margin: 0; }
-.tempo-cel .caixa { flex: none; width: 84px; }
+.tempo-cel .caixa { flex: none; width: 92px; }
 .tempo-cel .passo { gap: 4px; }
 .tempo-cel .msg { grid-column: 1 / -1; margin: 4px 0; }
 .nota-temp { font-size: 14px; color: var(--sec); line-height: 1.4; }
@@ -365,6 +365,12 @@ th:first-child, td:first-child { text-align: left; padding-left: 0; }
 thead th { font-size: 14px; color: var(--sec); border-top: 0; }
 tr.row-sub td:first-child { padding-left: 16px; }
 .scroll { overflow-x: auto; }
+/* Tabela completa: número não se separa da unidade e palavra não se parte. */
+.recipe-table th, .recipe-table td { overflow-wrap: normal; }
+.recipe-table th + th, .recipe-table td + td { padding-left: 8px; }
+.recipe-table td + td, .recipe-table th:last-child { white-space: nowrap; }
+@media (max-width: 420px) { .recipe-table th, .recipe-table td { font-size: 14px; } }
+#tabela-corpo .spec-item dd { min-width: auto; overflow-wrap: normal; }
 .scroll-matrix table { font-size: 14px; }
 .scroll-matrix th, .scroll-matrix td { padding-left: 4px; overflow-wrap: normal; white-space: nowrap; }
 .matrix-table td.col-cur, .matrix-table th.col-cur, .matrix-table tr.row-cur td { background: var(--aberta); }
@@ -447,7 +453,7 @@ tr.row-sub td:first-child { padding-left: 16px; }
 .temp-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: 16px; }
 .temp-linha .campo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .temp-linha .field-label { margin: 0; }
-.temp-linha .caixa { flex: none; width: 84px; }
+.temp-linha .caixa { flex: none; width: 96px; }
 .temp-linha .passo { gap: 4px; }
 .cron { padding: 0 16px 32px; }
 .cron > h2 { display: flex; align-items: center; min-height: 56px; }
@@ -608,8 +614,8 @@ dialog::backdrop { background: var(--veu); }
   .ajuste .ajuda-nome { display: none; }
   #ct-farinha .ajuda-nome { display: flex; }
   .temp { position: relative; }
-  .temp .passo { width: 152px; }
-  .temp > .texto { position: absolute; left: 168px; top: 24px; font-size: 14px; margin: 0; white-space: nowrap; }
+  .temp .passo { width: 168px; }
+  .temp > .texto { position: absolute; left: 184px; top: 24px; font-size: 14px; margin: 0; white-space: nowrap; }
   .quanto > .pc > .texto { margin-top: 16px; }
   .quanto .dobra > .dentro > div { padding: 4px 3px 12px; }
   [data-de="agenda inverso"] { margin-top: 24px; }
@@ -629,7 +635,8 @@ dialog::backdrop { background: var(--veu); }
   .campo.invalid .sinal { border-color: var(--erro); }
   .msg { font-size: 14px; margin-top: 6px; }
   .opcoes .campo .passo, .tempo-cel .passo, .opcoes .campo .passo, .temp-linha .passo, .cron-linha .passo, .inverso-campos .passo, .q2 .passo, .hm-passo { gap: 0; }
-  .opcoes .campo .caixa, .temp-linha .caixa, .cron-linha .caixa { width: 68px; }
+  .opcoes .campo .caixa, .cron-linha .caixa { width: 68px; }
+  .temp-linha .caixa { width: 84px; }
 
   .lado { min-width: 0; padding: 0 32px 32px; max-width: 824px; width: 100%; margin-inline: auto; }
   .topo { display: flex !important; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px 28px; min-height: 72px; }
@@ -1058,7 +1065,7 @@ dialog::backdrop { background: var(--veu); }
 <section class="tela miolo" data-de="ajustes" id="sec-ajustes">
 <h2 class="titulo">Ajustes</h2>
 <div class="grupo"><h3>Tela</h3>
-<div class="aj"><label class="chave switch-row"><span><span class="switch-title">Versão completa</span><small>Mostra todos os cartões: temperatura da água, equivalência de fermento, misturador de farinhas, glossário e a fórmula.</small></span><input type="checkbox" id="pref-completa" role="switch"><span class="trilho" aria-hidden="true"></span></label></div>
+<div class="aj"><label class="chave switch-row"><span><span class="switch-title">Versão completa</span><small>Acrescenta à Receita a equivalência de fermento, o resumo para copiar e a fórmula de fermentação.</small></span><input type="checkbox" id="pref-completa" role="switch"><span class="trilho" aria-hidden="true"></span></label></div>
 <div class="aj"><label class="chave switch-row"><span><span class="switch-title">Manter tela sempre acesa</span><small>Evita que a tela apague enquanto você pesa os ingredientes.</small></span><input type="checkbox" id="pref-wakelock" role="switch"><span class="trilho" aria-hidden="true"></span></label></div>
 <p class="nota" id="wakelock-status" role="status" hidden></p></div>
 <div class="grupo"><h3>Balança</h3><div class="aj"><b>Precisão da balança</b><div class="partes" role="radiogroup" aria-label="Precisão da balança"><label><input type="radio" name="prefBalanca" value="0.01"> 0,01g</label><label><input type="radio" name="prefBalanca" value="0.1"> 0,1g</label><label><input type="radio" name="prefBalanca" value="1"> 1g</label></div></div></div>
