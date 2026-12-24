@@ -2637,7 +2637,8 @@ function selfTest() {
 
   let ultimoPlano = null;
   let planoEscolhido = false;   // a pessoa escolheu data ou hora da pizza (fica guardado no aparelho)
-  let mexeuNestaVisita = false; // mexeu na data ou na hora desde que abriu o app
+  let mexeuNestaVisita = false; // mexeu na data, na hora ou no tempo da receita desde que abriu o app
+  let mixVisto = null;          // hora de misturar do último desenho da tela, para notar a mudança
   const DOZE_H = 12 * 3600000;
   const FOLGA = 15 * 60000; // etapa de até 15 min atrás ainda conta como "agora"
   // A linha do dia: a hora da primeira pizza ou, com um plano escolhido, o próximo passo. Leva ao Cronograma.
@@ -2661,6 +2662,9 @@ function selfTest() {
         apoio = prox.time + " · " + (prox.ms <= agora ? "agora" : "daqui a " + fmtFalta(prox.ms - agora));
         if (passadas.length && mexeuNestaVisita) passou = "A mistura estava marcada para " + passadas[0].time + ": se ainda não misturou, mude a hora da pizza no cronograma.";
       }
+    } else if (!planoEscolhido) {
+      // Sem dia marcado pela pessoa, a tela não dá hora: só convida a marcar.
+      texto = "Quando sai a primeira pizza?";
     } else if (u && u.p && u.p.ok && u.p.pizza < agora) {
       texto = "O dia de pizza já passou";
     } else {
@@ -3107,9 +3111,14 @@ function selfTest() {
     $("quando-sub").textContent = r.plano && r.plano.ok && st.modo !== "inverso"
       ? "Misture " + fmtMomentPlain(r.plano.mix) + " para assar " + fmtMomentPlain(r.plano.pizza) + "."
       : "Diga quando sai a primeira pizza: o app propõe três jeitos de chegar lá e monta as etapas.";
+    // Com dia marcado, mudar o tempo da receita nesta visita muda a hora de misturar: vale o mesmo aviso de quem mexe na data.
+    const mixAgora = r.plano && r.plano.ok ? r.plano.mix : null;
+    if (planoEscolhido && podeGuardar && mixVisto !== null && mixAgora !== null && mixAgora !== mixVisto) mexeuNestaVisita = true;
+    if (podeGuardar) mixVisto = mixAgora;
     ultimoPlano = r.plano && r.plano.ok ? { p: r.plano, nF: r.nF, nDepois: r.nDepois } : null;
     renderProximoPasso();
-    $("misture").textContent = $("quando-sub").textContent;
+    $("misture").textContent = planoEscolhido || st.modo === "inverso" ? $("quando-sub").textContent : "";
+    $("misture").hidden = !$("misture").textContent;
     $("tempo-todo").textContent = isNaN(r.nTot) ? "" : "Tempo total de " + fmtHoras(r.nTot) + (r.nF > 0 ? ", " + fmtHoras(r.nF) + " na geladeira" : ", sem geladeira") + ", ambiente a " + fmt(r.nT, 0) + "°C.";
     renderVista();
     if (mixSegue) sincronizarMix();
@@ -3194,7 +3203,8 @@ function selfTest() {
       if (d.arred) notas.push("Pesos arredondados: hidratação real de " + fmt(d.hid, 1) + "%" + (d.bolaReal !== null && Math.round(d.bolaReal) !== Math.round(r.nP) ? " e bolas de " + fmt(d.bolaReal, 0) + "g" : "") + ".");
       const passos = [];
       if (r.plano && r.plano.ok) {
-        const comData = r.plano.pizza >= agoraLocalMs();
+        const comData = planoEscolhido && r.plano.pizza >= agoraLocalMs();
+        if (comData && mexeuNestaVisita && r.plano.mix <= agoraMs() - FOLGA) notas.push("A mistura estava marcada para " + fmtMoment(r.plano.mix) + ": se ainda não misturou, mude a data ou a hora da pizza.");
         etapasDoPlano(r.plano, r.nF, r.nDepois).forEach((e) => {
           passos.push({ acao: e.action, quando: comData ? fmtMomentPlain(e.ms) : "", nota: e.note, como: e.como });
         });

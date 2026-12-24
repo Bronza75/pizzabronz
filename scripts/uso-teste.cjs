@@ -1,0 +1,82 @@
+// Testes de uso: o que a pessoa vê e faz na tela, com o relógio parado numa hora conhecida.
+// Cada teste abre o index.html num navegador sem tela, como um celular ou um computador.
+// Uso: node --test scripts/uso-teste.cjs   (precisa do pacote playwright com o Chromium)
+const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+const { chromium } = require("playwright");
+
+const pagina = pathToFileURL(path.join(__dirname, "..", "index.html")).href;
+// Quinta, 24/12/2026, 16h05: tarde demais para uma massa de 24h que asse no dia seguinte às 13h.
+const AGORA = "2026-12-24T16:05:00";
+const CELULAR = { width: 390, height: 664 };
+const COMPUTADOR = { width: 1440, height: 900 };
+
+let navegador;
+before(async () => { navegador = await chromium.launch(); });
+after(async () => { await navegador.close(); });
+
+async function abrir(viewport, agora) {
+  const contexto = await navegador.newContext({
+    viewport, locale: "pt-BR", timezoneId: "America/Sao_Paulo",
+    isMobile: viewport.width < 1024, hasTouch: viewport.width < 1024,
+  });
+  const aba = await contexto.newPage();
+  await aba.clock.install({ time: new Date((agora || AGORA) + "-03:00") });
+  await aba.goto(pagina);
+  await aba.waitForFunction(() => document.getElementById("selftest").textContent.trim() !== "");
+  return aba;
+}
+const texto = (aba, seletor) => aba.locator(seletor).innerText();
+const resumo = (aba) => aba.evaluate(() => document.getElementById("resumo").value);
+// Põe um valor num campo de número e sai dele, como quem digita e toca fora.
+async function digitar(aba, id, valor) {
+  await aba.evaluate(([i, v]) => {
+    const el = document.getElementById(i);
+    el.focus();
+    el.value = v;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    el.blur();
+  }, [id, valor]);
+}
+async function marcarDia(aba, iso, hora) {
+  await aba.locator("#proximo-passo button").click();
+  await aba.locator("#dataPizza").fill(iso);
+  await aba.locator("#horaPizza").fill(hora);
+  await aba.locator("#horaPizza").blur();
+}
+const irPara = (aba, area) => aba.evaluate((a) => document.querySelector('.topo [data-tab="' + a + '"]').click(), area);
+
+for (const [nome, viewport] of [["celular", CELULAR], ["computador", COMPUTADOR]]) {
+  test(nome + ": sem dia marcado, a tela inicial não dá hora de misturar nem de assar", async () => {
+    const aba = await abrir(viewport);
+    assert.match(await texto(aba, "#proximo-passo"), /Quando sai a primeira pizza\?/);
+    const quando = await texto(aba, ".quando");
+    assert.doesNotMatch(quando, /Misture/);
+    assert.doesNotMatch(quando, /\d{2}\/\d{2}/);
+    assert.match(quando, /Tempo total de 8h, sem geladeira, ambiente a 22°C\./);
+    await aba.context().close();
+  });
+}
+
+test("sem dia marcado, o resumo copiado traz as etapas sem data", async () => {
+  const aba = await abrir(COMPUTADOR);
+  const r = await resumo(aba);
+  assert.match(r, /1\. Misture\. Ambiente por 5h até a divisão\./);
+  assert.doesNotMatch(r, /\d{2}\/\d{2}/);
+  await aba.context().close();
+});
+
+test("com dia marcado e a hora de misturar vencida, a tela inicial e o resumo avisam", async () => {
+  const aba = await abrir(COMPUTADOR);
+  await marcarDia(aba, "2026-12-25", "13:00");
+  await irPara(aba, "receita");
+  assert.match(await texto(aba, "#proximo-passo"), /Próximo passo: Misture/);
+  assert.doesNotMatch(await texto(aba, "#proximo-passo"), /estava marcada/);
+  await digitar(aba, "total", "24"); // 24h antes das 13h de amanhã são 13h de hoje, e já são 16h05
+  assert.match(await texto(aba, "#proximo-passo"), /A mistura estava marcada para quinta, 24\/12 · 13h/);
+  assert.match(await resumo(aba), /A mistura estava marcada para quinta, 24\/12 · 13h/);
+  await aba.context().close();
+});
