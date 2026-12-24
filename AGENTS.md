@@ -19,6 +19,10 @@ Para achar código, busque pelo nome; os números de linha mudam a cada mudança
 | Aviso de limite | "Limite da fórmula" |
 | Área pessoal | `SUPABASE_JS`, `configPessoal`, `obterCliente`, `carregarReceitas` |
 
+## Desenho das telas
+
+Toda tela nova ou mudada segue o [`DESIGN.md`](DESIGN.md): cores, letras, espaços, peças com estados e movimento (direção "Lista de pesar", escolhida pelo Bronza em 24/12/2026).
+
 ## Registro de visitas
 
 Cada abertura da página avisa `api/visita.js` (pelo `visita.js` da raiz), que grava uma linha em `brztt.visitas`, a tabela de visitas da casa no banco Bronzatto, com o site `pizzabronz.com`. O painel é um só, em `brztt.com/visitas`; o plano mora no repositório brztt-site (`.scratch/visitas/plano.md`, Issue 558 de lá). Vai a página, o site de onde a pessoa veio, o país, o tipo de aparelho e a campanha do link; não vai endereço de rede, nome nem nada da área pessoal. A função é a única peça com servidor do app e precisa de três variáveis na Vercel, criadas pelo Bronza: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `PIZZABRONZ_SEGREDO`. Faltando uma, responde e não grava. `PIZZABRONZ_VISITAS` com `desligado` para tudo. Só `pizzabronz.com` conta: `pizzabronz.vercel.app`, prévia e arquivo aberto do disco ficam fora. Testes: `node --test scripts/visita-teste.cjs`.

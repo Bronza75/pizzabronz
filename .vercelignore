@@ -10,3 +10,5 @@
 /.playwright-mcp
 *.b64
 /.github
+/DESIGN.md
+/AGENTS.md
