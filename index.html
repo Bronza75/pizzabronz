@@ -2452,6 +2452,9 @@ function selfTest() {
       if (chips.length) h += "<div class='hm-chips'>" + chips.join("") + "</div>";
       h += "<p class='nota'>Último horário para começar: <b>" + esc(hmQuando(o.faixa.max)) + "</b>" +
         (o.t === o.faixa.max ? "; você está nele." : "; depois dele, esta opção não cabe mais.") + "</p>";
+      // O botão vem logo depois da hora de começar: no celular, cabe na tela com o nome da opção.
+      h += emUso ? "<button type='button' class='btn cheio' data-hm='usar' disabled>Esta receita está em uso</button>" : "<button type='button' class='btn cheio' data-hm='usar'>Usar esta receita</button>";
+      if (hm.aplicado) h += "<p class='nota' role='status'>" + esc(hm.aplicado) + "</p>";
       h += "<div class='hm-kpis'><div class='res-linha'><span>" + esc(r.nomeTipo) + "</span><b>" + esc(gramas(o.fermento)) + "</b></div>" +
         "<button type='button' class='res-linha' data-hm='temp'><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura ambiente (toque para mudar)") + "</span><b>" + esc(fmtN(o.temp)) + "°C</b></button></div>";
       const fGel = state.gelReal && !r.fe.tGel ? fatorGeladeira(r.nTg, o.temp) : null;
@@ -2460,8 +2463,6 @@ function selfTest() {
       const mesmaReceita = emUso || (!isNaN(r.nTot) && Math.abs(o.total - r.nTot) < 0.25 && Math.abs(o.geladeira - (isNaN(r.nF) ? 0 : r.nF)) < 0.25);
       etapasProprias = plano.ok && !mesmaReceita;
       if (etapasProprias) h += "<p class='timeline-heading'>Etapas desta opção</p>" + linhasPlano(plano, o.geladeira, r.nDepois);
-      h += emUso ? "<button type='button' class='btn cheio' data-hm='usar' disabled>Esta receita está em uso</button>" : "<button type='button' class='btn cheio' data-hm='usar'>Usar esta receita</button>";
-      if (hm.aplicado) h += "<p class='nota' role='status'>" + esc(hm.aplicado) + "</p>";
       h += "<p class='nota'>" + (hm.prev ? "Previsão: Open-Meteo.com (CC BY 4.0), média das horas em que a massa fica fora da geladeira." :
         "Sem buscar a temperatura, vale a temperatura ambiente marcada acima.") + "</p>";
       h += "</div></li>";
@@ -3108,6 +3109,8 @@ function selfTest() {
       cron += "<p class='timeline-heading'>Cronograma real, com o tempo total informado</p>" + linhasPlano(r.planoReal, r.nF, r.nDepois);
     }
     if ($("out-cron").dataset.html !== cron) { $("out-cron").innerHTML = cron; $("out-cron").dataset.html = cron; }
+    // Com uma opção aberta que não é a receita da tela, só a opção dá hora de misturar.
+    $("quando-sub").hidden = Boolean(etapasDaOpcao);
     $("quando-sub").textContent = r.plano && r.plano.ok && st.modo !== "inverso"
       ? "Misture " + fmtMomentPlain(r.plano.mix) + " para assar " + fmtMomentPlain(r.plano.pizza) + "."
       : "Diga quando sai a primeira pizza: o app propõe três jeitos de chegar lá e monta as etapas.";

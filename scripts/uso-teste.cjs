@@ -80,3 +80,26 @@ test("com dia marcado e a hora de misturar vencida, a tela inicial e o resumo av
   assert.match(await resumo(aba), /A mistura estava marcada para quinta, 24\/12 · 13h/);
   await aba.context().close();
 });
+
+test("ao marcar o dia, a tela mostra uma hora de misturar só: a da opção aberta", async () => {
+  const aba = await abrir(CELULAR);
+  await marcarDia(aba, "2026-12-26", "13:00");
+  // A receita da tela ainda é a de 8h (misturar às 5h); a opção indicada é outra, e só ela dá hora.
+  assert.equal(await aba.locator("#quando-sub").isVisible(), false);
+  assert.match(await texto(aba, ".hm-linha.aberto .hm-inicio"), /sexta 25\/12\s+12h/);
+  await aba.locator("[data-hm='usar']").click();
+  await irPara(aba, "agenda");
+  assert.match(await texto(aba, "#quando-sub"), /Misture sexta, 25\/12, 12h para assar sábado, 26\/12, 13h\./);
+  await aba.context().close();
+});
+
+test("no celular, Usar esta receita cabe na tela junto com o nome da opção aberta", async () => {
+  const aba = await abrir(CELULAR);
+  await marcarDia(aba, "2026-12-26", "13:00");
+  const distancia = await aba.evaluate(() => {
+    const topo = document.querySelector(".hm-linha.aberto").getBoundingClientRect().top;
+    return document.querySelector("[data-hm='usar']").getBoundingClientRect().bottom - topo;
+  });
+  assert.ok(distancia <= CELULAR.height, "o botão fica a " + Math.round(distancia) + "px do nome da opção, numa tela de " + CELULAR.height + "px");
+  await aba.context().close();
+});
