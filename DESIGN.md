@@ -6,9 +6,20 @@ Direção escolhida pelo Bronza em 24/12/2026. Vale para toda tela nova ou mudad
 - **Ideia:** a tela é a própria receita: cinco linhas para pesar.
 - **O que se reconhece sem o conteúdo:** um campo azul chapado com a quantidade e, abaixo ou ao lado, uma coluna de pesos grandes alinhada pela vírgula.
 - **O que segura a identidade:** (1) o campo azul é o lugar de "quanto você quer" e ocupa região inteira; reduzido a faixa ou a cor de botão, o produto vira aplicativo azul qualquer. (2) Os pesos se alinham pela vírgula, não pela direita. (3) Cada coisa é uma linha, e o ajuste fica nela: sem cartão por ingrediente e sem formulário separado do resultado.
-- **Recusado:** aparência genérica de IA, tela de planilha, faixa lateral colorida, fundo bege ou creme, controle que chama mais atenção que o conteúdo, tela que explica a si mesma, `autofocus`.
+- **Recusado:** aparência genérica de IA, tela de planilha, faixa lateral colorida, controle que chama mais atenção que o conteúdo, `autofocus`.
 
 Esboço navegável que deu origem a este documento, só no computador do Bronza: `C:\Users\Alexandre\Developer\revisao-visual-2026-12\pizzabronz\direcao-lista-de-pesar.html` (`#inicio`, `#tarefa`, `?tema=claro`, `?tema=escuro`). Onde o esboço e este documento divergirem, vale o documento.
+
+## Base comum
+
+As regras comuns a todo site do Bronza (contraste, toque, movimento
+reduzido, números, apagar, foco, enfeite, fundo, destaque, caixa e tela
+que se entende sozinha) moram na skill `human-design`, em
+`references/base-de-todo-site.md` (repositório `bronza-skills`,
+`plugins/bronza/skills/human-design/`). Este arquivo guarda só o que é
+deste site e o que nele contraria a base por decisão do dono, com a data.
+
+Linha vertical ao lado de bloco dá lugar a fundo ou espaço na próxima vez em que o site for mexido (decisão de 27/12/2026); os pontos estão no `TASKS.md`.
 
 ## O que não muda com o desenho
 
@@ -62,7 +73,7 @@ Dentro do campo azul as mesmas peças trocam de cor:
 - Peça ligada dentro do azul: fundo #ffffff e texto na cor do campo (8,8 no claro; 7,3 no escuro). A receita pronta ligada usa texto #1f3fae nos dois temas (8,8).
 - Preenchimento cheio só no que está ligado e no botão enquanto é pressionado.
 - O laranja #ff7a1a existe só no ponto da assinatura.
-- Sem cor por ingrediente, sem degradê, sem fundo creme.
+- Sem cor por ingrediente.
 - Seleção de texto: fundo na cor de ação, texto na cor sobre ação. No campo azul: fundo #fff, texto #1f3fae.
 
 ## Letras
@@ -217,7 +228,7 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 
 ## Texto
 
-- Vale o `TEXTOS.md`: um nome para cada coisa, unidade colada ("220g"), vírgula decimal, nada abreviado, dia por extenso. Maiúscula só na primeira letra; nada em caixa alta.
+- Vale o `TEXTOS.md`: um nome para cada coisa, unidade colada ("220g"), vírgula decimal, nada abreviado, dia por extenso.
 - Nome vetado se confere com `node scripts/conferir-textos.cjs`.
 - Casas: farinha, água e massa sem decimal; sal e gordura com 1; fermento com 2. Porcentagem com 1 no celular. No computador, sal e gordura com 2 e fermento com 3. Arredonde uma vez só, a partir do valor exato: a Napoletana dá 0,87482, que é 0,87g. A precisão escolhida em Ajustes, Balança, continua mandando.
 - Apoio da linha: "63% · 333ml" no celular; "333ml" no computador, onde o 63 já está no campo. Com levas: "915ml/leva". Com integral: "2759g branca e 145g integral".
