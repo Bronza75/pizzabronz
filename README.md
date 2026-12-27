@@ -8,7 +8,7 @@ Use online em [pizzabronz.com](https://pizzabronz.com). O app também está em [
 
 ## Como rodar
 
-Abra o arquivo `index.html` no navegador. A calculadora pública não precisa de conta, de instalação nem de internet.
+Abra o arquivo `index.html` no navegador. Aberta do computador, a calculadora não precisa de conta, de instalação nem de internet. Em pizzabronz.com ela abre a quem tem acesso no brztt.com (AGENTS.md, "Porta da calculadora").
 
 Para conferir uma mudança sem abrir a tela, rode `node scripts/conferir.cjs` (precisa do Playwright com o Chromium). Ele exige o "Conferência interna OK" da página, o mesmo que a checagem do GitHub confere em todo PR.
 
