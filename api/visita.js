@@ -1,5 +1,7 @@
 // Registro de visitas da casa, lado do Pizzabronz. Cada abertura da página vira uma linha em brztt.visitas, a mesma
 // tabela do brztt.com e do sospeso, com site = pizzabronz.com. O painel é um só e mora em brztt.com/visitas.
+// O endereço do site é pizzabronz.brztt.com; pizzabronz.com redireciona para ele (vercel.json). O nome gravado continua
+// pizzabronz.com para os dois, e nenhum dos dois conta como "de onde a pessoa veio".
 // Quem avisa é o visita.js da raiz, por POST, do próprio endereço.
 // Grava-se a página, o site de onde a pessoa veio, o país, o tipo de aparelho e as marcas de campanha do link.
 // Não se grava o endereço de rede nem quem a pessoa é: "visitante" é um resumo que muda todo dia (dia, site, endereço
@@ -13,7 +15,8 @@ const crypto = require("crypto");
 
 const DESLIGA = new Set(["desligado", "desligada", "nao", "não", "off", "false", "0"]);
 const visitasLigadas = (env) => !DESLIGA.has(String(env.PIZZABRONZ_VISITAS || "").trim().toLowerCase());
-const SITES = new Set(["pizzabronz.com"]);
+// Endereço que conta -> nome gravado na coluna site.
+const SITES = new Map([["pizzabronz.brztt.com", "pizzabronz.com"], ["pizzabronz.com", "pizzabronz.com"]]);
 const HOST_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/;
 const TETO_MARCA = 100;
 
@@ -46,10 +49,11 @@ function caminhoDe(valor) {
   return c === "/" || c === "/index" || c === "/index.html" ? "/" : "";
 }
 
-function origemDe(valor, site) {
+// Os endereços do próprio site não são origem.
+function origemDe(valor, sites = SITES) {
   if (typeof valor !== "string") return null;
   const h = valor.trim().toLowerCase().replace(/^www\./, "");
-  if (!h || h.length > 100 || !HOST_RE.test(h) || h === site) return null;
+  if (!h || h.length > 100 || !HOST_RE.test(h) || sites.has(h)) return null;
   return h;
 }
 
@@ -112,8 +116,8 @@ function criaVisita({ env = process.env, grava = criaGrava(env), agora = () => D
     const feito = () => res.status(204).end();
     const segredo = env.PIZZABRONZ_SEGREDO;
     if (!visitasLigadas(env) || !grava || !segredo || ehRobo(req)) return feito();
-    const site = siteDe(req);
-    if (!sites.has(site)) return feito();
+    const site = sites.get(siteDe(req));
+    if (!site) return feito();
     const corpo = corpoJson(req) || {};
     const caminho = caminhoDe(corpo.c);
     if (!caminho) return feito();
@@ -121,7 +125,7 @@ function criaVisita({ env = process.env, grava = criaGrava(env), agora = () => D
     try {
       await grava({
         site, caminho,
-        origem: origemDe(corpo.o, site),
+        origem: origemDe(corpo.o, sites),
         pais: /^[A-Z]{2}$/.test(pais) ? pais : null,
         aparelho: aparelhoDe(req.headers["user-agent"]),
         campanha: marca(corpo.uc), fonte: marca(corpo.us), meio: marca(corpo.um),

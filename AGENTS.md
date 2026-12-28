@@ -23,9 +23,13 @@ Para achar código, busque pelo nome; os números de linha mudam a cada mudança
 
 Toda tela nova ou mudada segue o [`DESIGN.md`](DESIGN.md): cores, letras, espaços, peças com estados e movimento (direção "Lista de pesar", escolhida pelo Bronza em 24/12/2026).
 
+## Endereço
+
+O site é `pizzabronz.brztt.com`. `pizzabronz.com` e `www.pizzabronz.com` redirecionam para ele (`redirects` do `vercel.json`, temporário, com o caminho e a consulta preservados); `pizzabronz.vercel.app` e as prévias não redirecionam.
+
 ## Registro de visitas
 
-Cada abertura da página avisa `api/visita.js` (pelo `visita.js` da raiz), que grava uma linha em `brztt.visitas`, a tabela de visitas da casa no banco Bronzatto, com o site `pizzabronz.com`. O painel é um só, em `brztt.com/visitas`; o plano mora no repositório brztt-site (`.scratch/visitas/plano.md`, Issue 558 de lá). Vai a página, o site de onde a pessoa veio, o país, o tipo de aparelho e a campanha do link; não vai endereço de rede, nome nem nada da área pessoal. A função é a única peça com servidor do app e precisa de três variáveis na Vercel, criadas pelo Bronza: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `PIZZABRONZ_SEGREDO`. Faltando uma, responde e não grava. `PIZZABRONZ_VISITAS` com `desligado` para tudo. Só `pizzabronz.com` conta: `pizzabronz.vercel.app`, prévia e arquivo aberto do disco ficam fora. Testes: `node --test scripts/visita-teste.cjs`.
+Cada abertura da página avisa `api/visita.js` (pelo `visita.js` da raiz), que grava uma linha em `brztt.visitas`, a tabela de visitas da casa no banco Bronzatto, com o site `pizzabronz.com`. O painel é um só, em `brztt.com/visitas`; o plano mora no repositório brztt-site (`.scratch/visitas/plano.md`, Issue 558 de lá). Vai a página, o site de onde a pessoa veio, o país, o tipo de aparelho e a campanha do link; não vai endereço de rede, nome nem nada da área pessoal. A função é a única peça com servidor do app e precisa de três variáveis na Vercel, criadas pelo Bronza: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `PIZZABRONZ_SEGREDO`. Faltando uma, responde e não grava. `PIZZABRONZ_VISITAS` com `desligado` para tudo. Só o endereço do site conta, `pizzabronz.brztt.com` (e `pizzabronz.com`, que redireciona para ele), e os dois gravam o mesmo nome, `pizzabronz.com`, sem contar um ao outro como origem: `pizzabronz.vercel.app`, prévia e arquivo aberto do disco ficam fora. Testes: `node --test scripts/visita-teste.cjs`.
 
 ## Porta da calculadora (27/12/2026)
 
@@ -77,7 +81,7 @@ O `robots.txt` barra os robôs de treino de IA (GPTBot, ClaudeBot, Google-Extend
 - Mudar ou tirar caso de conferência do `selfTest()`.
 - Área pessoal: tabela, políticas de acesso, `supabase-config.js`, cadastro, Auth (que é compartilhado com o site Bronzatto).
 - Registro de visitas: o que se grava, as variáveis da Vercel e ligar ou desligar.
-- Merge na `main`, publicação, domínio (`pizzabronz.com`, `pizzabronz.vercel.app`), configuração da Vercel.
+- Merge na `main`, publicação, domínio (`pizzabronz.brztt.com`, `pizzabronz.com`, `pizzabronz.vercel.app`), configuração da Vercel.
 
 ## Texto e dados
 
@@ -109,4 +113,4 @@ A sessão da nuvem não lê nada disto. Se a tarefa depende de algum item, pare 
 
 ## Compartilhar e copiar (22/12/2026)
 
-O resumo que se copia termina com "Pizzabronz · pizzabronz.com". O link do site leva a prévia `compartilhar.png` (vai ao ar; etiquetas `og:` no `index.html`). Padrão comum aos sites do Bronza (vault `20 - Dev/Padrões comuns/Sites - compartilhar e copiar`); mudar aqui é mudar lá antes.
+O resumo que se copia termina com "Pizzabronz · pizzabronz.brztt.com". O link do site leva a prévia `compartilhar.png` (vai ao ar; etiquetas `og:` no `index.html`). Padrão comum aos sites do Bronza (vault `20 - Dev/Padrões comuns/Sites - compartilhar e copiar`); mudar aqui é mudar lá antes.

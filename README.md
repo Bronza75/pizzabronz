@@ -4,11 +4,11 @@ Calculadora de massa de pizza napoletana: receita por leva, cronograma de trás 
 
 A fermentação usa uma fórmula própria. As conversões de fermento seco ativo (40% do fresco) e de fermento seco instantâneo (um terço do fresco) também são convenções deste app.
 
-Use online em [pizzabronz.com](https://pizzabronz.com). O app também está em [pizzabronz.vercel.app](https://pizzabronz.vercel.app).
+Use online em [pizzabronz.brztt.com](https://pizzabronz.brztt.com) (pizzabronz.com redireciona para lá). O app também está em [pizzabronz.vercel.app](https://pizzabronz.vercel.app).
 
 ## Como rodar
 
-Abra o arquivo `index.html` no navegador. Aberta do computador, a calculadora não precisa de conta, de instalação nem de internet. Em pizzabronz.com ela abre a quem tem acesso no brztt.com (AGENTS.md, "Porta da calculadora").
+Abra o arquivo `index.html` no navegador. Aberta do computador, a calculadora não precisa de conta, de instalação nem de internet. Em pizzabronz.brztt.com ela abre a quem tem acesso no brztt.com (AGENTS.md, "Porta da calculadora").
 
 Para conferir uma mudança sem abrir a tela, rode `node scripts/conferir.cjs` (precisa do Playwright com o Chromium). Ele exige o "Conferência interna OK" da página, o mesmo que a checagem do GitHub confere em todo PR.
 
