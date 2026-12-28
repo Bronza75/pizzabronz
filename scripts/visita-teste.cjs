@@ -32,6 +32,27 @@ test("grava a abertura da página, sem endereço de rede e sem nome", async () =
   assert.ok(!JSON.stringify(l).includes("203.0.113.9"));
 });
 
+test("o endereço novo grava com o nome de sempre, e é o mesmo visitante", async () => {
+  const antigo = await avisa();
+  for (const host of ["pizzabronz.brztt.com", "www.pizzabronz.com"]) {
+    const r = await avisa({ host });
+    assert.equal(r.codigo, 204, host);
+    assert.equal(r.linhas.length, 1, host);
+    assert.equal(r.linhas[0].site, "pizzabronz.com", host);
+    assert.equal(r.linhas[0].visitante, antigo.linhas[0].visitante, host);
+  }
+});
+
+test("os endereços do próprio site não contam como origem", async () => {
+  for (const host of ["pizzabronz.brztt.com", "pizzabronz.com"]) {
+    for (const o of ["pizzabronz.com", "www.pizzabronz.com", "pizzabronz.brztt.com"]) {
+      const r = await avisa({ host, corpo: { c: "/", o } });
+      assert.equal(r.linhas[0].origem, null, `${host} <- ${o}`);
+    }
+  }
+  assert.equal((await avisa({ host: "pizzabronz.brztt.com", corpo: { c: "/", o: "brztt.com" } })).linhas[0].origem, "brztt.com");
+});
+
 test("não grava: outro endereço, robô, desligado, sem segredo, caminho que não é a página", async () => {
   const casos = [
     { host: "pizzabronz.vercel.app" }, { host: "pizzabronz-git-ramo.vercel.app" }, { ua: "curl/8.5.0" },

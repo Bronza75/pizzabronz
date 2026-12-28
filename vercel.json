@@ -1,5 +1,19 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:caminho*",
+      "has": [{ "type": "host", "value": "pizzabronz.com" }],
+      "destination": "https://pizzabronz.brztt.com/:caminho*",
+      "permanent": false
+    },
+    {
+      "source": "/:caminho*",
+      "has": [{ "type": "host", "value": "www.pizzabronz.com" }],
+      "destination": "https://pizzabronz.brztt.com/:caminho*",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

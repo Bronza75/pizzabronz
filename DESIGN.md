@@ -32,7 +32,7 @@ Busque pelo nome no código.
 - Aviso de menos de 1g, palavra por palavra.
 - Arredondar, desligado ao abrir, abaixo dos ingredientes.
 - Tipo de fermento lembrado no aparelho.
-- Imprimir ao lado de "Copiar resumo". O resumo copiado leva as etapas de preparo e termina com "Pizzabronz · pizzabronz.com".
+- Imprimir ao lado de "Copiar resumo". O resumo copiado leva as etapas de preparo e termina com "Pizzabronz · pizzabronz.brztt.com".
 - Claro, Escuro e Automático em Ajustes (`pizzabronz.mode`).
 - Pé com Políticas e o balão vermelho por último no topo, posto pelo `aviso.js` no `data-aviso-lugar`.
 - Um `index.html` só, sem build, que abre por `file://`.
