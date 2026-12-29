@@ -82,7 +82,7 @@ Uma família: **Chivo**, gratuita, do Google Fonts. Reserva: `"Helvetica Neue", 
 
 - O esboço carrega de `https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600;700;800&display=swap`.
 - No produto a letra vai embutida em base64 (um arquivo variável, recorte latino, woff2). Motivo: o app abre por `file://` e não pede nada a terceiro no carregamento.
-- A assinatura "brztt." é em DM Sans 800, também embutida, só com as letras b, r, z, t e o ponto.
+- A assinatura "brztt.com" é em DM Sans 800, com o "com" em itálico 400; as duas vão embutidas, só com as letras usadas.
 - `font-variant-numeric: tabular-nums` na página inteira. A coluna da vírgula depende disso.
 
 | papel | peso | celular | computador | altura de linha | espaço entre letras |
@@ -265,8 +265,8 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 
 ## Assinatura, pé e símbolo
 
-- O que o Pizzabronz divide com brztt.com, caffè sospeso e Que dia? é só a assinatura "brztt.", o pé de políticas e o balão de aviso. Cor, letra e símbolo são dele.
-- **Assinatura:** "brztt." no fim do pé, link para `https://brztt.com`, nome acessível "brztt.com, página inicial". DM Sans 800, 20px, na tinta da página; o ponto é #ff7a1a, um círculo de .17em com margem `0 0 .12em .03em`. Nunca ao lado do nome Pizzabronz nem maior que ele. O laranja nunca é texto.
+- O que o Pizzabronz divide com brztt.com, caffè sospeso e Que dia? é só a assinatura "brztt.com", o pé de políticas e o balão de aviso. Cor, letra e símbolo são dele.
+- **Assinatura:** "brztt.com" no fim do pé, link para `https://brztt.com`, nome acessível "brztt.com, página inicial". DM Sans 800, 20px, na tinta da página; o ponto é #ff7a1a, um círculo de .17em com margem `0 0 .12em .03em`; o "com" vem menor (.59em), em itálico 400, em `--sec` (desenho no DESIGN.md do brztt-site, "Assinatura brztt.com"). Nunca ao lado do nome Pizzabronz nem maior que ele. O laranja nunca é texto.
 - **Pé:** Políticas (Cookies, Termos de uso, Privacidade), "© 2026 Pizzabronz. Todos os direitos reservados.", mínimo de 12px.
 - **Ícone do app** (`favicon.svg`): quatro círculos brancos em quadrado sobre #1f3fae, a receita que abre o app. Só no ícone, nunca ao lado do nome. A imagem de compartilhar (`compartilhar.png`) usa o mesmo azul e a mesma letra.
 
