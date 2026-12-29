@@ -1,6 +1,8 @@
 # TEXTOS.md — Guia de textos do Pizzabronz
 
-Cada coisa do app tem um nome só, igual em toda a página: rótulo, ajuda, aviso, título, o que o leitor de tela anuncia, o resumo de copiar e o relato de erro. Os nomes abaixo foram escolhidos pelo Bronza em 11/12/2026, cartão a cartão.
+As regras comuns a todos os sites do Bronza moram na skill `human-writing-style` (repositório `bronza-skills`), em `references/`: `nucleo-voz.md`, `texto-de-tela.md` e, para número com unidade, `grafia-comum.md`, seção 4. Este guia traz só o que é do Pizzabronz: os nomes, as exceções e os nomes rejeitados.
+
+O nome de cada coisa vale também no que o leitor de tela anuncia, no resumo de copiar e no relato de erro. Os nomes abaixo foram escolhidos pelo Bronza em 11/12/2026, cartão a cartão.
 
 Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no mesmo PR, e o que for rejeitado vai para a lista do fim. O teste `node scripts/conferir-textos.cjs` lê essa lista e reprova a página que usar um nome rejeitado; ele roda na checagem "Conferência" do GitHub.
 
@@ -34,7 +36,7 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Data e etapas da pizza | Quando · Cronograma | "Quando" é o trecho abaixo da receita ("Misture ... para assar ...") e, no Cronograma, a data e a hora da primeira pizza ("Data da 1ª pizza", "Hora da 1ª pizza"). Depois vêm as três opções No dia · De véspera · Longa (a sugerida leva "indicada", em texto, sem selo) e uma lista de etapas só. A lista da opção que ainda não está em uso se chama "Etapas desta opção". |
 | Geladeira marcada na hora marcada | Horas de geladeira | Tanto faz · Sem geladeira · 24h · 48h · 72h. Ao lado, "Temperatura ambiente". A opção que não serve diz "Você marcou sem geladeira." ou "Não é a geladeira que você marcou." |
 | Plano escolhido na hora marcada | Em uso | Botão "Esta receita está em uso"; aviso "Em uso: Longa, começando ...". |
-| Receitas prontas | Em casa (4 pizzas) · Bronza padrão · Napoletana · Clássica | Cada uma com uma linha de descrição abaixo dos números. Os números dizem de quê: "63% de água", "8h no total", "sal 50g/L". |
+| Receitas prontas | Em casa (4 pizzas) · Bronza padrão · Napoletana · Clássica | Cada uma com uma linha de descrição abaixo dos números. Os números dizem de quê: "63% de água", "8h no total", "sal 50 g/L". |
 | Receita calculada | Farinha · Água · Sal · Gordura (azeite) · Fermento fresco, Fermento seco ativo ou Fermento instantâneo | O cartão mostra os pesos nessa ordem, com o nome completo do fermento selecionado. |
 | Pesos redondos para a balança | Arredondar | Botão de liga e desliga abaixo dos ingredientes, começa desligado. Ligado, o resumo e a impressão dizem "Pesos arredondados: hidratação real de X%" (e "bolas de Yg" quando o peso muda). Decidido em 12/12/2026. |
 | Folha para imprimir | Imprimir | Botão ao lado de "Copiar resumo"; a impressão sai só a receita, numa página. |
@@ -56,14 +58,14 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Campo fora da faixa | A receita ainda é a de ... | No lugar do título da receita: os pesos continuam os do último valor bom. Embaixo do campo, o aviso do que informar. |
 | Copiar o resumo | Copiar resumo · Copiado | "Copiado" por dois segundos, no mesmo botão. |
 | Apagar receita guardada | Excluir · Cancelar | Janela própria: "Excluir a massa “Nome”?" e "Não dá para desfazer." |
-| Conta da água | Conta: 3 × ... | Abaixo de 4°C, o aviso entra no lugar do número e a temperatura calculada fica só na linha da conta. |
+| Conta da água | Conta: 3 × ... | Abaixo de 4 °C, o aviso entra no lugar do número e a temperatura calculada fica só na linha da conta. |
 
 ## Como escrever
 
-- **Avisos em uma frase só.** O que falta ou está fora, dois-pontos, o que fazer: "Falta um dado: preencha ...". Avisos que orientam o preparo (água fria ou quente, "Limite da fórmula", horários que não fecham) mudam só com o sim do Bronza.
+- **Avisos em uma frase só.** Exceção deste site à regra comum de erro, porque o aviso fica embaixo do campo que o causou. O que falta ou está fora, dois-pontos, o que fazer: "Falta um dado: preencha ...". Avisos que orientam o preparo (água fria ou quente, "Limite da fórmula", horários que não fecham) mudam só com o sim do Bronza.
 - **Nada abreviado.** Fica só unidade e sigla: g, ml, h, min, °C, %, W, Q10. Onde não cabe, palavra mais curta, não abreviação.
 - **Horas sem casas decimais.** "2h", "5h30", "45min"; nunca "2,00h" nem "2,0h". Número decimal sempre com vírgula, também dentro dos campos ("42,6").
-- **Unidade colada ao número.** "220g", "22°C", "8h", "30min", "50g/L". A unidade ao lado do campo editável é peça de formulário e fica separada.
+- **Unidade ao lado do campo editável** é peça de formulário e fica separada do número. No texto corrido vale a grafia comum: "220g", "8h", "30min" colados; "22 °C" e "50 g/L" com espaço (Bronza, 29/12/2026), que na página é o espaço que não quebra a linha (`\u00a0`, `&nbsp;`).
 - **Sem "&".** Nome com conector perde o conector: "Aço", "Fórmula".
 - Fora deste guia: a fórmula, os números e o aviso "Conferência interna OK".
 
@@ -103,7 +105,8 @@ Pizza em assadeira ⇒ Assadeira (teglia)
 Temperatura da água \(DDT\)|>Massa final< ⇒ Temperatura da água, Temperatura final da massa
 Complete os dados|Complete os campos|Informe os gramas|Peso inválido|Fora da faixa (usual|comum) ⇒ aviso em uma frase
 \bInst\.|% far\.|% int\.|\bp/ |\bun\. ⇒ por extenso
-\d (g|ml|h|min|°C)\b ⇒ unidade colada ao número [tela]
+\d[ \u00a0](g|kg|ml|h|min)\b(?!/) ⇒ unidade colada ao número [tela]
+(?<!\\u00a)\d(°C|g/L|g/kg) ⇒ espaço entre o número e a unidade ("22 °C", "50 g/L")
  & |&amp; ⇒ nome sem conector [tela]
 Papel quente|Folha fresca, creme|Farinha clara, grafite ⇒ a cor que está na tela
 \d+,\d+h\b ⇒ horas sem casas decimais (2h, 5h30) [tela]

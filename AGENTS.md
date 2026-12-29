@@ -42,7 +42,7 @@ O "Problema ou sugestão" do pé e o "Problema ou sugestão" dos ajustes abrem a
 ## Como conferir uma mudança
 
 1. Rode `node scripts/conferir.cjs`: abre `index.html` sem tela e sai com erro se não aparecer "✓ Conferência interna OK" ou se a página der erro de JavaScript. O texto vem do `selfTest()`, que roda a cada abertura; na tela, o selo fica escondido e só aparece quando a conferência falha.
-2. Se mexeu em texto: siga o `TEXTOS.md` (um nome só para cada coisa, avisos em uma frase, nada abreviado, unidade colada ao número) e rode `node scripts/conferir-textos.cjs`, que reprova nome rejeitado pelo guia. Nome novo ou trocado entra no `TEXTOS.md` no mesmo PR.
+2. Se mexeu em texto: siga o `TEXTOS.md` (um nome só para cada coisa, avisos em uma frase, nada abreviado) e rode `node scripts/conferir-textos.cjs`, que reprova nome rejeitado pelo guia. Nome novo ou trocado entra no `TEXTOS.md` no mesmo PR.
 3. Confira a tela em 320, 390 e 1440 px de largura.
 4. O `selfTest()` confere também os casos abaixo, calculados pelo próprio código (07/12/2026, reconferidos em 10/12/2026), não por fonte externa: servem para pegar mudança sem querer na fórmula ou nos ingredientes. Caso que falha é sinal para parar e perguntar ao Bronza, nunca para ajustar o valor esperado.
 
@@ -85,6 +85,7 @@ O `robots.txt` barra os robôs de treino de IA (GPTBot, ClaudeBot, Google-Extend
 
 ## Texto e dados
 
+- **Texto de tela** (botão, rótulo, título, aviso, erro, ajuda, e-mail do site): antes de escrever ou mudar, carregue a skill `bronza:human-writing-style`, leia `nucleo-voz.md` e `texto-de-tela.md` e depois o guia deste site, `TEXTOS.md`. No relato, diga que regra decidiu a redação.
 - Português do Brasil, em todo texto do app, do código comentado, dos commits e dos PRs.
 - Números como o app mostra: vírgula decimal, gramas, ml e °C.
 - O repositório é público: nada de chave `service_role` ou `secret`, token, e-mail pessoal, receita privada ou dado de usuário.
