@@ -60,6 +60,16 @@ Mudança de texto respeita este guia. Nome novo, ou troca de nome, entra aqui no
 | Apagar receita guardada | Excluir · Cancelar | Janela própria: "Excluir a massa “Nome”?" e "Não dá para desfazer." |
 | Conta da água | Conta: 3 × ... | Abaixo de 4 °C, o aviso entra no lugar do número e a temperatura calculada fica só na linha da conta. |
 
+## Entrada
+
+Textos de `entrar.html`, iguais aos dos outros sites fechados; mudança começa no padrão comum (vault, "Sites - entrada por e-mail com código").
+
+- Títulos: Entrar · Digite o código · Pausa de segurança.
+- Botões: Receber código · Enviar de novo · Usar outro e-mail.
+- Um lugar só, debaixo do campo, para a dica, o aviso e o erro.
+- A tela não diz se o e-mail foi convidado: "O código só vai para e-mail convidado."
+- A receita do painel é um exemplo e leva a palavra "exemplo".
+
 ## Como escrever
 
 - **Avisos em uma frase só.** Exceção deste site à regra comum de erro, porque o aviso fica embaixo do campo que o causou. O que falta ou está fora, dois-pontos, o que fazer: "Falta um dado: preencha ...". Avisos que orientam o preparo (água fria ou quente, "Limite da fórmula", horários que não fecham) mudam só com o sim do Bronza.

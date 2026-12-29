@@ -263,6 +263,10 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 - **Termos e Privacidade:** barra e pé desta direção, texto em 16px com até 68 caracteres por linha.
 - **Janela do aviso de problema:** é comum aos sites e não muda aqui.
 
+## Entrada (`entrar.html`)
+
+Campo azul com a marca e uma receita de exemplo, na mesma lista de pesar: 384 px à esquerda no computador; no alto no celular, com três linhas, e só a marca em tela de até 640 px de altura. Ao lado, coluna de 400 px sobre `--superficie`, com um campo por vez. O código tem seis quadradinhos de 60 px de altura, em 3 + 3, com um campo só por cima. Políticas, © e assinatura no fim da tela.
+
 ## Assinatura, pé e símbolo
 
 - O que o Pizzabronz divide com brztt.com, caffè sospeso e Que dia? é só a assinatura "brztt.com", o pé de políticas e o balão de aviso. Cor, letra e símbolo são dele.

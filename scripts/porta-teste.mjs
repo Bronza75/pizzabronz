@@ -39,6 +39,11 @@ test('a chave do Claude abre; outra, não', () => {
   assert.equal(ve('', { chave: env.CLAUDE_CHAVE }).acao, 'passa')
   assert.equal(ve('', { chave: 'd'.repeat(40) }).acao, 'pede')
 })
+test('quem entrou com o código do e-mail renova o acesso por aqui, sem ir ao brztt.com', () => {
+  assert.equal(ve('', { cookie: 'pizzabronz_convidado=algo' }).acao, 'volta')
+  assert.equal(ve('', { cookie: 'pizzabronz_convidado=' }).acao, 'pede')
+  assert.equal(ve('', { cookie: `pizzabronz_convidado=algo; pizzabronz_acesso=${assina('acesso', s + 60)}` }).acao, 'passa')
+})
 test('a resposta: ida ao brztt.com e só a página da calculadora na porta', () => {
   process.env.PIZZABRONZ_PASSE = S
   const r = middleware(new Request('https://pizzabronz.com/'))
