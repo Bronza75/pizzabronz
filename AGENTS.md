@@ -4,6 +4,8 @@ Calculadora de massa de pizza com área pessoal no Supabase Bronzatto (`xyswgrkn
 
 Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o repositório. O que mora no computador do Bronza está listado no fim.
 
+**Texto de tela** (botão, rótulo, título, aviso, erro, ajuda, e-mail do site): antes de escrever ou mudar, carregue a skill `bronza:human-writing-style`, leia `nucleo-voz.md` e `texto-de-tela.md` e depois o guia deste site, `TEXTOS.md`. No relato, diga que regra decidiu a redação.
+
 ## O que há aqui
 
 O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `compartilhar.png`, `supabase-config.js`, `vercel.json`, `robots.txt`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, as do aviso de problema, `aviso.js`, `vendor/print-tela.js`, `api/aviso.mjs` e `api/_aviso-lib.mjs`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
@@ -85,7 +87,6 @@ O `robots.txt` barra os robôs de treino de IA (GPTBot, ClaudeBot, Google-Extend
 
 ## Texto e dados
 
-- **Texto de tela** (botão, rótulo, título, aviso, erro, ajuda, e-mail do site): antes de escrever ou mudar, carregue a skill `bronza:human-writing-style`, leia `nucleo-voz.md` e `texto-de-tela.md` e depois o guia deste site, `TEXTOS.md`. No relato, diga que regra decidiu a redação.
 - Português do Brasil, em todo texto do app, do código comentado, dos commits e dos PRs.
 - Números como o app mostra: vírgula decimal, gramas, ml e °C.
 - O repositório é público: nada de chave `service_role` ou `secret`, token, e-mail pessoal, receita privada ou dado de usuário.
