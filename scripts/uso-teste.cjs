@@ -62,7 +62,7 @@ for (const [nome, viewport] of [["celular", CELULAR], ["computador", COMPUTADOR]
     const quando = await texto(aba, ".quando");
     assert.doesNotMatch(quando, /Misture/);
     assert.doesNotMatch(quando, /\d{2}\/\d{2}/);
-    assert.match(quando, /Tempo total de 8h, sem geladeira, ambiente a 22°C\./);
+    assert.match(quando, /Tempo total de 8h, sem geladeira, ambiente a 22\s°C\./);
     await aba.context().close();
   });
 }
@@ -177,7 +177,7 @@ test("Usar esta receita oferece Desfazer, que devolve o tempo que estava na rece
   await marcarDia(aba, "2026-12-26", "13:00");
   await aba.locator("[data-hm='usar']").click();
   assert.equal(await aba.locator("#total").inputValue(), "25");
-  assert.match(await texto(aba, "#desfazer"), /Receita ajustada: 25h, 20h na geladeira, 22°C\.\s*Desfazer/);
+  assert.match(await texto(aba, "#desfazer"), /Receita ajustada: 25h, 20h na geladeira, 22\s°C\.\s*Desfazer/);
   await aba.locator("#desfazer button").click();
   assert.equal(await aba.locator("#total").inputValue(), "8");
   await aba.locator("#proximo-passo button").click();

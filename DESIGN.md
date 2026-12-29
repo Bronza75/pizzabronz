@@ -127,7 +127,7 @@ Uma família: **Chivo**, gratuita, do Google Fonts. Reserva: `"Helvetica Neue", 
 ### Receita, celular (medido em 375×812)
 
 1. **Barra**, y 0 a 56, superfície: menu, "Pizzabronz", balão de aviso.
-2. **Campo azul**, y 56 a 232. Linha 1: receita pronta com seta (abre a folha) e copiar. Linha 2: − na ponta esquerda, "4 bolas" no meio, + na ponta direita. Linha 3: "220g cada" e "8h · 22°C", que abrem ajuste ali mesmo e empurram a lista.
+2. **Campo azul**, y 56 a 232. Linha 1: receita pronta com seta (abre a folha) e copiar. Linha 2: − na ponta esquerda, "4 bolas" no meio, + na ponta direita. Linha 3: "220g cada" e "8h · 22 °C", que abrem ajuste ali mesmo e empurram a lista.
 3. **"Receita calculada"**, 48px.
 4. **Cinco linhas** de 60px, y 280 a 581.
 5. **Fecho**, 48px: "Massa: 880g" e Arredondar.
@@ -138,7 +138,7 @@ Uma família: **Chivo**, gratuita, do Google Fonts. Reserva: `"Helvetica Neue", 
 Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, Pronto e atalhos. Só uma coisa fica aberta na tela, seja linha ou ajuste do campo azul. As outras linhas continuam à vista: a tarefa inteira cabe até y 809.
 
 - O − e o + das bolas ficam nas pontas para o + não andar quando o número passa de 9 para 10.
-- "8h · 22°C" não mostra a geladeira, por largura. Ela aparece em "Quando": "Tempo total de 25h, 17h na geladeira, ambiente a 20°C."
+- "8h · 22 °C" não mostra a geladeira, por largura. Ela aparece em "Quando": "Tempo total de 25h, 17h na geladeira, ambiente a 20 °C."
 - Partindo da farinha, o campo azul mostra "528 g de farinha" e "220g cada" sai.
 
 ### Receita, computador (medido em 1280×800)
@@ -228,12 +228,12 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 
 ## Texto
 
-- Vale o `TEXTOS.md`: um nome para cada coisa, unidade colada ("220g"), vírgula decimal, nada abreviado, dia por extenso.
+- Vale o `TEXTOS.md`: um nome para cada coisa, vírgula decimal, nada abreviado, dia por extenso.
 - Nome vetado se confere com `node scripts/conferir-textos.cjs`.
 - Casas: farinha, água e massa sem decimal; sal e gordura com 1; fermento com 2. Porcentagem com 1 no celular. No computador, sal e gordura com 2 e fermento com 3. Arredonde uma vez só, a partir do valor exato: a Napoletana dá 0,87482, que é 0,87g. A precisão escolhida em Ajustes, Balança, continua mandando.
 - Apoio da linha: "63% · 333ml" no celular; "333ml" no computador, onde o 63 já está no campo. Com levas: "915ml/leva". Com integral: "2759g branca e 145g integral".
 - Mudou um valor da receita pronta, o nome vira "Personalizada". Trocar só o tipo de fermento não muda o nome.
-- Valor fora da faixa: "A receita ainda é a de 70% de água.", com as variações "6 bolas", "220g por bola", "42,6g/L de sal", "15,8g/L de gordura", "24h no total, 16h na geladeira", "22°C de temperatura ambiente", "5% integral", "528g de farinha", "2 levas", "180g no peso 2", "4°C na geladeira".
+- Valor fora da faixa: "A receita ainda é a de 70% de água.", com as variações "6 bolas", "220g por bola", "42,6 g/L de sal", "15,8 g/L de gordura", "24h no total, 16h na geladeira", "22 °C de temperatura ambiente", "5% integral", "528g de farinha", "2 levas", "180g no peso 2", "4 °C na geladeira".
 - Outros textos da direção: "Integral 0%" e "g de farinha". Texto novo entra no `TEXTOS.md` no mesmo PR.
 
 ## Acesso
@@ -290,7 +290,7 @@ Registro das regras antigas, para ninguém trazê-las de volta.
 ## Duas regras que o Bronza liberou em 24/12/2026
 
 - **"Ferramentas" está sempre no menu** (gaveta e alto do computador), na versão enxuta e na completa. A chave "Versão completa" continua valendo para os cartões da receita. Antes, desde 16/12/2026, Ferramentas só aparecia com a chave ligada.
-- **Água abaixo de 4°C:** o número não sai em destaque. No lugar dele entra o aviso que já existe ("Água abaixo de 4°C: troque parte dela por gelo triturado e confira com termômetro antes de misturar."), e a temperatura calculada desce para a linha da conta. Antes, o destaque mostrava valores como "−4,0°C". Por ser o destaque, o aviso vai em 16px, peso 600, na cor de erro, com o triângulo de 20px.
+- **Água abaixo de 4 °C:** o número não sai em destaque. No lugar dele entra o aviso que já existe ("Água abaixo de 4 °C: troque parte dela por gelo triturado e confira com termômetro antes de misturar."), e a temperatura calculada desce para a linha da conta. Antes, o destaque mostrava valores como "−4,0 °C". Por ser o destaque, o aviso vai em 16px, peso 600, na cor de erro, com o triângulo de 20px.
 
 ## Antes de entrar no código
 

@@ -946,8 +946,8 @@ dialog::backdrop { background: var(--veu); }
 <details id="detalhes-receita"><summary><span class="nome-linha" id="t-tabela">Tabela completa, por leva e detalhes</span><svg class="i i20" aria-hidden="true"><use href="#i-seta"/></svg></summary><div class="corpo" id="tabela-corpo"></div></details>
 <details id="sec-gel" hidden><summary><span class="nome-linha">Temperatura real da geladeira<small>Modelo nosso (Q10). A regra padrão conta cada hora de geladeira como 10% de uma hora em ambiente.</small></span><svg class="i i20" aria-hidden="true"><use href="#i-seta"/></svg></summary><div class="corpo"><div id="gel-corpo"></div>
 <ul class="notas">
-          <li>O fator é a razão entre a velocidade do fermento na geladeira e no ambiente, com Q10 de 4,5 abaixo de 15°C, 4,2 de 15 a 27°C e 2,5 de 27 a 32°C — curva do <a href="https://doughminator.com/en/guide/how-doughminator-calculates/" target="_blank" rel="noopener">Doughminator</a>, calibrada na tabela de TXCraig1 e conferida com a tabela AVPN 2022.</li>
-          <li>O <a href="https://pizzalovers.se/en/calculator/" target="_blank" rel="noopener">PizzaLovers</a> converte cada fase em horas equivalentes a 25°C e valida o modelo contra os dados Craig e AVPN com margem de 40%.</li>
+          <li>O fator é a razão entre a velocidade do fermento na geladeira e no ambiente, com Q10 de 4,5 abaixo de 15&nbsp;°C, 4,2 de 15 a 27&nbsp;°C e 2,5 de 27 a 32&nbsp;°C — curva do <a href="https://doughminator.com/en/guide/how-doughminator-calculates/" target="_blank" rel="noopener">Doughminator</a>, calibrada na tabela de TXCraig1 e conferida com a tabela AVPN 2022.</li>
+          <li>O <a href="https://pizzalovers.se/en/calculator/" target="_blank" rel="noopener">PizzaLovers</a> converte cada fase em horas equivalentes a 25&nbsp;°C e valida o modelo contra os dados Craig e AVPN com margem de 40%.</li>
           <li>Só a equivalência da geladeira muda. O resto da fórmula é o mesmo. Com a opção desligada, tudo volta aos 10%.</li>
         </ul></div></details>
 <details id="sec-equivalencia" class="so-completa"><summary><span class="nome-linha">Equivalência de fermento<small>Conversão direta entre biológico fresco, seco ativo (40%) e seco instantâneo (1/3).</small></span><svg class="i i20" aria-hidden="true"><use href="#i-seta"/></svg></summary>
@@ -1054,7 +1054,7 @@ dialog::backdrop { background: var(--veu); }
   </div>
   <span class="hint msg" id="hint-tFarinha" role="alert"></span>
 </div>
-<div class="field campo"><label class="field-label" for="tipo-mistura">Como mistura</label><select class="data" id="tipo-mistura"><option value="batedeira">Batedeira (12°C)</option><option value="mao">À mão (2°C)</option><option value="outro">Outro atrito</option></select></div>
+<div class="field campo"><label class="field-label" for="tipo-mistura">Como mistura</label><select class="data" id="tipo-mistura"><option value="batedeira">Batedeira (12&nbsp;°C)</option><option value="mao">À mão (2&nbsp;°C)</option><option value="outro">Outro atrito</option></select></div>
 <div class="field campo" id="campo-atrito">
   <label class="field-label" for="atrito">Atrito</label>
   <div class="passo stepper" data-step-for="atrito">
@@ -1066,7 +1066,7 @@ dialog::backdrop { background: var(--veu); }
 </div>
 </div>
 <div id="out-agua" aria-live="polite"></div>
-<ul class="notas"><li>Conta: <code>água = 3 × temperatura final da massa − ambiente − farinha − atrito</code>. Atrito de 12°C (batedeira) e 2°C (à mão) são referências que variam com o equipamento.</li></ul>
+<ul class="notas"><li>Conta: <code>água = 3 × temperatura final da massa − ambiente − farinha − atrito</code>. Atrito de 12&nbsp;°C (batedeira) e 2&nbsp;°C (à mão) são referências que variam com o equipamento.</li></ul>
 </div></details>
 <details id="sec-mix"><summary><span class="nome-linha">Misturador de farinhas (força W)<small>Combine farinhas diferentes e calcule o W da mistura e as porcentagens.</small></span><span class="peso" id="mix-peso"></span><svg class="i i20" aria-hidden="true"><use href="#i-seta"/></svg></summary>
 <div class="corpo"><div id="mix-rows"></div>
@@ -1510,7 +1510,7 @@ const PRESETS = {
   padrao: {
     titulo: "Clássica",
     desc: "Uma bola só, para testar: um dia inteiro fora da geladeira.",
-    meta: "1 × 200g · 65% de água · sal 50g/L · 24h no total",
+    meta: "1 × 200g · 65% de água · sal 50\u00a0g/L · 24h no total",
     modo: "direto", tamanho: "panetti",
     n: "1", peso: "200", idro: "65", sal: "50", gord: "0", temp: "20",
     total: "24", frigo: "0", integral: "0", farinhaInv: "120", fermentoInv: "0.3",
@@ -1700,7 +1700,7 @@ function selfTest() {
         state.temp = String(tClamped).replace(".", ",");
         if ($("temp")) $("temp").value = state.temp;
         touched.add("temp");
-        autoTempMsg = "Local: " + fmt(tRaw, 1) + "°C (aplicado " + fmt(tClamped, 1) + "°C)";
+        autoTempMsg = "Local: " + fmt(tRaw, 1) + "\u00a0°C (aplicado " + fmt(tClamped, 1) + "\u00a0°C)";
         render();
       } catch (e) {
         autoTempMsg = "Sem conexão para buscar a temperatura agora.";
@@ -1887,6 +1887,9 @@ function selfTest() {
     if (base === "agua") return unid === "pct" ? gl / 10 : gl;
     return unid === "pct" ? (gl * i) / 1000 : (gl * i) / 100;
   }
+
+  // Unidade escrita depois do número: a composta leva espaço ("50 g/L"), a porcentagem não.
+  const comEspaco = (unidade) => (unidade.startsWith("%") ? "" : "\u00a0") + unidade;
 
   function sgMeta(id, base, unid, idro) {
     const i = (!isNaN(idro) && idro > 0) ? idro : 63;
@@ -2172,11 +2175,11 @@ function selfTest() {
     if (!inRange(nI, 50, 100)) fe.idro = "Informe um valor de 50 a 100.";
     if (!inRange(nS, 0, 70)) {
       const ms = sgMeta("sal", state.sgBase, state.sgUnid, nI);
-      fe.sal = "Informe de 0 a " + fmt(ms.max, ms.unit.indexOf("%") >= 0 ? 2 : 1) + ms.unit + ".";
+      fe.sal = "Informe de 0 a " + fmt(ms.max, ms.unit.indexOf("%") >= 0 ? 2 : 1) + comEspaco(ms.unit) + ".";
     }
     if (!inRange(nG, 0, 150)) {
       const mg = sgMeta("gord", state.sgBase, state.sgUnid, nI);
-      fe.gord = "Informe de 0 a " + fmt(mg.max, mg.unit.indexOf("%") >= 0 ? 2 : 1) + mg.unit + ".";
+      fe.gord = "Informe de 0 a " + fmt(mg.max, mg.unit.indexOf("%") >= 0 ? 2 : 1) + comEspaco(mg.unit) + ".";
     }
     if (!inRange(nT, 15, 35)) fe.temp = "Informe um valor de 15 a 35.";
     if (!levasOk) fe.levas = "Informe um inteiro de 1 a 20.";
@@ -2217,18 +2220,18 @@ function selfTest() {
     if (!inRange(nDepois, 0, 48)) fe.depois = "Informe de 0 a 48h.";
 
     const nDdt = parseNum(state.ddt), nTF = parseNum(state.tFarinha), nAt = parseNum(state.atrito);
-    if (!inRange(nDdt, 10, 40)) fe.ddt = "Informe de 10 a 40°C.";
-    if (!inRange(nTF, -5, 45)) fe.tFarinha = "Informe de −5 a 45°C.";
-    if (!inRange(nAt, 0, 30)) fe.atrito = "Informe de 0 a 30°C.";
+    if (!inRange(nDdt, 10, 40)) fe.ddt = "Informe de 10 a 40\u00a0°C.";
+    if (!inRange(nTF, -5, 45)) fe.tFarinha = "Informe de −5 a 45\u00a0°C.";
+    if (!inRange(nAt, 0, 30)) fe.atrito = "Informe de 0 a 30\u00a0°C.";
 
     if (state.gelReal) {
-      if (!inRange(nTg, 0, 12)) fe.tGel = "Informe de 0 a 12°C.";
+      if (!inRange(nTg, 0, 12)) fe.tGel = "Informe de 0 a 12\u00a0°C.";
       else if (!isNaN(nT) && nTg >= nT) fe.tGel = "Mais fria que o ambiente.";
     }
 
     const ok = (chaves) => chaves.every((k) => fe[k] === undefined);
     const fGel = state.gelReal && !fe.tGel && !fe.temp ? fatorGeladeira(nTg, nT) : null;
-    const textoGel = fGel !== null ? "geladeira real a " + fmt(nTg, 1) + "°C" : "geladeira conta 10% do tempo";
+    const textoGel = fGel !== null ? "geladeira real a " + fmt(nTg, 1) + "\u00a0°C" : "geladeira conta 10% do tempo";
 
     const multSobra = state.sobra2 ? 1.02 : 1;
     let direto = null;
@@ -2506,7 +2509,7 @@ function selfTest() {
       h += emUso ? "<button type='button' class='btn cheio' data-hm='usar' disabled>Esta receita está em uso</button>" : "<button type='button' class='btn cheio' data-hm='usar'>Usar esta receita</button>";
       if (hm.aplicado) h += "<p class='nota' role='status'>" + esc(hm.aplicado) + "</p>";
       h += "<div class='hm-kpis'><div class='res-linha'><span>" + esc(r.nomeTipo) + "</span><b>" + esc(gramas(o.fermento)) + "</b></div>" +
-        "<button type='button' class='res-linha' data-hm='temp'><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura ambiente (" + (telaLarga.matches ? "clique" : "toque") + " para mudar)") + "</span><b>" + esc(fmtN(o.temp)) + "°C</b></button></div>";
+        "<button type='button' class='res-linha' data-hm='temp'><span>" + (o.fonteTemp === "previsão" ? "Temperatura prevista" : "Temperatura ambiente (" + (telaLarga.matches ? "clique" : "toque") + " para mudar)") + "</span><b>" + esc(fmtN(o.temp)) + "\u00a0°C</b></button></div>";
       const fGel = state.gelReal && !r.fe.tGel ? fatorGeladeira(r.nTg, o.temp) : null;
       const plano = planejar(o.total, o.geladeira, r.nDepois, d.pizza, fGel);
       // Mesmo tempo total e mesma geladeira da receita: as etapas são as da receita, que vêm logo abaixo.
@@ -2553,7 +2556,7 @@ function selfTest() {
     mexeuNestaVisita = true;
     syncForm();
     render();
-    hm.aplicado = "Receita ajustada: " + hmHorasTxt(o.total) + (o.op.gel ? ", " + hmHorasTxt(o.geladeira) + " na geladeira" : ", sem geladeira") + ", " + fmtN(o.temp) + "°C.";
+    hm.aplicado = "Receita ajustada: " + hmHorasTxt(o.total) + (o.op.gel ? ", " + hmHorasTxt(o.geladeira) + " na geladeira" : ", sem geladeira") + ", " + fmtN(o.temp) + "\u00a0°C.";
     vista = "receita";
     selecionarArea("receita");
     render();
@@ -2687,7 +2690,7 @@ function selfTest() {
       ms: p.mix,
       time: fmtMoment(p.mix),
       action: "Misture",
-      como: (aguaDaEtapa !== null ? "Use a água a " + fmt(aguaDaEtapa, 0) + "°C." : "Use a água na temperatura calculada.") + " Na batedeira, velocidade baixa: uns 6min, pausa de 15min e mais 10 segundos. Depois, 2 dobras, uma a cada 30min.",
+      como: (aguaDaEtapa !== null ? "Use a água a " + fmt(aguaDaEtapa, 0) + "\u00a0°C." : "Use a água na temperatura calculada.") + " Na batedeira, velocidade baixa: uns 6min, pausa de 15min e mais 10 segundos. Depois, 2 dobras, uma a cada 30min.",
       note: nF > 0
         ? (p.rpre < 0.02 ? "Vai para a geladeira logo depois de misturar" : "Ambiente por " + fmtHoras(p.rpre) + " antes da geladeira")
         : "Ambiente por " + fmtHoras(p.rpre) + " até a divisão",
@@ -2885,14 +2888,14 @@ function selfTest() {
     integral: () => vg(state.integral) + "% integral",
     total: () => fmtHoras(parseNum(state.total)) + " no total",
     frigo: () => fmtHoras(parseNum(state.total)) + " no total, " + fmtHoras(parseNum(state.frigo)) + " na geladeira",
-    temp: () => fmtN(parseNum(state.temp)) + "°C de temperatura ambiente",
-    tGel: () => vg(state.tGel) + "°C na geladeira",
+    temp: () => fmtN(parseNum(state.temp)) + "\u00a0°C de temperatura ambiente",
+    tGel: () => vg(state.tGel) + "\u00a0°C na geladeira",
     levas: () => state.levas + (state.levas === "1" ? " leva" : " levas"),
   };
   function medidaSg(id) {
     const i = parseNum(state.idro), m = sgMeta(id, state.sgBase, state.sgUnid, i);
     const v = Number(glParaSg(parseNum(state[id]), state.sgBase, state.sgUnid, i).toFixed(m.dec));
-    return vg(v) + (m.unit === "% água" ? "% da água" : m.unit);
+    return vg(v) + (m.unit === "% água" ? "% da água" : comEspaco(m.unit));
   }
   function avisoDaReceita() {
     const chaves = Object.keys(ruins).filter((k) => QUAL[k]);
@@ -2952,22 +2955,22 @@ function selfTest() {
       fermentoInv: "Quantidade de " + r.nomeTipo.toLowerCase() + " já colocada (0,01 a 5000g).",
       decorridas: "Horas em ambiente que já se passaram desde a mistura (0 a 96h).",
       idro: "Porcentagem de água sobre a farinha (50 a 100%).",
-      temp: "Temperatura ambiente média da fermentação (15 a 35°C).",
+      temp: "Temperatura ambiente média da fermentação (15 a 35\u00a0°C).",
       total: !inverso ? "Tempo total da mistura até assar (3 a 96h)." : "Se você já tem um relógio definido, informe o total para comparar com a fórmula.",
       frigo: !inverso ? "Horas em geladeira dentro do total (0 até total menos 1h)." : "Horas previstas de geladeira dentro do ciclo.",
       levas: "Divide os pesos por leva se fizer mais de uma mistura (1 a 20).",
-      sal: "Faixa aceita: 0 a " + fmt(mSal.max, mSal.unit.indexOf("%") >= 0 ? 2 : 1) + mSal.unit + " (base " + (st.sgBase === "agua" ? "água" : "farinha") + ").",
-      gord: "Gordura (azeite ou outra): 0 a " + fmt(mGord.max, mGord.unit.indexOf("%") >= 0 ? 2 : 1) + mGord.unit + " (0 = sem gordura).",
+      sal: "Faixa aceita: 0 a " + fmt(mSal.max, mSal.unit.indexOf("%") >= 0 ? 2 : 1) + comEspaco(mSal.unit) + " (base " + (st.sgBase === "agua" ? "água" : "farinha") + ").",
+      gord: "Gordura (azeite ou outra): 0 a " + fmt(mGord.max, mGord.unit.indexOf("%") >= 0 ? 2 : 1) + comEspaco(mGord.unit) + " (0 = sem gordura).",
       integral: "Percentual da farinha total que será substituído por farinha integral (0 a 100%).",
       "campo-tipo": "Fresco (100%), Seco ativo (40% do fresco) ou Instantâneo (1/3 do fresco). " + PACOTINHO,
-      tGel: "Temperatura interna da geladeira (0 a 12°C; padrão 4°C).",
+      tGel: "Temperatura interna da geladeira (0 a 12\u00a0°C; padrão 4\u00a0°C).",
       dataPizza: "Data da primeira pizza (usada para calcular o início da mistura).",
       horaPizza: "Horário da primeira pizza no relógio 24h.",
       depois: "Descanso final: horas em ambiente depois de sair da geladeira, até assar (0 a 48h).",
-      ddt: "Temperatura desejada da massa ao fim da mistura (comum: 22 a 25°C; faixa 10 a 40°C).",
-      tFarinha: "Temperatura da farinha antes de misturar (−5 a 45°C).",
-      "tipo-mistura": "Define o ganho de calor (atrito) durante a sova: 12°C batedeira, 2°C à mão.",
-      atrito: "Calor ganho na sova (0 a 30°C). Ajuste medindo sua massa ao fim da mistura.",
+      ddt: "Temperatura desejada da massa ao fim da mistura (comum: 22 a 25\u00a0°C; faixa 10 a 40\u00a0°C).",
+      tFarinha: "Temperatura da farinha antes de misturar (−5 a 45\u00a0°C).",
+      "tipo-mistura": "Define o ganho de calor (atrito) durante a sova: 12\u00a0°C batedeira, 2\u00a0°C à mão.",
+      atrito: "Calor ganho na sova (0 a 30\u00a0°C). Ajuste medindo sua massa ao fim da mistura.",
       "eq-peso": "Acompanha automaticamente o fermento da receita até você ajustar este valor.",
     };
     Object.keys(helpTexts).forEach((k) => {
@@ -2999,7 +3002,7 @@ function selfTest() {
     document.querySelectorAll("[data-pronta]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pronta === st.preset ? "true" : "false"));
     $("campo-n").querySelector(".unit").textContent = st.n === "1" ? "bola" : "bolas";
     $("r-peso").textContent = vg(st.peso) + "g cada" + (st.doisTamanhos ? " · mais " + st.n2 + " de " + vg(st.peso2) + "g" : "");
-    $("r-tempo").textContent = fmtHoras(parseNum(st.total)) + " · " + fmtN(parseNum(st.temp)) + "°C";
+    $("r-tempo").textContent = fmtHoras(parseNum(st.total)) + " · " + fmtN(parseNum(st.temp)) + "\u00a0°C";
     $("b-integral").textContent = "Integral " + fmtN(parseNum(st.integral)) + "%";
     document.querySelectorAll("[data-atalho]").forEach((b) => {
       const k = b.dataset.atalho;
@@ -3019,9 +3022,9 @@ function selfTest() {
         ["Farinha", fmt(base.farinha, 0) + "g" + porLeva(base.farinha)],
         ["Massa total", fmt(massaBase, 0) + "g" + (mult ? porLeva(massaBase) : " sem fermento")],
         ["Hidratação", fmt(r.nI, 1) + "%"],
-        ["Sal", fmt((base.sal / base.farinha) * 100, 2) + "% · " + fmt(r.nS, 1) + "g/L água"],
+        ["Sal", fmt((base.sal / base.farinha) * 100, 2) + "% · " + fmt(r.nS, 1) + "\u00a0g/L água"],
       ];
-      if (base.gordura > 0) itensBase.push(["Gordura (azeite)", fmt((base.gordura / base.farinha) * 100, 2) + "% · " + fmt(r.nG, 1) + "g/L água"]);
+      if (base.gordura > 0) itensBase.push(["Gordura (azeite)", fmt((base.gordura / base.farinha) * 100, 2) + "% · " + fmt(r.nG, 1) + "\u00a0g/L água"]);
       itensBase.push(["Fermento", fmt((r.nFerInv / base.farinha) * 100, 3) + "% · " + r.nomeTipo.replace("Fermento ", "")]);
       $("painel-inverso").innerHTML = specGrid(itensBase);
     }
@@ -3030,14 +3033,14 @@ function selfTest() {
     if (st.gelReal && r.fGel !== null) {
       $("gel-corpo").innerHTML =
         specGrid([
-          ["Fator desta geladeira", "1h a " + fmt(r.nTg, 1) + "°C vale " + fmtHoras(r.fGel) + " a " + fmt(r.nT, 1) + "°C"],
+          ["Fator desta geladeira", "1h a " + fmt(r.nTg, 1) + "\u00a0°C vale " + fmtHoras(r.fGel) + " a " + fmt(r.nT, 1) + "\u00a0°C"],
           ["Fator padrão da fórmula", "0,100 (10%)"],
-          ["Geladeira que daria 10% neste ambiente", fmt(geladeiraEquivalente(0.1, r.nT), 1) + "°C"],
+          ["Geladeira que daria 10% neste ambiente", fmt(geladeiraEquivalente(0.1, r.nT), 1) + "\u00a0°C"],
         ]) +
         "<div style='margin-top:0.85rem'>" +
         tabela(["Geladeira", "Fator de 1h", "24h na geladeira valem"], [2, 4, 6, 8, 10].map((g) => {
           const f = fatorGeladeira(g, r.nT);
-          return [g + "°C", fmt(f, 3), fmtHoras(f * 24) + " a " + fmt(r.nT, 0) + "°C"];
+          return [g + "\u00a0°C", fmt(f, 3), fmtHoras(f * 24) + " a " + fmt(r.nT, 0) + "\u00a0°C"];
         }), 1) +
         "</div>";
     }
@@ -3076,7 +3079,7 @@ function selfTest() {
       if (st.doisTamanhos && st.tamanho === "panetti") notasFecho.push("2 tamanhos (" + st.n + "×" + st.peso + " + " + st.n2 + "×" + st.peso2 + "g)");
       if (st.sobra2) notasFecho.push("+2% de margem");
       if (st.assadeira) notasFecho.push("Assadeira (−25% no ambiente)");
-      if (st.gelReal) notasFecho.push("Geladeira real " + fmt(r.nTg, 1) + "°C");
+      if (st.gelReal) notasFecho.push("Geladeira real " + fmt(r.nTg, 1) + "\u00a0°C");
       $("real").textContent = notasFecho.join(" · ");
       $("real").hidden = !notasFecho.length;
       const pouco = d.fermento > 0 && d.fermento < 1;
@@ -3144,7 +3147,7 @@ function selfTest() {
         if (st.tamanho === "panetti" && mult) itens.push(["Bolas por leva", fmtN(r.nN / r.lev)]);
         itens.push(["Fermento sobre a farinha", fmt(inv.fracao * 100 * r.fator, 3) + "%"]);
         itens.push(["Tempo efetivo detalhado", fmtH(inv.c)]);
-        itens.unshift(["Em ambiente", fmtHoras(inv.ambienteNec) + ", com " + fmtHoras(r.nF) + " de geladeira, a " + fmt(r.nT, 0) + "°C"], ["Tempo total no relógio", fmtHoras(inv.relogio)]);
+        itens.unshift(["Em ambiente", fmtHoras(inv.ambienteNec) + ", com " + fmtHoras(r.nF) + " de geladeira, a " + fmt(r.nT, 0) + "\u00a0°C"], ["Tempo total no relógio", fmtHoras(inv.relogio)]);
         html += specGrid(itens);
 
         if (inv.relogio < 3 || inv.relogio > 96) {
@@ -3167,8 +3170,8 @@ function selfTest() {
       ], 1);
       const lead = real.dif >= 0 ? "O cronograma real passa do ponto da fórmula" : "O cronograma real fica antes do ponto da fórmula";
       const extra = real.equilibrio !== null
-        ? "A " + fmt(real.equilibrio, 1) + "°C de ambiente, o mesmo fermento fecha exatamente o cronograma real."
-        : "Entre 15 e 35°C de ambiente nenhuma temperatura fecha o cronograma real com esse fermento.";
+        ? "A " + fmt(real.equilibrio, 1) + "\u00a0°C de ambiente, o mesmo fermento fecha exatamente o cronograma real."
+        : "Entre 15 e 35\u00a0°C de ambiente nenhuma temperatura fecha o cronograma real com esse fermento.";
       html += "<div class='callout " + (real.dif > 0.25 ? "warn" : "info") + "'><strong>" + esc(lead) + "</strong>O cronograma real tem " + esc(fmtH(Math.abs(real.dif))) + (real.dif >= 0 ? " a mais" : " a menos") + " de tempo efetivo que o ponto calculado pela fórmula para o fermento usado, com " + esc(r.textoGel) + ". " + esc(extra) + "</div>";
       $("out-real").innerHTML = html;
     } else secReal.hidden = true;
@@ -3214,7 +3217,7 @@ function selfTest() {
     const pizzaPassou = Boolean(r.plano && r.plano.ok) && r.plano.pizza < agoraMs() - DOZE_H;
     $("misture").textContent = (planoEscolhido && !pizzaPassou) || st.modo === "inverso" ? $("quando-sub").textContent : "";
     $("misture").hidden = !$("misture").textContent;
-    $("tempo-todo").textContent = isNaN(r.nTot) ? "" : "Tempo total de " + fmtHoras(r.nTot) + (r.nF > 0 ? ", " + fmtHoras(r.nF) + " na geladeira" : ", sem geladeira") + ", ambiente a " + fmt(r.nT, 0) + "°C.";
+    $("tempo-todo").textContent = isNaN(r.nTot) ? "" : "Tempo total de " + fmtHoras(r.nTot) + (r.nF > 0 ? ", " + fmtHoras(r.nF) + " na geladeira" : ", sem geladeira") + ", ambiente a " + fmt(r.nT, 0) + "\u00a0°C.";
     renderVista();
     renderDesfazer();
     if (mixSegue) sincronizarMix();
@@ -3226,15 +3229,15 @@ function selfTest() {
     let aguaSub = "Para a massa terminar a mistura na temperatura certa.";
     if (r.agua !== null) {
       const n = (x, casas) => (casas === undefined ? fmtN(x) : fmt(x, casas)).replace("-", "−");
-      const contaAgua = "Conta: 3 × " + n(r.nDdt) + " − " + n(r.nT) + " − " + n(r.nTF) + " − " + n(r.nAt) + " = " + n(r.agua, 1) + "°C";
-      if (r.agua < 4) aguaSub = "Água abaixo de 4°C: troque parte dela por gelo triturado e confira com termômetro antes de misturar.";
+      const contaAgua = "Conta: 3 × " + n(r.nDdt) + " − " + n(r.nT) + " − " + n(r.nTF) + " − " + n(r.nAt) + " = " + n(r.agua, 1) + "\u00a0°C";
+      if (r.agua < 4) aguaSub = "Água abaixo de 4\u00a0°C: troque parte dela por gelo triturado e confira com termômetro antes de misturar.";
       else {
-        aguaNum = n(r.agua, 1) + "°C";
+        aguaNum = n(r.agua, 1) + "\u00a0°C";
         ag += "<div class='res-linha principal'><span>Temperatura ideal da água</span><b class='peso'>" + esc(aguaNum) + "</b></div>";
       }
       ag += "<p class='nota'>" + esc(contaAgua) + "</p>";
-      if (!inRange(r.nDdt, 22, 25)) ag += "<div class='callout info'><strong>Fora da faixa:</strong> para massa napoletana, a faixa citada é de 22 a 25°C no fim da mistura.</div>";
-      if (r.agua > 38) ag += "<div class='callout warn'><strong>Água acima de 38°C:</strong> prejudica o fermento; baixe a temperatura final da massa ou use farinha mais fria.</div>";
+      if (!inRange(r.nDdt, 22, 25)) ag += "<div class='callout info'><strong>Fora da faixa:</strong> para massa napoletana, a faixa citada é de 22 a 25\u00a0°C no fim da mistura.</div>";
+      if (r.agua > 38) ag += "<div class='callout warn'><strong>Água acima de 38\u00a0°C:</strong> prejudica o fermento; baixe a temperatura final da massa ou use farinha mais fria.</div>";
     } else {
       ag = "<div class='callout info'><strong>Falta um dado:</strong> preencha a temperatura final da massa, a da farinha, o atrito e a temperatura ambiente para calcular a água.</div>";
     }
@@ -3288,7 +3291,7 @@ function selfTest() {
         : "Pizza: massa com " + fmtPeso(d.ing.farinha, "farinha") + "g de farinha";
       const ingr = [];
       ingr.push(["Farinha", fmt(d.ing.farinha, 0) + "g" + (r.nInt > 0 ? " (" + fmt(d.ing.farinha - d.intG, 0) + "g branca e " + fmt(d.intG, 0) + "g integral)" : "")]);
-      ingr.push(["Água", fmt(d.ing.agua, 0) + "ml" + (r.agua !== null ? ", a " + fmt(r.agua, 0) + "°C" : "")]);
+      ingr.push(["Água", fmt(d.ing.agua, 0) + "ml" + (r.agua !== null ? ", a " + fmt(r.agua, 0) + "\u00a0°C" : "")]);
       ingr.push(["Sal", fmtPeso(d.ing.sal, "sal") + "g"]);
       if (d.ing.gordura > 0) ingr.push(["Gordura (azeite)", fmtPeso(d.ing.gordura, "gord") + "g"]);
       ingr.push([r.nomeTipo, fmtPeso(d.fermento, "fermento") + "g"]);
@@ -3305,7 +3308,7 @@ function selfTest() {
           passos.push({ acao: e.action, quando: comData ? fmtMomentPlain(e.ms) : "", nota: e.note, como: e.como });
         });
       }
-      folha = { titulo, sub: "Tempo total de " + fmtHoras(r.nTot) + (r.nF > 0 ? ", " + fmtHoras(r.nF) + " na geladeira" : ", sem geladeira") + ", ambiente a " + fmt(r.nT, 0) + "°C.", ingr, notas, passos };
+      folha = { titulo, sub: "Tempo total de " + fmtHoras(r.nTot) + (r.nF > 0 ? ", " + fmtHoras(r.nF) + " na geladeira" : ", sem geladeira") + ", ambiente a " + fmt(r.nT, 0) + "\u00a0°C.", ingr, notas, passos };
       const linhas = [titulo, folha.sub, "", "Ingredientes"];
       ingr.forEach((i) => linhas.push("- " + i[0] + ": " + i[1]));
       notas.forEach((n) => linhas.push(n));
@@ -3319,10 +3322,10 @@ function selfTest() {
       if (st.tamanho === "panetti") linhas.push("Massa: " + st.n + " bolas de " + st.peso + "g, farinha calculada de " + fmt(r.farinhaInvCalc, 0) + "g" + (mult ? ", " + r.lev + " levas de " + fmt(r.farinhaInvCalc / r.lev, 0) + "g" : "") + ", hidratação de " + fmt(r.nI, 1) + "%");
       else linhas.push("Farinha: " + fmt(r.farinhaInvCalc, 0) + "g no total" + (mult ? ", " + r.lev + " levas de " + fmt(r.farinhaInvCalc / r.lev, 0) + "g" : "") + ", hidratação de " + fmt(r.nI, 1) + "%");
       linhas.push(r.nomeTipo + " usado: " + fmt(r.nFerInv, 2) + "g" + (mult ? " (" + fmt(r.nFerInv / r.lev, 2) + "g por leva)" : ""));
-      linhas.push("Temperatura ambiente: " + fmt(r.nT, 0) + "°C");
+      linhas.push("Temperatura ambiente: " + fmt(r.nT, 0) + "\u00a0°C");
       linhas.push("Pela fórmula: " + fmtHoras(r.inverso.ambienteNec) + " em ambiente com " + fmtHoras(r.nF) + " de geladeira; ainda faltam " + fmtHoras(r.inverso.faltam) + " em ambiente");
       if (r.real) linhas.push("Cronograma real: " + fmtHoras(r.real.ambiente) + " em ambiente e " + fmtHoras(r.nF) + " de geladeira");
-      if (r.agua !== null) linhas.push("Água: a " + fmt(r.agua, 0) + "°C");
+      if (r.agua !== null) linhas.push("Água: a " + fmt(r.agua, 0) + "\u00a0°C");
       resumo = linhas.join("\n");
     }
 
@@ -3343,11 +3346,11 @@ function selfTest() {
       const curTIdx = nearestIdx(temps, r.nT);
       const curHIdx = nearestIdx(horas, r.direto.c);
 
-      $("cap-tabela").textContent = "Gramas de " + r.nomeTipo.toLowerCase() + " para " + fmt(r.direto.ing.farinha, 0) + "g de farinha no total, sem geladeira. Destaque no ponto mais próximo da sua receita (" + fmtHoras(r.direto.c) + " de tempo efetivo · " + fmt(r.nT, 0) + "°C).";
+      $("cap-tabela").textContent = "Gramas de " + r.nomeTipo.toLowerCase() + " para " + fmt(r.direto.ing.farinha, 0) + "g de farinha no total, sem geladeira. Destaque no ponto mais próximo da sua receita (" + fmtHoras(r.direto.c) + " de tempo efetivo · " + fmt(r.nT, 0) + "\u00a0°C).";
 
       let mt = "<div class='scroll scroll-matrix'><table class='matrix-table'><thead><tr><th>Horas</th>";
       temps.forEach((t, ti) => {
-        mt += "<th" + (ti === curTIdx ? " class='col-cur'" : "") + ">" + t + "°C</th>";
+        mt += "<th" + (ti === curTIdx ? " class='col-cur'" : "") + ">" + t + "\u00a0°C</th>";
       });
       mt += "</tr></thead><tbody>";
       horas.forEach((h, hi) => {
@@ -3511,9 +3514,9 @@ function selfTest() {
     { cat: "farinha", termo: "Autólise", def: "Mistura prévia só de farinha e parte (ou toda) a água antes do sal e do fermento para hidratar proteínas e reduzir o tempo de sova." },
     { cat: "farinha", termo: "Farinha Tipo 00 / Tipo 0", def: "Classificação italiana ligada ao teor de cinzas (refino), não à força. Existem farinhas 00 fracas (W 170) e fortes (W 340)." },
     { cat: "fermentacao", termo: "Panetto (plural: panetti)", def: "Termo italiano para cada bola individual de massa já dividida e boleada para uma pizza." },
-    { cat: "fermentacao", termo: "Temperatura final da massa (DDT)", def: "Temperatura alvo ao término da sova (geralmente 22–25°C na napoletana), controlada ajustando a temperatura da água." },
+    { cat: "fermentacao", termo: "Temperatura final da massa (DDT)", def: "Temperatura alvo ao término da sova (geralmente 22–25\u00a0°C na napoletana), controlada ajustando a temperatura da água." },
     { cat: "fermentacao", termo: "Maturação e fermentação", def: "Fermentação é produção de gás e ácidos pelas leveduras; maturação é quebra enzimática de amidos e proteínas que traz leveza e digestibilidade." },
-    { cat: "fermentacao", termo: "Geladeira (regra dos 10% e Q10)", def: "Em 4°C o fermento trabalha em fração mínima da velocidade ambiente. Na fórmula padrão, a geladeira conta 10% do tempo; o modelo Q10 ajusta pela temperatura real." },
+    { cat: "fermentacao", termo: "Geladeira (regra dos 10% e Q10)", def: "Em 4\u00a0°C o fermento trabalha em fração mínima da velocidade ambiente. Na fórmula padrão, a geladeira conta 10% do tempo; o modelo Q10 ajusta pela temperatura real." },
     { cat: "fermentacao", termo: "Fermento fresco, seco ativo e instantâneo", def: "Em peso: seco ativo equivale a 40% do fresco; instantâneo equivale a 1/3 do fresco." },
     { cat: "fermentacao", termo: "Teglia (assadeira)", def: "Pizza assada em forma/assadeira (como pizza al taglio), geralmente com maior hidratação e fermento reduzido pela regra da fórmula." },
   ];

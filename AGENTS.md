@@ -4,6 +4,8 @@ Calculadora de massa de pizza com área pessoal no Supabase Bronzatto (`xyswgrkn
 
 Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o repositório. O que mora no computador do Bronza está listado no fim.
 
+**Texto de tela** (botão, rótulo, título, aviso, erro, ajuda, e-mail do site): antes de escrever ou mudar, carregue a skill `bronza:human-writing-style`, leia `nucleo-voz.md` e `texto-de-tela.md` e depois o guia deste site, `TEXTOS.md`. No relato, diga que regra decidiu a redação.
+
 ## O que há aqui
 
 O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `compartilhar.png`, `supabase-config.js`, `vercel.json`, `robots.txt`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, as do aviso de problema, `aviso.js`, `vendor/print-tela.js`, `api/aviso.mjs` e `api/_aviso-lib.mjs`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
@@ -42,7 +44,7 @@ O "Problema ou sugestão" do pé e o "Problema ou sugestão" dos ajustes abrem a
 ## Como conferir uma mudança
 
 1. Rode `node scripts/conferir.cjs`: abre `index.html` sem tela e sai com erro se não aparecer "✓ Conferência interna OK" ou se a página der erro de JavaScript. O texto vem do `selfTest()`, que roda a cada abertura; na tela, o selo fica escondido e só aparece quando a conferência falha.
-2. Se mexeu em texto: siga o `TEXTOS.md` (um nome só para cada coisa, avisos em uma frase, nada abreviado, unidade colada ao número) e rode `node scripts/conferir-textos.cjs`, que reprova nome rejeitado pelo guia. Nome novo ou trocado entra no `TEXTOS.md` no mesmo PR.
+2. Se mexeu em texto: siga o `TEXTOS.md` (um nome só para cada coisa, avisos em uma frase, nada abreviado) e rode `node scripts/conferir-textos.cjs`, que reprova nome rejeitado pelo guia. Nome novo ou trocado entra no `TEXTOS.md` no mesmo PR.
 3. Confira a tela em 320, 390 e 1440 px de largura.
 4. O `selfTest()` confere também os casos abaixo, calculados pelo próprio código (07/12/2026, reconferidos em 10/12/2026), não por fonte externa: servem para pegar mudança sem querer na fórmula ou nos ingredientes. Caso que falha é sinal para parar e perguntar ao Bronza, nunca para ajustar o valor esperado.
 
