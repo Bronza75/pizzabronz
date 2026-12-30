@@ -6,6 +6,8 @@
 // - link do convite: vale 7 dias e serve uma vez. Abrir a página não o gasta (antivírus de e-mail abre antes da pessoa); o
 //   clique gasta. O resumo não leva segredo, para o painel e o site chegarem ao mesmo: o link tem 32 bytes ao acaso.
 // - código de seis números por e-mail: vale 10 minutos, serve uma vez, cai no sexto palpite. O banco só guarda o resumo.
+//   O mesmo e-mail leva o botão Entrar (Bronza, 29/12/2026): um link calculado do código guardado (`linkDoCodigo`), sem linha
+//   própria no banco. É um código só com duas formas de usar: usada uma, a outra cai junto.
 // A resposta ao pedido de código é a mesma para e-mail convidado ou não, e o trabalho corre depois dela (`depois`), para nem
 // o tempo de resposta dizer quem foi convidado.
 // O registro leva só o evento e o código HTTP: nunca e-mail, código nem link.
@@ -41,6 +43,10 @@ export const resumoLink = (site        , link        ) =>
   createHash('sha256').update(`acesso-link:v1:${site}:${link}`).digest('hex');
 export const resumoCodigo = (site        , email        , codigo        , segredo        ) =>
   createHmac('sha256', segredo).update(`acesso-codigo:v1:${site}:${email}:${codigo}`).digest('hex');
+/** O link do botão Entrar do e-mail do código, com a forma do link do convite. Sai do resumo guardado e do segredo: quem lê o
+ *  banco não o monta, e código novo dá link novo. */
+export const linkDoCodigo = (site, email, resumo, segredo) =>
+  createHmac('sha256', segredo).update(`acesso-codigo-link:v1:${site}:${email}:${resumo}`).digest('base64url');
 
 /** O primeiro nome para a saudação: apelido, nome que a pessoa escreveu, nome do convite. */
 export function comoChamar(linha     )         {
@@ -202,15 +208,16 @@ export function criaEntrada({ site, segredo, rest, envia, emailDoCodigo, depois 
           const ultimo = Date.parse(vivos?.[0]?.criado_em ?? '');
           if (!Number.isNaN(ultimo) && t - ultimo < REENVIO_S * 1000) return;
           const codigo = String(randomInt(0, 1000000)).padStart(6, '0');
+          const resumo = resumoCodigo(site, email, codigo, segredo);
           await rest('POST', 'acesso_site_codigos', {
             query: 'on_conflict=site,email',
             prefer: 'resolution=merge-duplicates,return=minimal',
             corpo: {
-              site, email, resumo: resumoCodigo(site, email, codigo, segredo), tentativas: 0,
+              site, email, resumo, tentativas: 0,
               criado_em: new Date(t).toISOString(), expira_em: new Date(t + CODIGO_S * 1000).toISOString(),
             },
           });
-          await envia({ para: email, ...emailDoCodigo(codigo, comoChamar(linha.acesso_convidados)) });
+          await envia({ para: email, ...emailDoCodigo(codigo, comoChamar(linha.acesso_convidados), linkDoCodigo(site, email, resumo, segredo)) });
           avisa('codigo-enviado');
         } catch (e) {
           avisa('falha-ao-pedir', e);
@@ -219,7 +226,7 @@ export function criaEntrada({ site, segredo, rest, envia, emailDoCodigo, depois 
       return { status: 200, corpo: { ok: true } };
     },
 
-    /** Entra com o código do e-mail ({ email, codigo }) ou com o link do convite ({ link }). No 200 vem o e-mail. */
+    /** Entra com o código do e-mail ({ email, codigo }) ou com o link do convite ou do e-mail do código ({ link }). No 200 vem o e-mail. */
     async entrar({ headers, corpo }        )                    {
       if (!rest || !segredo) return erro(503);
       if (!mesmaOrigem(headers)) return erro(403);
@@ -303,6 +310,21 @@ export function criaEntrada({ site, segredo, rest, envia, emailDoCodigo, depois 
       prefer: 'return=representation',
     });
     const linha = Array.isArray(fora) ? fora[0] : null;
-    return linha && Date.parse(linha.expira_em) > t ? normalizaEmail(linha.email) : null;
+    if (!linha) return gastaLinkDoCodigo(link, t);
+    return Date.parse(linha.expira_em) > t ? normalizaEmail(linha.email) : null;
+  }
+
+  // Acha o código vivo que dá este link e o apaga. Apagar pelo resumo e ler o que saiu: do toque no botão e do código digitado
+  // ao mesmo tempo, só um vale. A tabela tem no máximo uma linha por convidado.
+  async function gastaLinkDoCodigo(link, t) {
+    const linhas = await rest('GET', 'acesso_site_codigos', { query: `select=email,resumo,expira_em&site=eq.${encodeURIComponent(site)}` });
+    const linha = (Array.isArray(linhas) ? linhas : []).find(
+      (l) => Date.parse(l.expira_em) > t && iguais(linkDoCodigo(site, l.email, l.resumo, segredo), link)
+    );
+    if (!linha) return null;
+    const fora = await rest('DELETE', 'acesso_site_codigos', {
+      query: `${daPessoa(linha.email)}&resumo=eq.${linha.resumo}&select=email`, prefer: 'return=representation',
+    });
+    return Array.isArray(fora) && fora[0] ? normalizaEmail(fora[0].email) : null;
   }
 }

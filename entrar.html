@@ -166,6 +166,10 @@ label { display: block; margin: 24px 0 8px; font-size: 15px; font-weight: 700; l
   <div class="lado">
   <main>
     <h1 id="titulo" tabindex="-1">Entrar</h1>
+    <div id="p-link" hidden>
+      <button class="botao" id="com-link" type="button">Entrar</button>
+      <p class="frase" id="f-link" role="status" data-dica=""></p>
+    </div>
     <form id="p-email" novalidate>
       <label for="email">E-mail</label>
       <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="f-email">
@@ -205,7 +209,7 @@ label { display: block; margin: 24px 0 8px; font-size: 15px; font-weight: 700; l
   var SEM_REDE = "Confira a conexão e tente de novo.";
   var RECUSA = "Esse código não confere ou venceu. Confira ou peça outro.";
   var ULTIMA = "Esse código não confere ou venceu. Resta uma tentativa. Confira antes de digitar. Outro erro traz uma pausa de até 15 minutos.";
-  var TITULOS = { email: "Entrar", codigo: "Digite o código", pausa: "Pausa de segurança" };
+  var TITULOS = { link: "Seu convite está pronto.", email: "Entrar", codigo: "Digite o código", pausa: "Pausa de segurança" };
   var $ = function (id) { return document.getElementById(id); };
   var campo = $("codigo"), casas = $("casas"), quadros = casas.querySelectorAll("span");
   var email = "", erros = 0, ocupado = false, reenviaEm = 0, pausaAte = 0, relogio = 0;
@@ -227,7 +231,7 @@ label { display: block; margin: 24px 0 8px; font-size: 15px; font-weight: 700; l
     if (casas.dataset.estado === "erro") campo.setAttribute("aria-invalid", "true"); else campo.removeAttribute("aria-invalid");
   }
   function vai(passo) {
-    ["email", "codigo", "pausa"].forEach(function (p) { $("p-" + p).hidden = p !== passo; });
+    ["link", "email", "codigo", "pausa"].forEach(function (p) { $("p-" + p).hidden = p !== passo; });
     $("titulo").textContent = TITULOS[passo];
     campo.value = ""; erros = 0;
     pinta("livre");
@@ -302,6 +306,22 @@ label { display: block; margin: 24px 0 8px; font-size: 15px; font-weight: 700; l
     if (campo.value.length === DIGITOS) conferir(campo.value);
   }
 
+  // O botão do e-mail do código (/entrar?t=…). Abrir a página não gasta o link, porque programa de e-mail abre sozinho; o toque gasta.
+  function comLink(link) {
+    if (ocupado) return;
+    ocupado = true;
+    $("com-link").disabled = true; $("com-link").textContent = "Entrando…";
+    diz("link");
+    manda("entrar", { link: link }).then(function (r) {
+      if (r.status === 200) { location.assign("/"); return; }
+      ocupado = false;
+      $("com-link").disabled = false; $("com-link").textContent = "Entrar";
+      if (r.status === 429) return pausar(r.pausa);
+      if (r.status === 401 || r.status === 400) { vai("email"); diz("email", "Este link já foi usado ou passou do prazo.", true); return; }
+      diz("link", r.status === 0 ? SEM_REDE : FALHA, true);
+    });
+  }
+
   $("p-email").addEventListener("submit", function (e) {
     e.preventDefault();
     email = $("email").value.trim();
@@ -316,7 +336,13 @@ label { display: block; margin: 24px 0 8px; font-size: 15px; font-weight: 700; l
     var fim = campo.value.length;
     if (campo.selectionStart === campo.selectionEnd && campo.selectionStart !== fim) campo.setSelectionRange(fim, fim);
   });
-  if (new URLSearchParams(location.search).get("erro")) { history.replaceState(null, "", "/entrar"); diz("email", FALHA, true); }
+  var link = new URLSearchParams(location.search).get("t");
+  if (link) {
+    // O link sai do endereço: não fica no histórico nem no que a pessoa copiar da barra.
+    history.replaceState(null, "", "/entrar");
+    $("com-link").addEventListener("click", function () { comLink(link); });
+    vai("link");
+  } else if (new URLSearchParams(location.search).get("erro")) { history.replaceState(null, "", "/entrar"); diz("email", FALHA, true); }
 })();
 </script>
 </body>

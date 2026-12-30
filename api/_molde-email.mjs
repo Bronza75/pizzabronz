@@ -77,10 +77,10 @@ export function moldeDeEmail(marca, m) {
     '<body style="margin:0;background:#f6f7f9">' +
     `<div style="display:none;max-height:0;overflow:hidden">${escapa(m.pre)}</div>` +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f7f9"><tr><td align="center" style="padding:16px 8px">' +
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:440px;background:#ffffff;border:1px solid #e3e7ec;font-family:${marca.letraCorpo || 'Arial,Helvetica,sans-serif'};color:#14181d;font-size:15px;line-height:1.55">` +
+    `<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" style="margin:0 auto;max-width:440px;background:#ffffff;border:1px solid #e3e7ec;font-family:${marca.letraCorpo || 'Arial,Helvetica,sans-serif'};color:#14181d;font-size:15px;line-height:1.55">` +
     `<tr><td align="center" style="padding:16px 12px 12px">${img(logo)}</td></tr>` +
     `<tr><td style="padding:0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="${marca.fundo}" style="background:${marca.fundo};border-radius:14px;padding:${respiro}">${titulo}${desenho}</td></tr></table></td></tr>` +
-    `<tr><td align="left" style="padding:22px 26px 6px">${p(texto(m.ola), ';font-weight:700;font-size:17px')}${p(negrito(m.corpo))}${m.prazo ? p(texto(m.prazo)) : ''}${m.meio || ''}` +
+    `<tr><td align="center" style="padding:22px 26px 6px;text-align:center">${p(texto(m.ola), ';font-weight:700;font-size:17px')}${p(negrito(m.corpo))}${m.prazo ? p(texto(m.prazo)) : ''}${m.meio || ''}` +
     `${entrar}${m.depois ? p(texto(m.depois)) : ''}${codigo}${m.fim || ''}${(m.paragrafos || []).map(x => p(negrito(x))).join('')}` +
     `<div style="border-top:1px solid #e3e7ec;margin-top:24px;padding:12px 0;font-size:12px;color:#66707b;text-align:center">${(m.pe || []).map(l => p((typeof l === 'string' ? [l] : l).map(pedaco).join(''))).join('')}</div>` +
     '</td></tr></table></td></tr></table></body></html>'
