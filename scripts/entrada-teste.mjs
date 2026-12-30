@@ -33,7 +33,10 @@ export function casa(convidados, opcoes = {}) {
         if (!c.sites.has(chave(corpo))) return diz({}, 409)
         c.codigos.set(chave(corpo), corpo); return diz(null)
       }
-      case 'GET acesso_site_codigos': return diz([c.codigos.get(linha())].filter(Boolean))
+      // O código digitado se procura pelo e-mail; o botão do e-mail do código, entre todos os do site.
+      case 'GET acesso_site_codigos': return diz(u.searchParams.has('email') ? [c.codigos.get(linha())].filter(Boolean)
+        : [...c.codigos.values()].filter((l) => l.site === igual('site')))
+      case 'DELETE acesso_site_links': return diz([])
       case 'DELETE acesso_site_codigos': {
         const l = c.codigos.get(linha())
         if (!l || l.resumo !== igual('resumo')) return diz([])
@@ -131,11 +134,23 @@ if (process.argv.includes('--servir')) {
 
   test('o e-mail do código: nome escapado, seis números seguidos e o desenho comum dos sites', async () => {
     const { emailDoCodigo } = await import('../api/_entrada-pizzabronz.mjs')
-    const m = emailDoCodigo('012345', '<b>Ana')
+    const m = emailDoCodigo('012345', '<b>Ana', 'L'.repeat(43))
     assert.match(m.html, /Olá, &lt;b&gt;Ana\./)
     assert.match(m.html.replace(/<[^>]+>/g, ''), /012345/)
     assert.match(m.html, /https:\/\/brztt\.com\/img\/convite\/pizza\.png/)
-    assert.match(m.texto, /^Olá, <b>Ana\.\n\nDigite este código/)
+    assert.match(m.texto, /^Olá, <b>Ana\.\n\nToque para entrar no Pizzabronz:\n\nhttps:\/\/pizzabronz\.brztt\.com\/entrar\?t=L{43}\n/)
+  })
+
+  test('o botão do e-mail do código entra uma vez, e o código cai junto', async () => {
+    const c = nova()
+    await c.chama('pedir', { email: 'convidada@exemplo.test' })
+    const codigo = c.codigo()
+    const link = /entrar\?t=([A-Za-z0-9_-]{43})/.exec(JSON.stringify(c.cartas.at(-1)))[1]
+    const r = await c.chama('entrar', { link })
+    assert.equal(r.status, 200)
+    assert.equal(r.cab['set-cookie'].length, 2)
+    assert.equal((await c.chama('entrar', { link })).status, 401)
+    assert.equal((await c.chama('entrar', { email: 'convidada@exemplo.test', codigo })).status, 401)
   })
 
   test('e-mail sem convite tem a mesma resposta, sem código nem linha gravada', async () => {

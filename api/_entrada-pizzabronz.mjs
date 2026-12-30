@@ -79,15 +79,20 @@ const MARCA = {
 };
 
 /** O código por e-mail: texto do padrão comum e o desenho único dos e-mails (_molde-email.mjs). */
-export function emailDoCodigo(codigo, nome) {
+export function emailDoCodigo(codigo, nome, link) {
+  const url = `https://pizzabronz.brztt.com/entrar?t=${link}`;
   const ola = nome ? `Olá, ${nome}.` : 'Olá.';
-  const corpo = 'Digite este código na tela de entrada do Pizzabronz:';
-  const prazo = 'O código vale por 10 minutos e funciona uma vez.';
+  const corpo = 'Toque para entrar no Pizzabronz:';
+  const depois = 'Ou digite este código na tela de entrada:';
+  const prazo = 'O botão e o código valem por 10 minutos. Use só um deles, uma vez.';
   const pe = ['Ninguém pede este código por telefone ou mensagem.', 'Se não pediu este código, pode ignorar este e-mail.'];
   return {
     assunto: `${codigo} é o seu código do Pizzabronz`,
-    texto: [ola, corpo, codigo, prazo, ...pe].join('\n\n'),
-    html: moldeDeEmail(MARCA, { pre: prazo, sobre: 'Seu código para entrar no', nome: 'Pizzabronz', ola, corpo, codigo, paragrafos: [prazo], pe }),
+    texto: [ola, corpo, url, depois, codigo, prazo.replace('O botão', 'O endereço'), ...pe].join('\n\n'),
+    html: moldeDeEmail(MARCA, {
+      pre: 'Vale por 10 minutos e funciona uma vez.', sobre: 'Seu código para entrar no', nome: 'Pizzabronz', ola, corpo,
+      botao: { texto: 'Entrar', url }, depois, codigo, paragrafos: [prazo], pe,
+    }),
   };
 }
 
