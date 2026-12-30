@@ -27,7 +27,7 @@ Toda tela nova ou mudada segue o [`DESIGN.md`](DESIGN.md): cores, letras, espaç
 
 ## Endereço
 
-O site é `pizzabronz.brztt.com`. `pizzabronz.com` e `www.pizzabronz.com` redirecionam para ele (`redirects` do `vercel.json`, temporário, com o caminho e a consulta preservados); `pizzabronz.vercel.app` e as prévias não redirecionam.
+O site é `pizzabronz.brztt.com`. `pizzabronz.com`, `pizzabronz.com.br` (os dois também com www) e `pizzabronz.vercel.app` redirecionam para ele na configuração de domínios da Vercel (307, com o caminho e a consulta preservados; Bronza, 30/12/2026); o `redirects` do `vercel.json` ficou de reserva. O endereço longo de cada publicação, antiga inclusive, pede login na Vercel (proteção padrão do projeto, 30/12/2026).
 
 ## Registro de visitas
 
