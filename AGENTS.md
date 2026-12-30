@@ -8,7 +8,7 @@ Este arquivo vale para qualquer sessão, inclusive a da nuvem, que só enxerga o
 
 ## O que há aqui
 
-O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, `favicon.svg`, `compartilhar.png`, `supabase-config.js`, `vercel.json`, `robots.txt`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, as do aviso de problema, `aviso.js`, `vendor/print-tela.js`, `api/aviso.mjs` e `api/_aviso-lib.mjs`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
+O app inteiro é o `index.html`: HTML, CSS e JavaScript num arquivo só, sem build nem dependência instalada; abre direto no navegador (`file://`). O que vai ao ar é só ele, a entrada (`entrar.html`, `api/entrada.mjs`, `api/_entrada.mjs` e `api/_entrada-pizzabronz.mjs`), `favicon.svg`, `compartilhar.png`, `supabase-config.js`, `vercel.json`, `robots.txt`, as duas peças do registro de visitas, `visita.js` e `api/visita.js`, as do aviso de problema, `aviso.js`, `vendor/print-tela.js`, `api/aviso.mjs` e `api/_aviso-lib.mjs`, e as páginas `termos.html` e `privacidade.html` (o resto está no `.vercelignore`). A checagem automática do GitHub (`.github/workflows/conferir.yml`) roda em todo PR: abre a página e exige "Conferência interna OK", confere os nomes do `TEXTOS.md` e roda os testes da trava de publicação. PR com ela vermelha não está pronto.
 
 Para achar código, busque pelo nome; os números de linha mudam a cada mudança:
 
@@ -35,7 +35,17 @@ Cada abertura da página avisa `api/visita.js` (pelo `visita.js` da raiz), que g
 
 ## Porta da calculadora (27/12/2026)
 
-`middleware.js` fecha a página da calculadora (`/`, `/index`, `/index.html`) a quem não tem acesso no brztt.com, por decisão do Bronza. Quem chega sem o cookie vai a `brztt.com/api/ferramentas-passe` (`site/api/ferramentas-passe.js` do brztt-site): quem tem convite da calculadora ou a área Pizza volta com um passe de um minuto, que vira o cookie `pizzabronz_acesso`, de 12 horas; quem não tem vê o aviso em `brztt.com/ferramentas`. O segredo `PIZZABRONZ_PASSE` é o mesmo nos dois projetos da Vercel e liga a porta: sem a variável, a página segue aberta; apagá-la e publicar de novo reabre. Termos, privacidade, ícones, prévia e funções ficam livres. O cabeçalho `x-claude-chave` também abre. Este repositório é público: o código da calculadora se lê no GitHub mesmo com a porta fechada. Teste: `node --test scripts/porta-teste.mjs`.
+`middleware.js` fecha a página da calculadora (`/`, `/index`, `/index.html`) a quem não tem acesso no brztt.com, por decisão do Bronza. Quem chega sem o cookie vai a `brztt.com/api/ferramentas-passe` (`site/api/ferramentas-passe.js` do brztt-site): quem tem convite da calculadora ou a área Pizza volta com um passe de um minuto, que vira o cookie `pizzabronz_acesso`, de 12 horas; quem não tem vai à entrada do próprio site, `/entrar` (seção abaixo). O segredo `PIZZABRONZ_PASSE` é o mesmo nos dois projetos da Vercel e liga a porta: sem a variável, a página segue aberta; apagá-la e publicar de novo reabre. Termos, privacidade, ícones, prévia e funções ficam livres. O cabeçalho `x-claude-chave` também abre. Este repositório é público: o código da calculadora se lê no GitHub mesmo com a porta fechada. Teste: `node --test scripts/porta-teste.mjs`.
+
+## Entrada por e-mail com código (29/12/2026)
+
+`entrar.html` é a entrada do site, no padrão comum dos sites fechados (vault, `20 - Dev/Padrões comuns/Sites - entrada por e-mail com código`): a pessoa digita o e-mail do convite, recebe um código de seis números, que vale 10 minutos, e fica dentro por 30 dias.
+
+- **Quem entra** se decide num lugar só, o painel `brztt.com/convidados`: convite da calculadora, área Pizza ou o site inteiro (`podeAbrir`, a mesma regra de `permissaoDe` do brztt-site; mudou lá, muda aqui). O convite sai do painel; não há cadastro aqui.
+- **`api/_entrada.mjs`** é a peça comum, igual ao `lib/entrada.ts` dos outros sites sem os tipos: mudança nela começa lá e se copia para cá. O que é deste site mora em `api/_entrada-pizzabronz.mjs` (regra de quem entra, cookies, e-mail do código); a função é `api/entrada.mjs`.
+- **Dois cookies**: `pizzabronz_acesso`, de 12 horas, é o que o `middleware.js` confere; `pizzabronz_convidado`, de 30 dias, guarda o e-mail assinado e renova o primeiro em `/api/entrada?passo=voltar`, com nova consulta ao cadastro. Acesso tirado no painel cai em até 12 horas, como já era.
+- **Variáveis**: `PIZZABRONZ_PASSE` (assina), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `BREVO_API_KEY` e `BREVO_REMETENTE`, todas já criadas para a porta, as visitas e o aviso. Faltando uma, a tela diz que a entrada está fora do ar.
+- Teste: `node --test scripts/entrada-teste.mjs`. Para ver a tela: `node scripts/entrada-teste.mjs --servir`, que usa banco e correio de mentira e escreve o código no terminal.
 
 ## Problema ou sugestão (21/12/2026)
 

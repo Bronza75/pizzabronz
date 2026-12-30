@@ -26,7 +26,7 @@ jobs:
         run: node scripts/conferir-textos.cjs
       - name: Testes de uso da tela
         run: node --test scripts/uso-teste.cjs
-      - name: Testes do registro de visitas, do aviso de problema e da porta
-        run: node --test scripts/visita-teste.cjs scripts/aviso-teste.mjs scripts/porta-teste.mjs
+      - name: Testes do registro de visitas, do aviso de problema, da porta e da entrada
+        run: node --test scripts/visita-teste.cjs scripts/aviso-teste.mjs scripts/porta-teste.mjs scripts/entrada-teste.mjs
       - name: Testes da trava de publicação
         run: python -X utf8 scripts/publicar.py --testar
