@@ -79,7 +79,7 @@ button, input { font: inherit; }
 
 /* O campo azul: a marca e uma receita de exemplo, como a calculadora a mostra. */
 .painel { background: var(--campo); color: #fff; padding: 20px 16px 24px; }
-.marca { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.marca { font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
 .diz { margin-top: 4px; font-size: 15px; color: var(--campo-sec); }
 .exemplo { margin-top: 20px; }
 .exemplo h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 8px; font-size: 15px; font-weight: 700; line-height: 1.3; }
@@ -87,8 +87,7 @@ button, input { font: inherit; }
 .exemplo dl > div { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--campo-contorno); padding-block: 6px; }
 .exemplo dt { font-size: 15px; }
 .exemplo dd { display: flex; align-items: baseline; font-size: 20px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.exemplo dd span { width: 2.35ch; }
-.exemplo dd small { font-size: .7em; font-weight: 400; color: var(--campo-sec); }
+.exemplo dd small { margin-left: .06em; font-size: .64em; font-weight: 600; color: var(--campo-sec); }
 .exemplo .longe { display: none; }
 
 /* Celular baixo: sem o exemplo, o campo e a frase de erro ficam acima do teclado. */
@@ -104,13 +103,13 @@ label { display: block; margin: 24px 0 8px; font-size: 15px; font-weight: 700; l
 #email:hover { border-color: var(--tinta); }
 #email:focus-visible, .casas:focus-within .vez { outline: 3px solid var(--acao); outline-offset: 2px; }
 #email[aria-invalid="true"] { border-color: var(--erro); }
-.frase { min-height: 24px; margin-top: 8px; font-size: 15px; line-height: 24px; color: var(--sec); }
+.frase { min-height: 24px; margin-top: 8px; font-size: 15px; line-height: 24px; color: var(--sec); text-wrap: balance; }
 .frase.alta { min-height: 48px; }
-.frase.erro { color: var(--erro); }
+.frase.erro { color: var(--erro); font-weight: 600; }
 .botao { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 16px; padding: 0 24px; border: 0; border-radius: var(--raio); background: var(--acao); color: var(--sobre-acao); font-weight: 700; cursor: pointer; }
 .botao:hover { background: var(--acao-mouse); }
 .botao:disabled { cursor: default; opacity: .7; }
-.casas { position: relative; display: flex; gap: 6px; max-width: 344px; }
+.casas { position: relative; display: flex; gap: 8px; }
 .casas span { flex: 1; min-width: 0; height: 60px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--contorno); border-radius: var(--raio); background: var(--superficie); font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .casas span:nth-of-type(4) { margin-left: 8px; }
 .casas[data-estado="erro"] span { border-color: var(--erro); color: var(--erro); }
@@ -118,12 +117,12 @@ label { display: block; margin: 24px 0 8px; font-size: 15px; font-weight: 700; l
 .casas[data-estado="certo"] span { border-color: var(--acao); color: var(--acao); }
 /* Um campo só, transparente, por cima dos quadradinhos: colar, apagar e o código sugerido pelo celular funcionam. */
 .casas input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: text; }
-.passos { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 8px; }
+.passos { display: flex; flex-wrap: wrap; column-gap: 28px; }
 .elo { min-height: 44px; padding: 0; border: 0; background: none; color: var(--acao); font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
 .elo:hover { text-decoration-thickness: 2px; }
 .elo:disabled { color: var(--sec); font-weight: 400; text-decoration: none; cursor: default; }
-.ajuda { margin-top: 16px; font-size: 15px; color: var(--sec); }
-.pe { width: 100%; max-width: 400px; margin-top: 56px; padding-block: 0 24px; font-size: 14px; color: var(--sec); }
+.ajuda { margin-top: 16px; font-size: 15px; line-height: 24px; color: var(--sec); }
+.pe { width: 100%; max-width: 400px; margin-top: 32px; padding-block: 0 24px; font-size: 14px; color: var(--sec); }
 .politicas { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
 .politicas a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; border-radius: var(--raio); }
 .politicas a:hover { color: var(--tinta); }
@@ -132,17 +131,18 @@ label { display: block; margin: 24px 0 8px; font-size: 15px; font-weight: 700; l
 .brztt i { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: #ff7a1a; margin: 0 0 .12em .03em; }
 .brztt em { margin-left: .08em; font-size: .59em; font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--sec); }
 .brztt:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 359px) { .politicas span { flex-basis: 100%; } }
 @media (min-width: 1024px) {
   body { display: grid; grid-template-columns: 384px minmax(0, 1fr); }
   .painel { padding: 56px 32px; }
-  .marca { font-size: 44px; }
+  .marca { font-size: 34px; }
   .diz { margin-top: 8px; font-size: 16px; }
   .exemplo { margin-top: 48px; }
   .exemplo dl > div { padding-block: 10px; }
   .exemplo dt { font-size: 16px; }
-  .exemplo dd { font-size: 28px; }
+  .exemplo dd { font-size: 24px; }
+  .exemplo h2 { font-size: 16px; }
   .exemplo .longe { display: flex; }
-  .exemplo dd span { width: 3.1ch; }
   .lado { padding: 56px 56px 0; }
   .botao { width: auto; }
 }
@@ -155,11 +155,11 @@ label { display: block; margin: 24px 0 8px; font-size: 15px; font-weight: 700; l
     <section class="exemplo" aria-label="Exemplo de receita">
       <h2>Receita, 4 bolas de 220g <span>exemplo</span></h2>
       <dl>
-        <div><dt>Farinha</dt><dd>528<span><small>g</small></span></dd></div>
-        <div><dt>Água</dt><dd>333<span><small>g</small></span></dd></div>
-        <div><dt>Sal</dt><dd>14<span>,2<small>g</small></span></dd></div>
-        <div class="longe"><dt>Gordura (azeite)</dt><dd>5<span>,3<small>g</small></span></dd></div>
-        <div class="longe"><dt>Fermento fresco</dt><dd>0<span>,87<small>g</small></span></dd></div>
+        <div><dt>Farinha</dt><dd>528<small>g</small></dd></div>
+        <div><dt>Água</dt><dd>333<small>g</small></dd></div>
+        <div><dt>Sal</dt><dd>14,2<small>g</small></dd></div>
+        <div class="longe"><dt>Gordura (azeite)</dt><dd>5,3<small>g</small></dd></div>
+        <div class="longe"><dt>Fermento fresco</dt><dd>0,87<small>g</small></dd></div>
       </dl>
     </section>
   </header>
@@ -184,7 +184,7 @@ label { display: block; margin: 24px 0 8px; font-size: 15px; font-weight: 700; l
         <button class="elo" id="de-novo" type="button">Enviar de novo</button>
         <button class="elo" id="outro" type="button">Usar outro e-mail</button>
       </div>
-      <p class="ajuda">Não chegou? Veja o spam ou fale com o Bronza. O código só vai para e-mail convidado.</p>
+      <p class="ajuda">Não chegou? Veja o spam ou fale com o Bronza. O&nbsp;código só vai para e-mail convidado.</p>
     </div>
     <div id="p-pausa" hidden><p class="texto" id="f-pausa" role="status"></p></div>
     <noscript>Para entrar, ative o JavaScript no navegador.</noscript>

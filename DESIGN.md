@@ -265,7 +265,7 @@ Tocar numa linha abre o ajuste embaixo dela: 128px na Água, com −, campo, +, 
 
 ## Entrada (`entrar.html`)
 
-Campo azul com a marca e uma receita de exemplo, na mesma lista de pesar: 384 px à esquerda no computador; no alto no celular, com três linhas, e só a marca em tela de até 640 px de altura. Ao lado, coluna de 400 px sobre `--superficie`, com um campo por vez. O código tem seis quadradinhos de 60 px de altura, em 3 + 3, com um campo só por cima. Políticas, © e assinatura no fim da tela.
+Campo azul com a marca e uma receita de exemplo, em linhas, com os pesos encostados na margem direita e o "g" numa coluna só (Bronza, 29/12/2026; a coluna da vírgula fica para a calculadora): 384 px à esquerda no computador; no alto no celular, com três linhas, e só a marca em tela de até 640 px de altura. Ao lado, coluna de 400 px sobre `--superficie`, com um campo por vez. A marca tem 34 px no computador e 28 px no celular, e os pesos do exemplo, 24 e 20 px, para "Entrar" (28 px) ser lido primeiro. O código tem seis quadradinhos de 60 px de altura, em 3 + 3, na largura da coluna, com um campo só por cima. Políticas, © e assinatura no fim da tela.
 
 ## Assinatura, pé e símbolo
 
