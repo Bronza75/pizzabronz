@@ -129,6 +129,15 @@ if (process.argv.includes('--servir')) {
     assert.match(volta.cab['set-cookie'], /^pizzabronz_acesso=\d{10}\./)
   })
 
+  test('o e-mail do código: nome escapado, seis números seguidos e o desenho comum dos sites', async () => {
+    const { emailDoCodigo } = await import('../api/_entrada-pizzabronz.mjs')
+    const m = emailDoCodigo('012345', '<b>Ana')
+    assert.match(m.html, /Olá, &lt;b&gt;Ana\./)
+    assert.match(m.html.replace(/<[^>]+>/g, ''), /012345/)
+    assert.match(m.html, /https:\/\/brztt\.com\/img\/convite\/pizza\.png/)
+    assert.match(m.texto, /^Olá, <b>Ana\.\n\nDigite este código/)
+  })
+
   test('e-mail sem convite tem a mesma resposta, sem código nem linha gravada', async () => {
     const c = nova()
     const a = await c.chama('pedir', { email: 'convidada@exemplo.test' })

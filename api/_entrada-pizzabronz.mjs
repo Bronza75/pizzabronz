@@ -8,6 +8,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { correioDe, criaBanco } from './_aviso-lib.mjs';
 import { COOKIE_S, criaEntrada, normalizaEmail } from './_entrada.mjs';
+import { moldeDeEmail } from './_molde-email.mjs';
 
 // O mesmo nome das visitas e dos avisos.
 export const SITE = 'pizzabronz.com';
@@ -69,30 +70,24 @@ export function emailDoCookie(cabecalho, segredo, t) {
   return normalizaEmail(Buffer.from(m[1], 'base64url').toString('utf8'));
 }
 
-const escapa = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// As imagens são as do convite da calculadora, no brztt.com.
+const IMAGENS = 'https://brztt.com/img/convite';
+const MARCA = {
+  logo: { src: `${IMAGENS}/assinatura.png`, largura: 132, alt: 'brztt.com' },
+  fundo: '#1f3fae', texto: '#ffffff', cor: '#ffffff', simbolo: `${IMAGENS}/pizza.png`,
+  botao: { fundo: '#ff7a1a', letra: '#14181d' },
+};
 
-/** O código por e-mail: padrão comum, com o texto aprovado pelo Bronza para os outros sites. */
+/** O código por e-mail: texto do padrão comum e o desenho único dos e-mails (_molde-email.mjs). */
 export function emailDoCodigo(codigo, nome) {
-  const oi = nome ? `Olá, ${nome}.` : 'Olá.';
-  const linhas = [
-    'Digite este código na tela de entrada do Pizzabronz:',
-    'O código vale por 10 minutos e funciona uma vez.',
-    'Ninguém pede este código por telefone ou mensagem.',
-    'Se não pediu este código, pode ignorar este e-mail.',
-  ];
-  const p = (s, cor = '#101a3a', baixo = 16) => `<p style="margin:0 0 ${baixo}px;font-size:16px;line-height:24px;color:${cor}">${s}</p>`;
+  const ola = nome ? `Olá, ${nome}.` : 'Olá.';
+  const corpo = 'Digite este código na tela de entrada do Pizzabronz:';
+  const prazo = 'O código vale por 10 minutos e funciona uma vez.';
+  const pe = ['Ninguém pede este código por telefone ou mensagem.', 'Se não pediu este código, pode ignorar este e-mail.'];
   return {
     assunto: `${codigo} é o seu código do Pizzabronz`,
-    texto: [oi, linhas[0], codigo, linhas[1], linhas[2], linhas[3]].join('\n\n'),
-    html: `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;background:#e3ebfb;font-family:'Helvetica Neue',Arial,sans-serif">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e3ebfb"><tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:6px;overflow:hidden">
-<tr><td bgcolor="#1f3fae" style="background:#1f3fae;padding:24px 32px;font-size:26px;line-height:32px;font-weight:800;letter-spacing:-0.02em;color:#ffffff">Pizzabronz</td></tr>
-<tr><td style="padding:32px">${p(escapa(oi))}${p(linhas[0])}
-<p style="margin:0 0 16px;font-size:36px;line-height:44px;font-weight:700;letter-spacing:0.12em;color:#101a3a;font-variant-numeric:tabular-nums">${codigo}</p>
-${p(linhas[1])}${p(linhas[2], '#4a5578')}${p(linhas[3], '#4a5578', 0)}</td></tr>
-</table></td></tr></table></body></html>`,
+    texto: [ola, corpo, codigo, prazo, ...pe].join('\n\n'),
+    html: moldeDeEmail(MARCA, { pre: prazo, sobre: 'Seu código para entrar no', nome: 'Pizzabronz', ola, corpo, codigo, paragrafos: [prazo], pe }),
   };
 }
 
