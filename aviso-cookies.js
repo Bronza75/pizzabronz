@@ -27,7 +27,7 @@
   var CSS = 'brz-cookies{all:initial;position:fixed;inset:auto 0 0 0;z-index:2147483000;display:block;box-sizing:border-box;' +
     'padding:14px clamp(16px,4vw,40px) calc(14px + env(safe-area-inset-bottom,0px));background:var(--ck-fundo);color:var(--ck-texto);' +
     'box-shadow:0 -1px 0 rgb(255 255 255/.16);font:400 15px/1.5 var(--ck-letra);-webkit-text-size-adjust:100%}' +
-    'brz-cookies[hidden]{display:none}' +
+    'brz-cookies[hidden]{display:none}brz-cookies[data-atras]{visibility:hidden}' +
     'brz-cookies .ck-dentro{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;max-width:1040px;margin:0 auto}' +
     'brz-cookies .ck-texto{all:unset;display:block;max-width:680px;color:var(--ck-texto);font:inherit}' +
     'brz-cookies a{all:unset;cursor:pointer;color:var(--ck-texto);text-decoration:underline;text-underline-offset:3px}' +
@@ -44,7 +44,7 @@
     '@media (forced-colors:active){brz-cookies{border-top:1px solid}brz-cookies button{border:1px solid}}' +
     '@media print{brz-cookies{display:none}html.brz-cookies-aberto{padding-bottom:0}}';
 
-  var raiz = document.documentElement, faixa = null, volta = null, vigia = null, estilo = null, atual = le();
+  var raiz = document.documentElement, faixa = null, volta = null, vigia = null, janelas = null, estilo = null, atual = le();
   var fila = Array.isArray(window.brzCookiesFila) ? window.brzCookiesFila : [], ouvintes = [];
 
   function le() {
@@ -83,13 +83,33 @@
     document.body.prepend(faixa); /* antes de tudo: quem anda pelo teclado chega nela primeiro */
   }
   function mede() { if (faixa && !faixa.hidden) raiz.style.setProperty('--brz-cookies-alto', Math.ceil(faixa.getBoundingClientRect().height) + 'px'); }
+  /* Janela aberta por cima da faixa (gaveta que sobe do pé, no celular): a faixa sai da frente e volta quando a janela fecha. */
+  function olhaJanelas() {
+    if (!faixa) return;
+    var f = faixa.getBoundingClientRect(), atras = faixa.getAttribute('aria-hidden') === 'true' || Array.prototype.some.call(document.querySelectorAll('[aria-modal="true"],dialog[open]'), function (j) {
+      var r = j.getBoundingClientRect();
+      return r.width > 0 && r.bottom > f.top && r.top < f.bottom && r.right > 0 && r.left < innerWidth && (!j.checkVisibility || j.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+    });
+    if (atras !== faixa.hasAttribute('data-atras')) faixa.toggleAttribute('data-atras', atras);
+  }
+  function vigiaJanelas(liga) {
+    if (janelas) { janelas.disconnect(); janelas = null; }
+    ['transitionend', 'animationend', 'resize'].forEach(function (n) { (liga ? addEventListener : removeEventListener)(n, olhaJanelas, true); });
+    if (!liga) return;
+    var marcado = false;
+    janelas = new MutationObserver(function () { if (marcado) return; marcado = true; requestAnimationFrame(function () { marcado = false; olhaJanelas(); }); });
+    janelas.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'aria-hidden', 'aria-modal', 'data-state'] });
+    olhaJanelas();
+  }
   function abre(deOnde) {
     if (faixa) faixa.remove();
     monta(); raiz.classList.add('brz-cookies-aberto'); mede();
     if (window.ResizeObserver) { if (vigia) vigia.disconnect(); vigia = new ResizeObserver(mede); vigia.observe(faixa); }
+    vigiaJanelas(true);
     volta = deOnde || null; if (volta) faixa.focus({ preventScroll: true });
   }
   function fecha() {
+    vigiaJanelas(false);
     if (vigia) { vigia.disconnect(); vigia = null; }
     if (faixa) { faixa.remove(); faixa = null; }
     raiz.classList.remove('brz-cookies-aberto'); raiz.style.removeProperty('--brz-cookies-alto');
