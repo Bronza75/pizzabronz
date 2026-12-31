@@ -117,7 +117,7 @@ A sessão da nuvem não lê nada disto. Se a tarefa depende de algum item, pare 
 
 ## Pé, Termos e Privacidade (15/12/2026)
 
-`/termos` e `/privacidade` são `termos.html` e `privacidade.html`, HTML estático com o texto aprovado pelo Bronza (o `cleanUrls` do `vercel.json` tira o `.html`). O pé do `index.html` ganhou, abaixo da linha que já existia, o bloco Políticas (Cookies, que leva a `/privacidade#cookies`, Termos de uso e Privacidade) e a linha "© 2026 Pizzabronz. Todos os direitos reservados."; as duas páginas repetem o mesmo pé. Padrão comum aos sites do Bronza (vault, `20 - Dev/Padrões comuns`); mudar aqui é mudar lá antes. Mudou o que o app guarda (tabela, serviço novo): versão nova da Privacidade, com a data.
+`/termos` e `/privacidade` são `termos.html` e `privacidade.html`, HTML estático com o texto aprovado pelo Bronza (o `cleanUrls` do `vercel.json` tira o `.html`). O pé do `index.html` ganhou, abaixo da linha que já existia, o bloco Políticas (Cookies, que leva a `/privacidade#cookies`, Termos de uso e Privacidade) e a linha "© 2026 Pizzabronz. Todos os direitos reservados."; as duas páginas repetem o mesmo pé. Padrão comum aos sites do Bronza (vault, `20 - Dev/Padrões comuns`); mudar aqui é mudar lá antes.
 
 ## Acesso do Claude (22/12/2026)
 
@@ -126,3 +126,8 @@ A sessão da nuvem não lê nada disto. Se a tarefa depende de algum item, pare 
 ## Compartilhar e copiar (22/12/2026)
 
 O resumo que se copia termina com "Pizzabronz · pizzabronz.brztt.com". O link do site leva a prévia `compartilhar.png` (vai ao ar; etiquetas `og:` no `index.html`). Padrão comum aos sites do Bronza (vault `20 - Dev/Padrões comuns/Sites - compartilhar e copiar`); mudar aqui é mudar lá antes.
+
+## Cartões e privacidade (31/12/2026)
+
+- **Cartão de leitura que abre e fecha nasce aberto**, e o que o leitor fecha continua fechado no navegador dele; fontes, menus, filtros e ajustes seguem fechados (Bronza, 31/12/2026). Padrão comum (vault, `20 - Dev/Padrões comuns/Sites - cartões que nascem abertos`); mudar aqui é mudar lá antes.
+- **Mudou o que o app guarda de uma pessoa** (dado, prazo ou tipo de serviço que o recebe): no mesmo PR, um item em `docs/privacidade-pendencias.md`. A versão nova da Privacidade sai uma vez por semana, com tudo o que estiver na lista, e não no PR (Bronza, 31/12/2026). Padrão comum (vault, `20 - Dev/Padrões comuns/Sites - privacidade uma vez por semana`); mudar aqui é mudar lá antes.
