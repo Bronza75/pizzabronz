@@ -46,4 +46,4 @@ Para só conferir, sem publicar:
 python scripts/publicar.py --so-checar
 ```
 
-Cada deploy feito pelo script grava o commit e o nome do agente no meta da Vercel, para a próxima checagem conseguir comparar com o HEAD.
+Cada deploy feito pelo script grava o commit e o nome do agente no meta da Vercel, para a próxima checagem conseguir comparar com o HEAD. O nome vem de `--agente` ou da variável `PIZZABRONZ_AGENTE`; no Claude Code, sem nenhum dos dois, é `Claude`. Sem nome, o script recusa.
