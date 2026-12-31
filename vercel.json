@@ -5,13 +5,13 @@
       "source": "/:caminho*",
       "has": [{ "type": "host", "value": "pizzabronz.com" }],
       "destination": "https://pizzabronz.brztt.com/:caminho*",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/:caminho*",
       "has": [{ "type": "host", "value": "www.pizzabronz.com" }],
       "destination": "https://pizzabronz.brztt.com/:caminho*",
-      "permanent": false
+      "permanent": true
     }
   ],
   "headers": [
