@@ -12,6 +12,6 @@ Página com tradução leva também uma linha por língua (`en:`, `it:`).
 
 ## Pendências
 
-### 2026-12-31, PR #NUM: o cookie que guarda a resposta ao aviso de cookies
+### 2026-12-31, PR #49: o cookie que guarda a resposta ao aviso de cookies
 - troca: frase nova, na parte "6. cookies", depois de "… para não pedir outro código a cada visita."
 - pt: Mais um guarda, por 180 dias, a sua resposta ao aviso de cookies. Para mudá-la, use o botão no fim desta parte.
