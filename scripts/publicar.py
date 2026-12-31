@@ -26,7 +26,7 @@ PROJETO = "pizzabronz"
 PROJETO_ID = "prj_OXrWUbaz4wD2oxgCp2zUma05nbrn"
 TIME_ID = "team_JF4IZth7qzBK8osPhJar64NC"
 TIME_SLUG = "bronzs-projects"
-JANELA = timedelta(hours=2)
+JANELA = timedelta(hours=2)  # Registro e trava de outro agente; publicação não tem intervalo mínimo (Bronza, 31/12/2026)
 CHECAGEM_MAX = timedelta(minutes=15)
 TZ_NOME = "America/Sao_Paulo"
 
@@ -135,13 +135,6 @@ def sha_normalizado(sha: str | None) -> str:
     return re.sub(r"[^0-9a-f]", "", (sha or "").strip().lower())
 
 
-def mesmo_commit(a: str | None, b: str | None) -> bool:
-    sa, sb = sha_normalizado(a), sha_normalizado(b)
-    if len(sa) < 7 or len(sb) < 7:
-        return False
-    return sa.startswith(sb) or sb.startswith(sa)
-
-
 def extrai_sha_deploy(deploy: dict[str, Any]) -> str | None:
     meta = deploy.get("meta") or {}
     for chave in (
@@ -162,20 +155,6 @@ def extrai_sha_deploy(deploy: dict[str, Any]) -> str | None:
         if isinstance(valor, str) and sha_normalizado(valor) and len(sha_normalizado(valor)) >= 7:
             return valor.strip()
     return None
-
-
-def agente_do_deploy(deploy: dict[str, Any]) -> str | None:
-    meta = deploy.get("meta") or {}
-    for chave in ("agente", "agent", "publicadoPor"):
-        valor = meta.get(chave)
-        if isinstance(valor, str) and valor.strip():
-            return valor.strip()
-    return None
-
-
-def criador_do_deploy(deploy: dict[str, Any]) -> str:
-    criador = deploy.get("creator") or {}
-    return criador.get("username") or criador.get("uid") or "desconhecido"
 
 
 def created_do_deploy(deploy: dict[str, Any]) -> datetime | None:
@@ -314,55 +293,14 @@ def checagem_ainda_valida(dados: dict[str, Any]) -> bool:
     return idade(momento) <= CHECAGEM_MAX
 
 
-def mensagem_vercel(
-    deploy: dict[str, Any],
-    head: str,
-    motivo: str,
-) -> str:
-    criado = created_do_deploy(deploy)
-    quando = formatar_quando(criado) if criado else "horário desconhecido"
-    sha = extrai_sha_deploy(deploy) or "commit não informado"
-    agente = agente_do_deploy(deploy)
-    origem = agente or f"conta {criador_do_deploy(deploy)}"
-    ident = deploy.get("id") or deploy.get("uid") or deploy.get("url") or "sem id"
-    return (
-        f"O último deploy de produção tem menos de 2 horas. Foi publicado às {quando} "
-        f"por {origem} (deploy {ident}, commit {sha}). {motivo} "
-        f"O HEAD local é {head}. Junte o trabalho ou pergunte ao Bronza antes de publicar. "
-        "Para publicar mesmo assim, só com o ok escrito do Bronza e --forcar --ok-bronza \"...\"."
-    )
-
-
-def avaliar_vercel(deploy: dict[str, Any] | None, head: str) -> str | None:
+def avaliar_vercel(deploy: dict[str, Any] | None) -> str | None:
     if not deploy:
         return (
             "Não consegui ler o último deploy de produção na Vercel. "
             "Passe --ultimo-deploy com o JSON, autentique a CLI da Vercel, ou defina VERCEL_TOKEN. "
             "Sem essa checagem, a publicação é recusada."
         )
-    criado = created_do_deploy(deploy)
-    if criado is None:
-        return mensagem_vercel(
-            deploy,
-            head,
-            "Não deu para ler a data do deploy, então não dá para confirmar que é seguro.",
-        )
-    if not fresca(criado):
-        return None
-    sha = extrai_sha_deploy(deploy)
-    if not sha:
-        return mensagem_vercel(
-            deploy,
-            head,
-            "O deploy não traz o commit, então não dá para confirmar que é o mesmo HEAD local.",
-        )
-    if mesmo_commit(sha, head):
-        return None
-    return mensagem_vercel(
-        deploy,
-        head,
-        f"O commit do deploy ({sha}) é diferente do HEAD local.",
-    )
+    return None
 
 
 def _redige(texto: str) -> str:
@@ -591,7 +529,7 @@ Opções:
   --ajuda                  Mostra esta ajuda
 
 No computador do Grok Bot, o script não lê o PC sozinho. Gere a checagem no PC
-e passe --checagem, ou use --sem-pc. A recusa explica quem publicou ou travou
+e passe --checagem, ou use --sem-pc. A recusa explica quem escreveu ou travou
 e o que fazer. --forcar só vale com o ok escrito do Bronza.
 """
 
@@ -736,7 +674,7 @@ def rodar(argv: list[str]) -> int:
 
     try:
         deploy = carregar_ultimo_deploy(args.ultimo_deploy, cwd)
-        recusa_v = avaliar_vercel(deploy, head)
+        recusa_v = avaliar_vercel(deploy)
         if recusa_v:
             mensagens.append(recusa_v)
         elif deploy:
@@ -869,8 +807,8 @@ def rodar_testes() -> int:
         deploy_obj=deploy_antigo,
     )
     checar(
-        "recusa com deploy fresco de outro commit",
-        EXIT_RECUSA,
+        "passa com deploy fresco de outro commit",
+        EXIT_OK,
         tasks=tasks_limpa,
         registro=registro_limpo,
         deploy_obj=deploy_fresco_outro,

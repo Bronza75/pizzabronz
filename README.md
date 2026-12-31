@@ -28,10 +28,10 @@ O único caminho para publicar em produção é o script `scripts/publicar.sh`. 
 
 Antes de publicar, o script faz duas checagens:
 
-1. Consulta o último deploy de produção na Vercel. Se ele tiver menos de 2 horas e vier de um commit ou de uma origem diferente do HEAD local, recusa.
+1. Consulta o último deploy de produção na Vercel. Se não conseguir ler, recusa. Não há intervalo mínimo entre publicações (Bronza, 31/12/2026).
 2. Com o PC acessível, lê as últimas linhas do Registro dos assistentes e a trava `IN_PROGRESS` no topo de `C:\Users\Alexandre\Cowork-Ativo\pizza\TASKS.md`. Recusa se, nas últimas 2 horas, outro agente escreveu sobre o Pizzabronz no Registro ou deixou uma trava.
 
-A recusa diz quem publicou ou travou, quando, e o que fazer: juntar o trabalho ou perguntar ao Bronza. A opção `--forcar` só pode ser usada com o ok escrito do Bronza, em `--ok-bronza`.
+A recusa diz quem escreveu ou travou, quando, e o que fazer: juntar o trabalho ou perguntar ao Bronza. A opção `--forcar` só pode ser usada com o ok escrito do Bronza, em `--ok-bronza`.
 
 Se o PC estiver desligado, o script avisa e só segue com `--sem-pc`. No computador do Grok Bot, que não lê o PC direto, gere a checagem no PC e passe o arquivo:
 
