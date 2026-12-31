@@ -15,7 +15,7 @@ const { decide, default: middleware, config } = await import(pathToFileURL(copia
 const S = 'x'.repeat(40), AGORA = 1798372800000, s = AGORA / 1000
 const env = { PIZZABRONZ_PASSE: S, CLAUDE_CHAVE: 'c'.repeat(40) }
 const assina = (tipo, vence, segredo = S) => `${vence}.${createHmac('sha256', segredo).update(`${tipo}\n${vence}`).digest('hex')}`
-const ve = (busca = '', mais = {}, e = env, quando = AGORA) => decide({ endereco: 'https://pizzabronz.com/' + busca, ...mais }, e, quando)
+const ve = (busca = '', mais = {}, e = env, quando = AGORA) => decide({ endereco: 'https://pizzabronz.brztt.com/' + busca, ...mais }, e, quando)
 
 test('sem a variável a página segue aberta; variável vazia ou curta nega', () => {
   assert.equal(ve('', {}, {}).acao, 'passa')
@@ -46,7 +46,7 @@ test('quem entrou com o código do e-mail renova o acesso por aqui, sem ir ao br
 })
 test('a resposta: ida ao brztt.com e só a página da calculadora na porta', () => {
   process.env.PIZZABRONZ_PASSE = S
-  const r = middleware(new Request('https://pizzabronz.com/'))
+  const r = middleware(new Request('https://pizzabronz.brztt.com/'))
   delete process.env.PIZZABRONZ_PASSE
   assert.equal(r.status, 302)
   assert.equal(r.headers.get('location'), 'https://brztt.com/api/ferramentas-passe')
