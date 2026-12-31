@@ -582,7 +582,8 @@ Opções:
   --ultimo-deploy ARQUIVO  JSON do último deploy de produção (útil no box)
   --tasks ARQUIVO          TASKS.md alternativo (testes)
   --registro ARQUIVO       Registro alternativo (testes)
-  --agente NOME            Quem está publicando (padrão: env PIZZABRONZ_AGENTE ou Grok)
+  --agente NOME            Quem está publicando (ou env PIZZABRONZ_AGENTE; no Claude Code, Claude).
+                           Sem nome, o script recusa
   --head SHA               SHA local (testes)
   --forcar                 Ignora as recusas, só com --ok-bronza
   --ok-bronza TEXTO        O ok escrito do Bronza, obrigatório com --forcar
@@ -595,6 +596,12 @@ e o que fazer. --forcar só vale com o ok escrito do Bronza.
 """
 
 
+def agente_do_ambiente() -> str:
+    """PIZZABRONZ_AGENTE manda; o Claude Code se anuncia por CLAUDECODE. Ninguém assina no lugar de outro."""
+    nome = (os.environ.get("PIZZABRONZ_AGENTE") or "").strip()
+    return nome or ("Claude" if os.environ.get("CLAUDECODE") else "")
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     p = argparse.ArgumentParser(add_help=False, description="Publicar o Pizzabronz com trava.")
     p.add_argument("--so-checar", action="store_true")
@@ -604,7 +611,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--ultimo-deploy", type=Path)
     p.add_argument("--tasks", type=Path)
     p.add_argument("--registro", type=Path)
-    p.add_argument("--agente", default=os.environ.get("PIZZABRONZ_AGENTE") or "Grok")
+    p.add_argument("--agente", default=agente_do_ambiente())
     p.add_argument("--head")
     p.add_argument("--forcar", action="store_true")
     p.add_argument("--ok-bronza", default="")
@@ -708,6 +715,9 @@ def rodar(argv: list[str]) -> int:
         return EXIT_OK
     if args.testar:
         return rodar_testes()
+    if not normaliza_agente(args.agente):
+        print("RECUSA: falta dizer quem publica. Passe --agente NOME ou defina PIZZABRONZ_AGENTE.")
+        return EXIT_USO
     cwd = (args.cwd or repo_raiz()).resolve()
     if args.gerar_checagem is not None:
         return gerar_checagem(args, cwd)
@@ -954,6 +964,22 @@ def rodar_testes() -> int:
             print(f"[{'ok' if ok else 'FALHOU'}] {titulo} (saiu {codigo}, esperado {esperado})")
             if not ok:
                 falhas += 1
+    # Quem publica: o nome vem de quem chama, e sem nome o script para antes de consultar a Vercel.
+    guardado = {k: os.environ.pop(k, None) for k in ("PIZZABRONZ_AGENTE", "CLAUDECODE")}
+    try:
+        casos = [("sem nome, recusa", rodar(["--so-checar", "--sem-pc", "--head", head]) == EXIT_USO)]
+        os.environ["CLAUDECODE"] = "1"
+        casos.append(("no Claude Code, o nome é Claude", parse_args([]).agente == "Claude"))
+        os.environ["PIZZABRONZ_AGENTE"] = "Codex"
+        casos.append(("PIZZABRONZ_AGENTE vale mais que o Claude Code", parse_args([]).agente == "Codex"))
+    finally:
+        for k, v in guardado.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+    for titulo, passou in casos:
+        print(f"[{'ok' if passou else 'FALHOU'}] {titulo}")
+        falhas += 0 if passou else 1
     if env_publicacao().get("VERCEL_PROJECT_ID") != PROJETO_ID:
         print("[FALHOU] a publicação não fixa o projeto pizzabronz")
         falhas += 1
