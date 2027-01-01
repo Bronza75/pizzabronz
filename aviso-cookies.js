@@ -1,4 +1,4 @@
-/* Aviso de cookies, padrão comum dos sites do Bronza (31/12/2026): faixa escura no pé da tela, um texto só e dois botões.
+/* Aviso de cookies, padrão comum dos sites do Bronza (31/12/2026): faixa escura no pé da tela, um texto só e dois botões; no celular, cartão (01/01/2027).
    Arquivo igual em todos os sites; o que é de cada um vai em data-* na própria tag. Regra e textos: vault, "20 - Dev/Padrões
    comuns/Sites - pé de página, privacidade e cookies". Mudar aqui é mudar lá antes, e em todos.
 
@@ -38,7 +38,9 @@
     'brz-cookies button.ck-sim{background:var(--ck-destaque);color:var(--ck-destaque-texto);box-shadow:none}' +
     'brz-cookies a:focus-visible,brz-cookies button:focus-visible{outline:3px solid var(--ck-texto);outline-offset:3px}' +
     '@media (hover:hover){brz-cookies button:hover{opacity:.88}}' +
-    '@media (max-width:640px){brz-cookies{padding-top:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}' +
+    /* celular: cartão solto, com margem em volta; acima de 640 px segue a faixa */
+    '@media (max-width:640px){brz-cookies{inset:auto 12px calc(12px + env(safe-area-inset-bottom,0px));padding:16px;border-radius:14px;' +
+    'box-shadow:0 0 0 1px rgb(255 255 255/.16),0 10px 30px rgb(0 0 0/.28)}' +
     'brz-cookies .ck-dentro{display:block}brz-cookies .ck-botoes{margin-top:14px}brz-cookies button{flex:1;padding:0 12px}}' +
     'html.brz-cookies-aberto{padding-bottom:var(--brz-cookies-alto,0px);scroll-padding-bottom:var(--brz-cookies-alto,0px)}' +
     '@media (forced-colors:active){brz-cookies{border-top:1px solid}brz-cookies button{border:1px solid}}' +
@@ -82,7 +84,7 @@
     dentro.append(p, b); faixa.append(dentro);
     document.body.prepend(faixa); /* antes de tudo: quem anda pelo teclado chega nela primeiro */
   }
-  function mede() { if (faixa && !faixa.hidden) raiz.style.setProperty('--brz-cookies-alto', Math.ceil(faixa.getBoundingClientRect().height) + 'px'); }
+  function mede() { if (faixa && !faixa.hidden) raiz.style.setProperty('--brz-cookies-alto', Math.ceil(faixa.getBoundingClientRect().height + 2 * (parseFloat(getComputedStyle(faixa).left) || 0)) + 'px'); }
   /* Janela aberta por cima da faixa (gaveta que sobe do pé, no celular): a faixa sai da frente e volta quando a janela fecha. */
   function olhaJanelas() {
     if (!faixa) return;
