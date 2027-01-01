@@ -77,7 +77,7 @@ O `robots.txt` barra os robôs de treino de IA (GPTBot, ClaudeBot, Google-Extend
 
 ## Como entregar
 
-- Trabalho em ramo próprio, com PR para a `main`. Juntar na `main` espera o ok do Bronza.
+- Trabalho em ramo próprio, com PR para a `main`. Juntar na `main` espera o ok do Bronza. Exceção: a versão semanal da Privacidade, só com as frases de `docs/privacidade-pendencias.md`, se junta e se publica com as checagens verdes, sem esperar ok (Bronza, 01/01/2027; padrão comum, vault, `20 - Dev/Padrões comuns/Sites - privacidade uma vez por semana`).
 - Mensagem de commit e texto do PR em português, dizendo o que muda e por quê, no estilo do histórico (`git log`).
 - Publicar se faz só pelo `scripts/publicar.py` (README, "Como publicar"), e fica fora da sessão da nuvem: o script recusa sem acesso ao computador do Bronza, e a nuvem não tem token da Vercel. Quem publica, depois do merge, é o Bronza ou um assistente no computador dele.
 - Juntar na `main` não publica sozinho: o PR 5 entrou na `main` em 09/12/2026 e a produção seguiu no deploy de 08/12 até a publicação pelo script em 10/12/2026.
